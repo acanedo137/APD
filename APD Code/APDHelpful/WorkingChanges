@@ -13,21 +13,22 @@
       font-display: swap;
     }
 
-        @font-face {
-        font-family: 'G.I.';
-        src: url('../assets/fonts/GI-530.otf') format('opentype');
-        font-weight: 530;
-        font-style: normal;
-        font-display: swap;
-        }
+    @font-face {
+      font-family: 'G.I.';
+      src: url('../assets/fonts/GI-530.otf') format('opentype');
+      font-weight: 530;
+      font-style: normal;
+      font-display: swap;
+    }
 
-        @font-face {
-        font-family: 'G.I.';
-        src: url('../assets/fonts/GI-750.otf') format('opentype');
-        font-weight: 750;
-        font-style: normal;
-        font-display: swap;
-        }
+    @font-face {
+      font-family: 'G.I.';
+      src: url('../assets/fonts/GI-750.otf') format('opentype');
+      font-weight: 750;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       /* Existing Brand Colors */
       --army-black: #221F20;
@@ -290,7 +291,6 @@
     .theme-toggle:hover #theme-icon .icon-default { display: none; }
     .theme-toggle:hover #theme-icon .icon-hover { display: block; }
 
-
     /* ==================== APD LOGO LOCKUP (THIN / LIGHT STYLE) ==================== */
     .apd-hero-logo {
       display: inline-flex;
@@ -486,9 +486,10 @@
 
     .apd-search-divider {
       width: 1.5px;
-      height: 26px;
+      height: 48%;
       background-color: #d4d4d4;
       flex-shrink: 0;
+      transition: height 180ms ease;
     }
     [data-theme="light"] .apd-search-divider {
       background-color: #404040;
@@ -503,13 +504,14 @@
       justify-content: space-between;
       gap: 8px;
       min-width: 152px;
+      width: auto;
       height: 38px;
       padding: 0 6px;
       border: 0;
       border-radius: 8px;
       background: transparent;
       color: var(--army-white);
-      font-size: 0.92rem;
+      font-size: 0.98rem;
       font-weight: 500;
       white-space: nowrap;
     }
@@ -533,47 +535,17 @@
       flex-shrink: 0;
       transition: transform 160ms ease;
     }
-    .apd-category-trigger {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 193px; /* Keeps the divider aligned with the dropdown's left edge */
-      min-width: 0;
-      height: 38px;
-      padding: 0 6px;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--army-white);
-      font-size: 0.98rem;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .apd-category-trigger {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 163px; /* Aligns left edge & adjacent divider with the 185px dropdown */
-      min-width: 0;
-      height: 38px;
-      padding: 0 6px;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--army-white);
-      font-size: 0.98rem;
-      font-weight: 500;
-      white-space: nowrap;
+    .apd-category-trigger[aria-expanded="true"] .apd-chevron {
+      transform: rotate(180deg);
     }
 
-    /* Tighter dropdown width sized for "Strategic Documents" + checkmark */
+    /* Category Dropdown Menu (Positioned outside overflow:hidden roller) */
     .apd-category-menu {
       position: absolute;
-      top: 60px;
+      top: 60px; /* 54px bar height + 6px gap */
       right: 0;
-      width: 185px;
+      min-width: 174px; /* 152px trigger + 10px gap + 12px right padding */
+      width: auto;
       border-radius: 10px;
       border: 1.5px solid var(--army-gold);
       background-color: var(--army-black);
@@ -591,12 +563,6 @@
       color: var(--army-black);
       border: 1px solid #d4d4d4;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
-    }
-
-    /* Compact Header Dropdown Offset */
-    .compact-search-wrap .apd-category-menu {
-      top: 46px;
-      width: 172px;
     }
 
     .apd-category-option {
@@ -669,8 +635,8 @@
       border-color: #404040;
     }
     [data-theme="light"] .apd-btn-search:hover {
-      background-color: rgba(255, 204, 1, 0.14);     
-      border-color: var(--army-gold)
+      background-color: rgba(255, 204, 1, 0.14);
+      border-color: var(--army-gold);
     }
 
     .apd-btn-ask {
@@ -700,26 +666,18 @@
       background-color: var(--army-gold);
     }
     [data-theme="light"] .apd-btn-ask {
-    border-color: var(--army-black);
-    text-shadow: 
-    -1px -1px 0 var(--army-black),  
-     1px -1px 0 var(--army-black),
-    -1px  1px 0 var(--army-black),
-     1px  1px 0 var(--army-black);
+      border-color: var(--army-black);
+      text-shadow:
+        -1px -1px 0 var(--army-black),
+         1px -1px 0 var(--army-black),
+        -1px  1px 0 var(--army-black),
+         1px  1px 0 var(--army-black);
     }
     [data-theme="light"] .apd-btn-ask:hover,
     [data-theme="light"] .apd-btn-ask.ask-active {
       background-color: var(--army-gold);
       color: var(--army-black);
-      text-shadow: none; 
-    }
-
-    [data-theme="light"] .apd-btn-ask:hover {
-      filter: brightness(1.04);
-    }
-
-    [data-theme="light"] .apd-btn-ask.ask-active {
-      box-shadow: 0 0 0 2px var(--army-gold);
+      text-shadow: none;
     }
 
     /* Compact Header Variant when docked into top right nav */
@@ -755,12 +713,9 @@
     .compact-search-wrap .apd-search-input {
       font-size: 0.8rem;
     }
-    .compact-search-wrap .apd-search-divider {
-      height: 18px;
-    }
     .compact-search-wrap .apd-category-trigger {
-      width: 168px; /* Aligns with the 185px compact dropdown */
-      min-width: 0;
+      min-width: 108px;
+      width: auto;
       height: 30px;
       padding: 0 4px;
       font-size: 0.84rem;
@@ -771,7 +726,9 @@
       height: 12px;
     }
     .compact-search-wrap .apd-category-menu {
-      width: 185px;
+      top: 46px;
+      min-width: 122px; /* 108px compact trigger + 6px gap + 8px right padding */
+      width: auto;
     }
     .compact-search-wrap .apd-category-option {
       padding: 7px 12px;
@@ -969,7 +926,8 @@
         font-size: 0.84rem;
       }
       .apd-category-menu {
-        width: 190px;
+        min-width: 138px; /* 116px mobile trigger + 10px gap + 12px right padding */
+        width: auto;
       }
 
       .footer-col-seals,
@@ -1148,7 +1106,7 @@
           <button type="button" class="apd-category-option" role="option" data-category="Publications" aria-selected="false">
             <span>Publications</span>
             <span class="apd-check" aria-hidden="true"></span>
-          </button>          
+          </button>
           <button type="button" class="apd-category-option" role="option" data-category="Strategic Documents" aria-selected="false">
             <span>Strategic Documents</span>
             <span class="apd-check" aria-hidden="true"></span>
@@ -1322,6 +1280,24 @@
         activeTrigger = null;
       };
 
+      const positionDropdownForTrigger = trigger => {
+        if (!categoryMenu || !searchModule || !trigger) return;
+        const searchBox = trigger.closest('.apd-search-box');
+        const moduleRect = searchModule.getBoundingClientRect();
+        const trigRect = trigger.getBoundingClientRect();
+        const boxRect = searchBox ? searchBox.getBoundingClientRect() : moduleRect;
+        const boxStyle = searchBox ? getComputedStyle(searchBox) : null;
+        const padRight = boxStyle ? parseFloat(boxStyle.paddingRight) || 0 : 0;
+        const gap = boxStyle ? parseFloat(boxStyle.columnGap || boxStyle.gap) || 0 : 0;
+
+        const rightOffset = Math.max(0, moduleRect.right - boxRect.right);
+        const menuWidth = Math.max(trigRect.width + gap + padRight * 2, 0);
+
+        categoryMenu.style.right = `${rightOffset}px`;
+        categoryMenu.style.left = 'auto';
+        categoryMenu.style.width = `${menuWidth}px`;
+      };
+
       const setCategory = category => {
         selectedCategory = category;
         categoryLabels.forEach(lbl => {
@@ -1335,6 +1311,9 @@
             checkEl.innerHTML = isSelected ? '&#10003;' : '';
           }
         });
+        if (activeTrigger && categoryMenu?.classList.contains('open')) {
+          positionDropdownForTrigger(activeTrigger);
+        }
       };
 
       const syncInputs = (fromInput, toInput) => {
@@ -1452,6 +1431,7 @@
           const alreadyOpen = activeTrigger === trigger && categoryMenu?.classList.contains('open');
           closeDropdown();
           if (!alreadyOpen && categoryMenu) {
+            positionDropdownForTrigger(trigger);
             categoryMenu.classList.add('open');
             trigger.setAttribute('aria-expanded', 'true');
             activeTrigger = trigger;
@@ -1548,7 +1528,12 @@
       });
 
       window.addEventListener('scroll', updateScrollDock, { passive: true });
-      window.addEventListener('resize', updateScrollDock, { passive: true });
+      window.addEventListener('resize', () => {
+        updateScrollDock();
+        if (activeTrigger && categoryMenu?.classList.contains('open')) {
+          positionDropdownForTrigger(activeTrigger);
+        }
+      }, { passive: true });
       updateScrollDock();
     })();
   </script>
