@@ -443,16 +443,16 @@
       width: 22px;
       height: 22px;
       flex-shrink: 0;
-      color: var(--army-black);
+      color: var(--army-gray-01);
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
     [data-theme="light"] .apd-lead-icon {
-      color: var(--army-field-01);
+      color: var(--army-gray-01);
     }
     .apd-search-box.ask-mode .apd-lead-icon {
-      color: #000000;
+      color: var(--army-black);
     }
     .apd-lead-icon svg {
       width: 20px;
