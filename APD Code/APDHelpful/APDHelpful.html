@@ -5,6 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Army Publishing Directorate (APD)</title>
   <style>
+    @font-face {
+      font-family: 'G.I.';
+      src: url('../assets/fonts/GI-400.otf') format('opentype'); /* use .ttf / 'truetype' if yours are .ttf */
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+        @font-face {
+        font-family: 'G.I.';
+        src: url('../assets/fonts/GI-530.otf') format('opentype');
+        font-weight: 530;
+        font-style: normal;
+        font-display: swap;
+        }
+
+        @font-face {
+        font-family: 'G.I.';
+        src: url('../assets/fonts/GI-750.otf') format('opentype');
+        font-weight: 750;
+        font-style: normal;
+        font-display: swap;
+        }
     :root {
       /* Existing Brand Colors */
       --army-black: #221F20;
@@ -57,7 +80,8 @@
       flex-direction: column;
       background-color: var(--theme-bg);
       color: var(--theme-text);
-      font-family: 'G.I.', Arial, sans-serif;
+      font-family: 'GI-Upright', Arial, sans-serif;
+      font-weight: 530;
       font-size: 16px;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
@@ -156,7 +180,7 @@
       border-left: 1px solid var(--army-field-01);
       color: var(--army-white);
       font-size: 1.05rem;
-      font-weight: 750;
+      font-weight: 400;
       line-height: 1.2;
     }
     .brand-title small {
@@ -171,6 +195,9 @@
       align-items: center;
       gap: 0.75rem;
       margin-left: auto;
+      min-width: 0;
+      flex: 1 1 auto;
+      justify-content: flex-end;
     }
     .nav-list {
       display: flex;
@@ -179,6 +206,7 @@
       list-style: none;
       margin: 0;
       padding: 0;
+      flex-shrink: 0;
     }
     .nav-btn {
       border: 2px solid transparent;
@@ -202,16 +230,19 @@
     .compact-search-wrap {
       display: flex;
       align-items: center;
+      flex: 0 0 0px;
       max-width: 0;
       width: 0;
       opacity: 0;
       overflow: hidden;
       pointer-events: none;
-      transition: max-width 220ms ease, width 220ms ease, opacity 180ms ease;
+      transition: max-width 220ms ease, width 220ms ease, flex-basis 220ms ease, opacity 180ms ease;
     }
     .compact-search-wrap.visible {
-      max-width: 500px;
-      width: 500px;
+      flex: 1 1 320px;
+      max-width: 440px;
+      width: clamp(200px, 28vw, 440px);
+      min-width: 190px;
       opacity: 1;
       overflow: visible;
       pointer-events: auto;
@@ -273,15 +304,17 @@
       justify-content: center;
       margin-bottom: 3.25rem;
       user-select: none;
-      font-family: 'G.I. Thin', 'GI Thin', 'G.I.', Arial, sans-serif;
-      font-weight: 100;
+      font-family: 'G.I.', Arial, sans-serif;
+      font-weight: 400;
+      font-style: normal;
     }
     .apd-hero-acronym {
       display: inline-flex;
       align-items: baseline;
-      font-size: 76px;      
-      font-family: 'G.I. Thin', 'GI Thin', 'G.I.', Arial, sans-serif;
-      font-weight: 100;
+      font-size: 76px;
+      font-family: 'G.I.', Arial, sans-serif;
+      font-weight: 400;
+      font-style: normal;
       line-height: 1;
       letter-spacing: -1.5px;
       padding-right: 22px;
@@ -290,12 +323,16 @@
     }
     .apd-hero-a {
       color: var(--army-gold);
-      font-weight: 200;
+      font-family: 'G.I.', Arial, sans-serif;
+      font-weight: 400;
+      font-style: normal;
     }
     .apd-hero-words {
       padding-left: 22px;
       font-size: 32px;
-      font-weight: 200;
+      font-family: 'G.I.', Arial, sans-serif;
+      font-weight: 400;
+      font-style: normal;
       line-height: 1.2;
       letter-spacing: 0.1px;
       text-align: left;
@@ -303,7 +340,9 @@
     }
     .apd-hero-words-top {
       color: var(--army-gold);
-      font-weight: 200;
+      font-family: 'G.I.', Arial, sans-serif;
+      font-weight: 400;
+      font-style: normal;
     }
     [data-theme="light"] .apd-hero-acronym,
     [data-theme="light"] .apd-hero-words {
@@ -323,6 +362,14 @@
       flex-direction: column;
       align-items: center;
       gap: 20px;
+    }
+
+    .main-search-slot {
+      width: 100%;
+      min-height: 114px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
     }
 
     /* Full-bar odometer roller (preserves rounded-rectangle shape) */
@@ -377,7 +424,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
-       /* ASK Mode Bar Styling */
+    /* ASK Mode Bar Styling */
     .apd-search-box.ask-mode {
       border-radius: 14px;
       border: 2px solid #000000;
@@ -496,9 +543,7 @@
       transform: rotate(180deg);
     }
 
-
-    /* Category Dropdown Menu */
-        /* Category Dropdown Menu (Positioned outside overflow:hidden roller) */
+    /* Category Dropdown Menu (Positioned outside overflow:hidden roller) */
     .apd-category-menu {
       position: absolute;
       top: 60px; /* 54px bar height + 6px gap */
@@ -543,7 +588,6 @@
       gap: 8px;
       transition: background-color 120ms ease, color 120ms ease;
     }
-    /* Hover / Focus State matching mockup */
     .apd-category-option:hover,
     .apd-category-option:focus-visible {
       background-color: rgba(255, 204, 1, 0.15);
@@ -676,10 +720,6 @@
       width: 12px;
       height: 12px;
     }
-    .compact-search-wrap .apd-ask-submit-btn svg {
-      width: 15px;
-      height: 15px;
-    }
     .compact-search-wrap .apd-category-menu {
       width: 185px;
     }
@@ -696,15 +736,8 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-    }
-
-    .main-search-stage {
-      width: 100%;
-      padding: 6.25rem 1.5rem 4.5rem;
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
+      padding: 6.25rem 1.5rem 4.5rem;
     }
 
     /* Footer */
@@ -837,13 +870,14 @@
     }
     .toast.show { transform: translateY(0); }
 
-    @media (max-width: 1120px) {
-      .compact-search-wrap.visible {
-        max-width: 390px;
-        width: 390px;
+    @media (max-width: 1180px) {
+      .nav-btn {
+        padding: 0.38rem 0.55rem;
+        font-size: 0.84rem;
       }
-      .compact-search-wrap .apd-ask-label {
-        display: none;
+      .compact-search-wrap.visible {
+        max-width: 320px;
+        min-width: 170px;
       }
     }
 
@@ -867,9 +901,6 @@
         max-width: 100%;
         width: 100%;
       }
-      .compact-search-wrap .apd-ask-label {
-        display: inline;
-      }
 
       .apd-hero-logo { margin-bottom: 1.5rem; }
       .apd-hero-acronym { font-size: 54px; padding-right: 16px; }
@@ -883,9 +914,6 @@
       .apd-category-trigger {
         min-width: 116px;
         font-size: 0.84rem;
-      }
-      .apd-ask-label {
-        display: none;
       }
       .apd-category-menu {
         width: 190px;
@@ -959,133 +987,130 @@
 
   <!-- ==================== MAIN CONTENT AREA ==================== -->
   <main>
-      <!-- Centered APD Lockup Above Search Bar -->
-      <div class="apd-hero-logo" id="apd-hero-logo" aria-label="APD Army Publishing Directorate">
-        <span class="apd-hero-acronym">
-          <span class="apd-hero-a">A</span><span id="apd-hero-acronym-rest">PD</span>
-        </span>
-        <div class="apd-hero-words">
-          <div class="apd-hero-words-top" id="apd-hero-line-1">Army</div>
-          <div id="apd-hero-line-2">Publishing</div>
-          <div id="apd-hero-line-3">Directorate</div>
-        </div>
+    <!-- Centered APD Lockup Above Search Bar -->
+    <div class="apd-hero-logo" id="apd-hero-logo" aria-label="APD Army Publishing Directorate">
+      <span class="apd-hero-acronym">
+        <span class="apd-hero-a">A</span><span id="apd-hero-acronym-rest">PD</span>
+      </span>
+      <div class="apd-hero-words">
+        <div class="apd-hero-words-top" id="apd-hero-line-1">Army</div>
+        <div id="apd-hero-line-2">Publishing</div>
+        <div id="apd-hero-line-3">Directorate</div>
       </div>
+    </div>
 
+    <!-- Primary Search Slot -->
+    <div id="main-search-slot" class="main-search-slot">
+      <div class="apd-search-module" id="apd-search-module">
+        <!-- Full-Bar Odometer Roller -->
+        <div class="apd-bar-roller" id="apd-bar-roller">
+          <div class="apd-bar-strip" id="apd-bar-strip">
+            <!-- Slot 1: Standard Search Bar -->
+            <div class="apd-bar-slot" id="slot-standard">
+              <form class="apd-search-box" id="apd-search-form-standard" role="search">
+                <span class="apd-lead-icon" aria-hidden="true">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                  </svg>
+                </span>
 
+                <label class="sr-only" for="apd-search-input-standard">Search by Title, Number, or Keyword...</label>
+                <input
+                  type="text"
+                  id="apd-search-input-standard"
+                  class="apd-search-input"
+                  placeholder="Search by Title, Number, or Keyword ..."
+                  autocomplete="off"
+                />
 
-      <!-- Primary Search Slot -->
-      <div id="main-search-slot" style="width: 100%; display: flex; justify-content: center;">
-        <div class="apd-search-module" id="apd-search-module">
-          <!-- Full-Bar Odometer Roller -->
-          <div class="apd-bar-roller" id="apd-bar-roller">
-            <div class="apd-bar-strip" id="apd-bar-strip">
-              <!-- Slot 1: Standard Search Bar -->
-              <div class="apd-bar-slot" id="slot-standard">
-                <form class="apd-search-box" id="apd-search-form-standard" role="search">
-                  <span class="apd-lead-icon" aria-hidden="true">
-                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <circle cx="11" cy="11" r="7"></circle>
-                      <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-                    </svg>
-                  </span>
+                <span class="apd-search-divider" aria-hidden="true"></span>
 
-                  <label class="sr-only" for="apd-search-input-standard">Search by Title, Number, or Keyword...</label>
-                  <input
-                    type="text"
-                    id="apd-search-input-standard"
-                    class="apd-search-input"
-                    placeholder="Search by Title, Number, or Keyword ..."
-                    autocomplete="off"
-                  />
-
-                  <span class="apd-search-divider" aria-hidden="true"></span>
-
-                  <button
-                    type="button"
-                    class="apd-category-trigger"
-                    id="apd-category-trigger-standard"
-                    aria-haspopup="listbox"
-                    aria-expanded="false"
-                  >
-                    <span class="apd-category-label">All Categories</span>
-                    <svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                  </button>
-                </form>
-              </div>
-
-              <!-- Slot 2: ASK AI Search Bar -->
-              <div class="apd-bar-slot" id="slot-ask">
-                <form class="apd-search-box ask-mode" id="apd-search-form-ask" role="search">
-                  <span class="apd-lead-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"></path>
-                    </svg>
-                  </span>
-
-                  <label class="sr-only" for="apd-search-input-ask">Ask a question about documentation...</label>
-                  <input
-                    type="text"
-                    id="apd-search-input-ask"
-                    class="apd-search-input"
-                    placeholder="Ask a question about documentation ..."
-                    autocomplete="off"
-                  />
-
-                  <span class="apd-search-divider" aria-hidden="true"></span>
-
-                  <button
-                    type="button"
-                    class="apd-category-trigger"
-                    id="apd-category-trigger-ask"
-                    aria-haspopup="listbox"
-                    aria-expanded="false"
-                  >
-                    <span class="apd-category-label">All Categories</span>
-                    <svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                  </button>                  
-                </form>
-              </div>
+                <button
+                  type="button"
+                  class="apd-category-trigger"
+                  id="apd-category-trigger-standard"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <span class="apd-category-label">All Categories</span>
+                  <svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </button>
+              </form>
             </div>
-        </div>   
 
-          <!-- Shared Category Dropdown Menu -->
+            <!-- Slot 2: ASK AI Search Bar -->
+            <div class="apd-bar-slot" id="slot-ask">
+              <form class="apd-search-box ask-mode" id="apd-search-form-ask" role="search">
+                <span class="apd-lead-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"></path>
+                  </svg>
+                </span>
+
+                <label class="sr-only" for="apd-search-input-ask">Ask a question about documentation...</label>
+                <input
+                  type="text"
+                  id="apd-search-input-ask"
+                  class="apd-search-input"
+                  placeholder="Ask a question about documentation ..."
+                  autocomplete="off"
+                />
+
+                <span class="apd-search-divider" aria-hidden="true"></span>
+
+                <button
+                  type="button"
+                  class="apd-category-trigger"
+                  id="apd-category-trigger-ask"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <span class="apd-category-label">All Categories</span>
+                  <svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shared Category Dropdown Menu -->
         <div
-            class="apd-category-menu"
-            id="apd-category-menu"
-            role="listbox"
+          class="apd-category-menu"
+          id="apd-category-menu"
+          role="listbox"
         >
-            <button type="button" class="apd-category-option" role="option" data-category="All Categories" aria-selected="true">
+          <button type="button" class="apd-category-option" role="option" data-category="All Categories" aria-selected="true">
             <span>All Categories</span>
             <span class="apd-check" aria-hidden="true">&#10003;</span>
-            </button>
-            <button type="button" class="apd-category-option" role="option" data-category="Publications" aria-selected="false">
+          </button>
+          <button type="button" class="apd-category-option" role="option" data-category="Publications" aria-selected="false">
             <span>Publications</span>
             <span class="apd-check" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="apd-category-option" role="option" data-category="Forms" aria-selected="false">
+          </button>
+          <button type="button" class="apd-category-option" role="option" data-category="Forms" aria-selected="false">
             <span>Forms</span>
             <span class="apd-check" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="apd-category-option" role="option" data-category="Strategic Documents" aria-selected="false">
+          </button>
+          <button type="button" class="apd-category-option" role="option" data-category="Strategic Documents" aria-selected="false">
             <span>Strategic Documents</span>
             <span class="apd-check" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="apd-category-option" role="option" data-category="Resources" aria-selected="false">
+          </button>
+          <button type="button" class="apd-category-option" role="option" data-category="Resources" aria-selected="false">
             <span>Resources</span>
             <span class="apd-check" aria-hidden="true"></span>
-            </button>
+          </button>
         </div>
 
         <div class="apd-search-actions">
-        <button type="button" class="apd-btn-search" id="apd-btn-search">Search</button>
-        <button type="button" class="apd-btn-ask" id="apd-btn-ask" aria-pressed="false">
+          <button type="button" class="apd-btn-search" id="apd-btn-search">Search</button>
+          <button type="button" class="apd-btn-ask" id="apd-btn-ask" aria-pressed="false">
             <span>A.S.K</span>
-        </button>
-        </div>
+          </button>
         </div>
       </div>
     </div>
@@ -1277,7 +1302,7 @@
       inputStandard?.addEventListener('input', () => syncInputs(inputStandard, inputAsk));
       inputAsk?.addEventListener('input', () => syncInputs(inputAsk, inputStandard));
 
-        const setAskMode = active => {
+      const setAskMode = active => {
         const nextAsk = Boolean(active);
         if (nextAsk === askActive) return;
         askActive = nextAsk;
@@ -1286,7 +1311,6 @@
         askBtn?.classList.toggle('ask-active', askActive);
         askBtn?.setAttribute('aria-pressed', String(askActive));
 
-        // Update Hero Lockup Acronym & Words based on active mode
         if (heroLogo && heroAcronymRest && heroLine1 && heroLine2 && heroLine3) {
           if (askActive) {
             heroLogo.setAttribute('aria-label', 'ASK Ask Pubs Directly');
@@ -1302,7 +1326,6 @@
             heroLine3.textContent = 'Directorate';
           }
         }
-
 
         if (!barRoller || !barStrip || !slotStandard || !slotAsk) return;
 
@@ -1335,6 +1358,13 @@
 
       const dockSearchToNav = dock => {
         if (!searchModule || !mainSlot || !compactSlot || dock === isDocked) return;
+
+        // Preserve focus & cursor if the user is typing while scrolling
+        const activeEl = document.activeElement;
+        const preserveFocus = searchModule.contains(activeEl);
+        const selStart = preserveFocus && 'selectionStart' in activeEl ? activeEl.selectionStart : null;
+        const selEnd = preserveFocus && 'selectionEnd' in activeEl ? activeEl.selectionEnd : null;
+
         isDocked = dock;
         closeDropdown();
 
@@ -1347,11 +1377,29 @@
           compactSlot.classList.remove('visible');
           compactSlot.setAttribute('aria-hidden', 'true');
         }
+
+        if (preserveFocus && activeEl) {
+          activeEl.focus({ preventScroll: true });
+          if (selStart !== null && selEnd !== null && activeEl.setSelectionRange) {
+            activeEl.setSelectionRange(selStart, selEnd);
+          }
+        }
       };
 
       const updateScrollDock = () => {
-        const shouldDock = window.scrollY > 90;
-        dockSearchToNav(shouldDock);
+        // Don't dock inside the collapsed mobile drawer at <= 860px
+        if (window.innerWidth <= 860) {
+          dockSearchToNav(false);
+          return;
+        }
+
+        // Hysteresis avoids flicker near the threshold
+        const y = window.scrollY;
+        if (!isDocked && y > 100) {
+          dockSearchToNav(true);
+        } else if (isDocked && y < 60) {
+          dockSearchToNav(false);
+        }
       };
 
       triggers.forEach(trigger => {
@@ -1457,11 +1505,12 @@
       });
 
       window.addEventListener('scroll', updateScrollDock, { passive: true });
+      window.addEventListener('resize', updateScrollDock, { passive: true });
       updateScrollDock();
     })();
   </script>
 
-    <script>
+  <script>
     (function () {
       const toggleBtn = document.getElementById('theme-toggle');
       const themeIcon = document.getElementById('theme-icon');
@@ -1487,7 +1536,6 @@
         }
       }
 
-      // Default to 'dark' if nothing is saved yet
       const savedTheme = localStorage.getItem('apd-theme') || 'dark';
       applyTheme(savedTheme);
 
