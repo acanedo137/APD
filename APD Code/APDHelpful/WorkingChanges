@@ -409,8 +409,8 @@
       height: 54px;
       border-radius: 14px;
       border: 2px solid var(--army-gold);
-      background-color: var(--army-black);
-      color: var(--army-white);
+      background-color: var(--army-gray-02);
+      color: var(--army-gray-01);
       display: flex;
       align-items: center;
       padding: 0 12px 0 16px;
@@ -443,13 +443,13 @@
       width: 22px;
       height: 22px;
       flex-shrink: 0;
-      color: var(--army-white);
+      color: var(--army-black);
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
     [data-theme="light"] .apd-lead-icon {
-      color: #8c8c8c;
+      color: var(--army-field-01);
     }
     .apd-search-box.ask-mode .apd-lead-icon {
       color: #000000;
@@ -467,11 +467,11 @@
       height: 100%;
       border: 0;
       background: transparent;
-      color: var(--army-white);
+      color: var(--army-black);
       font-size: 0.98rem;
     }
     .apd-search-input::placeholder {
-      color: #a3a3a3;
+      color: var(--army-field-01);
     }
     .apd-search-input:focus {
       outline: none;
@@ -480,19 +480,19 @@
       color: var(--army-black);
     }
     [data-theme="light"] .apd-search-input::placeholder {
-      color: #9ca3af;
+      color: var(--army-field-01);
     }
     .apd-search-box.ask-mode .apd-search-input {
       color: #000000;
     }
     .apd-search-box.ask-mode .apd-search-input::placeholder {
-      color: #4a4218;
+      color: var(--army-gray-01);
     }
 
     .apd-search-divider {
       width: 1.5px;
       height: 48%;
-      background-color: #d4d4d4;
+      background-color: var(--army-gray-01);
       flex-shrink: 0;
       transition: height 180ms ease;
     }
@@ -515,23 +515,25 @@
       border: 0;
       border-radius: 8px;
       background: transparent;
-      color: var(--army-white);
+      color: var(--army-black);
       font-size: 0.98rem;
       font-weight: 500;
       white-space: nowrap;
     }
     .apd-category-trigger:hover {
-      color: var(--army-gold);
+      color: var(--army-black);
+      font-weight: 500;
     }
     [data-theme="light"] .apd-category-trigger {
       color: var(--army-black);
     }
     [data-theme="light"] .apd-category-trigger:hover {
-      color: #000000;
+      color: var(--army-black);
+      font-weight: 500;
     }
     .apd-search-box.ask-mode .apd-category-trigger,
     .apd-search-box.ask-mode .apd-category-trigger:hover {
-      color: #000000;
+      color: var(--army-black);
     }
 
     .apd-chevron {
@@ -553,8 +555,8 @@
       width: auto;
       border-radius: 10px;
       border: 1.5px solid var(--army-gold);
-      background-color: var(--army-black);
-      color: var(--army-white);
+      background-color: var(--army-gray-02);
+      color: var(--army-black);
       padding: 6px 0;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
       display: none;
@@ -587,28 +589,34 @@
     .apd-category-option:hover,
     .apd-category-option:focus-visible {
       background-color: rgba(255, 204, 1, 0.15);
-      color: var(--army-gold);
+      color: var(--army-black);
+      font-weight: 750;
       outline: none;
     }
     [data-theme="light"] .apd-category-option:hover,
     [data-theme="light"] .apd-category-option:focus-visible {
       background-color: rgba(255, 204, 1, 0.18);
-      color: #b48600;
+      color: var(--army-black);
     }
     .apd-category-option[aria-selected="true"] {
-      color: var(--army-gold);
-      font-weight: 600;
+      color: var(--army-black);
+      font-weight: 750;
     }
     [data-theme="light"] .apd-category-option[aria-selected="true"] {
-      color: #c99700;
+      color: var(--army-black);
+      font-weight: 750;
     }
     .apd-check {
       color: var(--army-gold);
       font-weight: 700;
       font-size: 0.95rem;
+      -webkit-text-stroke: 1px var(--army-black, #000000);
+      paint-order: stroke fill;
     }
     [data-theme="light"] .apd-check {
       color: #eab308;
+      -webkit-text-stroke: 1px var(--army-black, #000000);
+      paint-order: stroke fill;
     }
 
     /* Action Buttons (Search + A.S.K) */
