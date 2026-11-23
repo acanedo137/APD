@@ -344,7 +344,12 @@
     }
     [data-theme="light"] .apd-hero-a,
     [data-theme="light"] .apd-hero-words-top {
-      color: #c99700;
+      color: var(--army-gold);
+      text-shadow:
+        -1px -1px 0 var(--army-black),
+         1px -1px 0 var(--army-black),
+        -1px  1px 0 var(--army-black),
+         1px  1px 0 var(--army-black);
     }
 
     /* ==================== SEARCH BAR + FULL ODOMETER TRANSITION ==================== */
