@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Split-Pane Web Viewer · PDF Reader · Form Filler</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    @keyframes slideLeftShrink {
+      0% {
+        opacity: 0.4;
+        transform: translateX(88px) scale(1.08);
+        transform-origin: left center;
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        transform-origin: left center;
+      }
+    }
+
+    .slide-left-shrink {
+      animation: slideLeftShrink 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body id="app-body" class="h-screen overflow-hidden flex flex-col bg-[#1b1b1b] text-neutral-100 antialiased transition-colors duration-200">
+
+  <!-- Top Mode Switcher & Theme Bar -->
+  <header id="top-header" class="shrink-0 bg-[#141414] border-b border-neutral-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 transition-colors duration-200">
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="font-bold tracking-tight text-sm text-amber-400">PORTAL SUITE</span>
+      <nav aria-label="Modes" class="flex flex-wrap items-center gap-1 bg-neutral-900 p-1 rounded-lg border border-neutral-800 text-xs font-medium">
+        <button id="mode-search" type="button" data-mode="search"
+          class="mode-btn px-3 py-1.5 rounded-md bg-amber-400 text-neutral-950 font-semibold transition">
+          Browse
+        </button>
+        <button id="mode-viewer" type="button" data-mode="viewer"
+          class="mode-btn px-3 py-1.5 rounded-md text-neutral-300 hover:text-white hover:bg-neutral-800 transition">
+          Web Viewer
+        </button>
+        <button id="mode-pdf" type="button" data-mode="pdf"
+          class="mode-btn px-3 py-1.5 rounded-md text-neutral-300 hover:text-white hover:bg-neutral-800 transition">
+          PDF Reader
+        </button>
+        <button id="mode-form" type="button" data-mode="form"
+          class="mode-btn px-3 py-1.5 rounded-md text-neutral-300 hover:text-white hover:bg-neutral-800 transition">
+          Form Filler
+        </button>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <span id="mode-badge" class="hidden sm:inline text-xs text-neutral-400 font-mono">
+        Mode: Browse
+      </span>
+      <button id="theme-toggle-btn" type="button"
+        class="px-3 py-1.5 rounded-md text-xs font-semibold border border-neutral-700 bg-neutral-800 hover:bg-neutral-700 text-neutral-100 flex items-center gap-1.5 transition">
+        <span id="theme-icon">☀</span>
+        <span id="theme-label">Light Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Split-Screen Workspace: Both Left & Right Containers Pinned with Internal Scroll -->
+  <main id="workspace-main" class="relative flex-1 min-h-0 flex flex-col lg:flex-row gap-4 p-4 overflow-hidden">
+
+    <!-- Ghost element for visual slide-left into Results tab -->
+    <div id="slide-ghost"
+      class="pointer-events-none hidden fixed z-50 px-3.5 py-2 rounded-lg border border-amber-400 bg-[#2a2a2a] text-amber-300 shadow-2xl text-xs font-bold transition-all duration-300 ease-out">
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- LEFT CONTAINER (Pinned Pane with Internal Scroll)                   -->
+    <!-- =================================================================== -->
+    <aside id="left-container"
+      class="w-full lg:w-[350px] xl:w-[380px] h-full shrink-0 bg-[#2a2a2a] border border-neutral-700/90 rounded-lg shadow-lg flex flex-col overflow-hidden transition-colors duration-200">
+
+      <!-- Left Tabs Bar (Only shown in Web Viewer mode; never shown in Search Results mode) -->
+      <div id="left-tabs-bar" class="hidden shrink-0 grid-cols-2 bg-[#1f1f1f] border-b border-neutral-700 text-xs font-semibold">
+        <button id="left-tab-results" type="button"
+          class="px-3 py-2.5 text-center border-b-2 border-transparent text-neutral-400 hover:text-amber-400 transition">
+          Results (<span id="condensed-count">0</span>)
+        </button>
+        <button id="left-tab-secondary" type="button"
+          class="px-3 py-2.5 text-center border-b-2 border-amber-400 text-amber-400 bg-neutral-800/40 transition">
+          Contents
+        </button>
+      </div>
+
+      <!-- Left Body Wrapper (Scrolls inside Left Container) -->
+      <div id="left-body" class="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
+
+        <!-- 1A. SEARCH MODE (or Web Viewer Filter Tab): Filter Panel -->
+        <div id="left-search-filter" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 id="filter-heading" class="text-xs font-bold uppercase tracking-wider text-neutral-300">Filter</h2>
+            <button id="reset-filters-btn" type="button"
+              class="px-3 py-1 text-xs font-medium bg-[#1f1f1f] hover:bg-neutral-700 text-neutral-100 border border-neutral-600 rounded transition">
+              Reset
+            </button>
+          </div>
+
+          <div>
+            <label for="filter-query" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">
+              Number or Title
+            </label>
+            <input id="filter-query" type="text" placeholder="Number or Title"
+              class="w-full bg-white text-neutral-900 placeholder-neutral-400 text-sm px-3 py-2 rounded border border-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="filter-category" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">
+                Category
+              </label>
+              <select id="filter-category"
+                class="w-full bg-white text-neutral-900 text-sm px-2.5 py-2 rounded border border-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <option value="All">All</option>
+                <option value="Administrative">Administrative</option>
+                <option value="Doctrine & Training">Doctrine & Training</option>
+                <option value="Technical">Technical</option>
+                <option value="Forms">Forms</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-access" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">
+                Access
+              </label>
+              <select id="filter-access"
+                class="w-full bg-white text-neutral-900 text-sm px-2.5 py-2 rounded border border-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <option value="All">All</option>
+                <option value="Public">Public</option>
+                <option value="CAC">CAC</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-neutral-700/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Series & Category</span>
+              <button id="pill-all" type="button" data-series="All"
+                class="series-pill px-2.5 py-0.5 text-xs rounded-full bg-neutral-400 text-neutral-950 font-semibold">
+                All
+              </button>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Administrative</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-series="AR" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">AR</button>
+                <button type="button" data-series="DA PAM" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">DA PAM</button>
+                <button type="button" data-series="ARMY DIR" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">Army Dir</button>
+                <button type="button" data-series="ALARACT" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">ALARACT</button>
+                <button type="button" data-series="AGO" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">AGO</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Doctrine & Training</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-series="ADP" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">ADP</button>
+                <button type="button" data-series="ATP" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">ATP</button>
+                <button type="button" data-series="FM" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">FM</button>
+                <button type="button" data-series="TC" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">TC</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Forms</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-series="DA FORM" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">DA Forms</button>
+                <button type="button" data-series="DD FORM" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">DD Forms</button>
+                <button type="button" data-series="SF" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">SF / OF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1B. CONDENSED RESULTS LIST (Shown when Results tab is selected in Web Viewer) -->
+        <div id="left-condensed-results" class="hidden space-y-2">
+          <div class="flex items-center justify-between pb-1">
+            <span class="text-xs font-semibold text-neutral-400">Matching Publications</span>
+            <button id="back-to-search-btn" type="button" class="text-xs text-amber-400 hover:underline">
+              Full Search Table →
+            </button>
+          </div>
+          <div id="condensed-results-list" class="space-y-2"></div>
+        </div>
+
+        <!-- 1C. CONTENTS INDEX -->
+        <div id="left-contents-index" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 id="contents-doc-title" class="text-sm font-bold text-amber-400 truncate">Document Contents</h2>
+            <span id="contents-doc-meta" class="text-[11px] text-neutral-400 font-mono"></span>
+          </div>
+          <input id="contents-search-input" type="search" placeholder="Filter contents..."
+            class="w-full bg-[#1c1c1c] text-neutral-100 placeholder-neutral-500 text-xs px-3 py-2 rounded border border-neutral-700 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <ul id="contents-outline-list" class="space-y-1 text-sm"></ul>
+        </div>
+
+        <!-- 1D. FORM FILLER LEFT: Search Forms / New Form -->
+        <div id="left-form-search" class="hidden space-y-4">
+          <div>
+            <h2 class="text-base font-bold">Open or start a form</h2>
+            <p class="text-xs text-neutral-400 mt-1">
+              Search a template to start a blank submission, or click New form.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <label for="form-template-search" class="block text-xs font-semibold text-neutral-400">
+              Search forms
+            </label>
+            <div class="flex gap-2">
+              <input id="form-template-search" type="search" autocomplete="off"
+                placeholder="Search by form name or number..."
+                class="flex-1 bg-white text-neutral-900 placeholder-neutral-400 text-sm px-3 py-2 rounded border border-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              <button id="new-form-btn" type="button"
+                class="px-3 py-2 bg-amber-400 hover:bg-amber-300 text-neutral-950 font-semibold text-xs rounded whitespace-nowrap transition">
+                New form
+              </button>
+            </div>
+          </div>
+
+          <div id="form-template-results" class="space-y-2"></div>
+        </div>
+
+        <!-- 1E. FORM FILLER LEFT: Index of Fields -->
+        <div id="left-form-fields-index" class="hidden space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Index of Fields</div>
+              <h2 id="active-form-index-title" class="text-sm font-bold">DA FORM 5500</h2>
+            </div>
+            <button id="change-form-btn" type="button"
+              class="px-2.5 py-1 text-xs bg-[#1f1f1f] hover:bg-neutral-700 text-neutral-200 border border-neutral-600 rounded transition">
+              Switch Form
+            </button>
+          </div>
+          <ul id="form-field-index-list" class="space-y-1 text-xs"></ul>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- RIGHT CONTAINER (Pinned Pane with Internal Scroll)                  -->
+    <!-- =================================================================== -->
+    <section id="right-container"
+      class="flex-1 min-w-0 h-full bg-[#2a2a2a] border border-neutral-700/90 rounded-lg shadow-lg flex flex-col overflow-hidden transition-colors duration-200">
+
+      <!-- 2A. SEARCH RESULTS MODE: Results Table -->
+      <div id="right-search-results" class="flex-1 min-h-0 flex flex-col overflow-hidden">
+        <div id="results-toolbar" class="shrink-0 bg-[#343434] border-b border-neutral-700/80 px-4 py-2.5 flex items-center justify-between text-xs">
+          <div class="font-semibold">
+            <span id="results-count-label" class="text-amber-400 font-bold">0</span> items
+          </div>
+          <div class="text-neutral-400">Click a result to open Web Viewer</div>
+        </div>
+
+        <div class="flex-1 min-h-0 overflow-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead id="results-thead" class="sticky top-0 z-10 bg-[#323232] text-[11px] font-semibold uppercase tracking-wider text-neutral-300 border-b border-neutral-700">
+              <tr>
+                <th class="py-3 px-4">Number ↕</th>
+                <th class="py-3 px-4">Title ↕</th>
+                <th class="py-3 px-4 hidden sm:table-cell">Updated ↕</th>
+                <th class="py-3 px-4 hidden md:table-cell">Access</th>
+                <th class="py-3 px-4 text-right">Files</th>
+              </tr>
+            </thead>
+            <tbody id="results-table-body" class="divide-y divide-neutral-700/60"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2B. WEB VIEWER MODE: Selected Document Content -->
+      <div id="right-web-viewer" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden">
+        <div id="wv-header" class="shrink-0 bg-[#323232] border-b border-neutral-700 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="wv-doc-number" class="font-bold text-base text-amber-400">AR 670-1</span>
+              <span id="wv-doc-category" class="text-xs px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 font-medium">Army Regulation</span>
+            </div>
+            <p id="wv-doc-title" class="text-xs text-neutral-300 mt-0.5">Wear and Appearance of Army Uniforms and Insignia</p>
+          </div>
+          <button id="wv-open-pdf-btn" type="button"
+            class="px-3 py-1.5 text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-neutral-950 rounded transition">
+            Open in PDF Reader
+          </button>
+        </div>
+
+        <article id="wv-article-body" class="flex-1 min-h-0 overflow-y-auto p-6 lg:p-8 max-w-4xl mx-auto w-full space-y-4"></article>
+      </div>
+
+      <!-- 2C. PDF READER MODE: Continuous Scroll PDF Viewer -->
+      <div id="right-pdf-viewer" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden">
+        <div id="pdf-toolbar" class="shrink-0 bg-[#323232] border-b border-neutral-700 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span id="pdf-doc-label" class="font-semibold text-amber-400">AR 670-1.pdf</span>
+            <span id="pdf-page-info" class="text-neutral-300 font-mono">Scroll · Page 1</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="cursor-pointer px-3 py-1 bg-amber-400 hover:bg-amber-300 text-neutral-950 font-semibold rounded transition">
+              Upload PDF
+              <input id="pdf-file-input" type="file" accept="application/pdf,.pdf" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div id="pdf-canvas-wrap" class="flex-1 min-h-0 overflow-y-auto p-6 flex flex-col items-center justify-start gap-6">
+          <p id="pdf-fallback-note" class="text-xs text-neutral-400 max-w-xl text-center">
+            Scroll vertically through all pages below, upload any local PDF file above, or click a section in the Contents index on the left to jump to that page.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2D. FORM FILLER RIGHT (Initial): Drop Zone -->
+      <div id="right-form-dropzone" class="hidden flex-1 min-h-0 overflow-y-auto flex items-center justify-center p-6">
+        <label id="json-drop-label" for="json-file-input"
+          class="w-full max-w-2xl border-2 border-dashed border-neutral-500 hover:border-amber-400 rounded-xl p-10 text-center cursor-pointer transition flex flex-col items-center justify-center gap-2">
+          <span class="text-base font-bold">Drop a forms-as-code JSON file here</span>
+          <span class="text-sm text-neutral-400">or choose a file</span>
+          <span class="mt-2 inline-block px-4 py-2 rounded-md bg-amber-400 hover:bg-amber-300 text-neutral-950 text-xs font-semibold transition">
+            Choose JSON file
+          </span>
+          <input id="json-file-input" type="file" accept="application/json,.json" class="hidden" />
+        </label>
+      </div>
+
+      <!-- 2E. FORM FILLER RIGHT (Active Form): Top Action Row + Form Worksheet -->
+      <div id="right-form-editor" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden">
+        <div id="form-actions-bar" class="shrink-0 bg-[#323232] border-b border-neutral-700 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btn-clear-form" type="button"
+              class="px-3 py-1.5 text-xs font-medium bg-neutral-800 hover:bg-neutral-700 text-neutral-100 border border-neutral-600 rounded transition">
+              Clear form
+            </button>
+            <button id="btn-save-form" type="button"
+              class="px-3 py-1.5 text-xs font-medium bg-neutral-800 hover:bg-neutral-700 text-neutral-100 border border-neutral-600 rounded transition">
+              Save
+            </button>
+            <button id="btn-lock-fields" type="button"
+              class="px-3 py-1.5 text-xs font-medium bg-neutral-800 hover:bg-neutral-700 text-neutral-100 border border-neutral-600 rounded transition">
+              Lock fields
+            </button>
+            <button id="btn-bulk-csv" type="button"
+              class="px-3 py-1.5 text-xs font-medium bg-neutral-800 hover:bg-neutral-700 text-neutral-100 border border-neutral-600 rounded transition">
+              Bulk CSV
+            </button>
+            <button id="btn-print-csv" type="button"
+              class="px-3 py-1.5 text-xs font-medium bg-neutral-800 hover:bg-neutral-700 text-neutral-100 border border-neutral-600 rounded transition">
+              Print CSV
+            </button>
+            <label class="cursor-pointer px-3 py-1.5 text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-neutral-100 border border-neutral-600 rounded transition">
+              LOAD
+              <input id="btn-load-json" type="file" accept="application/json,.json" class="hidden" />
+            </label>
+            <button id="btn-print-form" type="button"
+              class="px-3 py-1.5 text-xs font-medium bg-neutral-800 hover:bg-neutral-700 text-neutral-100 border border-neutral-600 rounded transition">
+              Print
+            </button>
+          </div>
+
+          <div id="form-status-text" class="text-xs text-neutral-400">
+            Started a blank submission.
+          </div>
+        </div>
+
+        <div id="form-paper-scroll" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6">
+          <div id="form-paper-card" class="max-w-4xl mx-auto bg-[#1f1f1f] border border-neutral-700 rounded-md shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="bg-amber-400/15 border-l-4 border-amber-400 px-4 py-2.5 text-xs text-amber-200 font-medium">
+              Unofficial HTML recreation of <span id="form-banner-name">DA Form 5500, JUL 2026</span>. Use fictional data only.
+            </div>
+
+            <div class="text-center border-b border-neutral-700 pb-3">
+              <h1 id="form-sheet-title" class="text-lg sm:text-xl font-extrabold tracking-wide uppercase">
+                ARMY BODY COMPOSITION SCREENING AND ASSESSMENT WORKSHEET
+              </h1>
+              <p id="form-sheet-subtitle" class="text-xs text-neutral-400 mt-1">
+                For use of this form, see AR 600-9; the proponent agency is DCS, G-1.
+              </p>
+            </div>
+
+            <div id="form-dynamic-fields" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    const DOCUMENTS = [
+      {
+        id: 'ar-670-1',
+        number: 'AR 670-1',
+        subLabel: 'Army Regulation',
+        title: 'Wear and Appearance of Army Uniforms and Insignia',
+        updated: 'Oct 2026',
+        access: 'Public',
+        category: 'Administrative',
+        series: 'AR',
+        hasWeb: true,
+        hasPdf: true,
+        contents: [
+          { id: 'sec-1', title: 'Chapter 1 — Introduction', page: 1, body: 'This regulation establishes standards for the wear, composition, and classification of Army uniforms, awards, and insignia.' },
+          { id: 'sec-1-1', title: '1-1. Purpose & Authority', page: 1, body: 'Provides uniform policy across active, Reserve, and National Guard components in accordance with HQDA guidance.' },
+          { id: 'sec-2', title: 'Chapter 2 — Grooming & Appearance', page: 2, body: 'Soldiers must maintain a neat, conservative, and professional appearance that does not detract from military bearing.' },
+          { id: 'sec-3', title: 'Chapter 3 — Combat & Duty Uniforms', page: 3, body: 'Covers wear rules for the Army Combat Uniform (ACU), Operational Camouflage Pattern (OCP), and authorized duty items.' }
+        ]
+      },
+      {
+        id: 'ar-600-8-10',
+        number: 'AR 600-8-10',
+        subLabel: 'Army Regulation',
+        title: 'Leaves and Passes',
+        updated: 'Nov 2026',
+        access: 'Public',
+        category: 'Administrative',
+        series: 'AR',
+        hasWeb: true,
+        hasPdf: true,
+        contents: [
+          { id: 'lv-1', title: 'Chapter 1 — General Provisions', page: 1, body: 'Sets policies and procedures for charging, accruing, and approving ordinary leave, emergency leave, and passes.' },
+          { id: 'lv-2', title: 'Chapter 2 — Chargeable Leave', page: 2, body: 'Explains how leave days are counted, including weekends, holidays, and travel days.' }
+        ]
+      },
+      {
+        id: 'ar-25-50',
+        number: 'AR 25-50',
+        subLabel: 'Army Regulation',
+        title: 'Preparing and Managing Correspondence',
+        updated: 'Oct 2026',
+        access: 'Public',
+        category: 'Administrative',
+        series: 'AR',
+        hasWeb: true,
+        hasPdf: true,
+        contents: [
+          { id: 'cr-1', title: 'Chapter 1 — Correspondence Standards', page: 1, body: 'Prescribes formatting, routing, and signature block standards for official Army memorandums and correspondence.' }
+        ]
+      },
+      {
+        id: 'da-pam-25-30',
+        number: 'DA PAM 25-30',
+        subLabel: 'DA Pamphlet',
+        title: 'Consolidated Index of Army Publications and Blank Forms',
+        updated: 'Oct 2026',
+        access: 'Public',
+        category: 'Administrative',
+        series: 'DA PAM',
+        hasWeb: true,
+        hasPdf: true,
+        contents: [
+          { id: 'pam-1', title: 'Section 1 — Publication Index', page: 1, body: 'Master reference index of active Army publications and proponent agencies.' },
+          { id: 'pam-2', title: 'Section 2 — Blank Forms Index', page: 2, body: 'Lists active DA, DD, and SF forms along with publication dates and retention schedules.' }
+        ]
+      },
+      {
+        id: 'adp-6-22',
+        number: 'ADP 6-22',
+        subLabel: 'Doctrine',
+        title: 'Army Leadership and the Profession',
+        updated: 'Jun 2024',
+        access: 'Public',
+        category: 'Doctrine & Training',
+        series: 'ADP',
+        hasWeb: true,
+        hasPdf: true,
+        contents: [
+          { id: 'ld-1', title: 'Chapter 1 — The Army Profession', page: 1, body: 'Defines leadership attributes, competencies, and ethical responsibilities across echelons.' }
+        ]
+      },
+      {
+        id: 'alaract-084-2026',
+        number: 'ALARACT 084/2026',
+        subLabel: 'ALARACT',
+        title: 'Operational Readiness Reporting Procedures',
+        updated: 'Nov 2026',
+        access: 'CAC',
+        category: 'Administrative',
+        series: 'ALARACT',
+        hasWeb: false,
+        hasPdf: true,
+        contents: [
+          { id: 'al-1', title: '1. Purpose & Reporting Timeline', page: 1, body: 'Updates readiness reporting timelines and data validation requirements for unit commanders.' }
+        ]
+      }
+    ];
+
+    const FORM_TEMPLATES = [
+      {
+        id: 'da-5500',
+        code: 'DA FORM 5500',
+        edition: 'DA Form 5500, JUL 2026',
+        title: 'ARMY BODY COMPOSITION SCREENING AND ASSESSMENT WORKSHEET',
+        subtitle: 'For use of this form, see AR 600-9; the proponent agency is DCS, G-1.',
+        fields: [
+          { id: 'f-name', label: 'Name (Last, First, Middle Initial)', type: 'text', placeholder: 'DOE, JANE A' },
+          { id: 'f-rank', label: 'Rank', type: 'text', placeholder: 'CPT' },
+          { id: 'f-sex', label: 'Sex', type: 'select', options: ['Select', 'Male', 'Female'] },
+          { id: 'f-height', label: 'Height (Rounded to Nearest 0.5")', type: 'number', placeholder: '66.0' },
+          { id: 'f-age', label: 'Age', type: 'number', placeholder: '28' },
+          { id: 'f-waist-1', label: 'Waist Measurement — First', type: 'number', placeholder: '31.5' },
+          { id: 'f-waist-2', label: 'Waist Measurement — Second', type: 'number', placeholder: '31.5' },
+          { id: 'f-waist-3', label: 'Waist Measurement — Third', type: 'number', placeholder: '31.5' }
+        ]
+      },
+      {
+        id: 'da-705',
+        code: 'DA FORM 705-AFT',
+        edition: 'DA Form 705-AFT, 2026',
+        title: 'ARMY FITNESS SCORECARD',
+        subtitle: 'For use of this form, see FM 7-22; proponent agency is TRADOC.',
+        fields: [
+          { id: 'f-soldier', label: 'Soldier Name', type: 'text', placeholder: 'SMITH, JOHN R' },
+          { id: 'f-unit', label: 'Unit / Organization', type: 'text', placeholder: '1-10 INF' },
+          { id: 'f-test-date', label: 'Test Date', type: 'date', placeholder: '' },
+          { id: 'f-mdl', label: '3RM Deadlift (lbs)', type: 'number', placeholder: '240' },
+          { id: 'f-2mr', label: '2-Mile Run (MM:SS)', type: 'text', placeholder: '14:30' }
+        ]
+      }
+    ];
+
+    const state = {
+      theme: localStorage.getItem('portal_theme') || 'dark',
+      mode: 'search',
+      selectedDocId: 'ar-670-1',
+      // In Web Viewer mode: 'contents' | 'results' | 'filter'
+      viewerLeftView: 'contents',
+      animateTabsNext: false,
+      filters: { query: '', category: 'All', access: 'All', series: 'All' },
+      pdfDoc: null,
+      pdfTotalPages: 1,
+      selectedFormId: null,
+      fieldsLocked: false,
+      formValues: {}
+    };
+
+    function playSlideLeftIntoResultsTab(doc, sourceEl) {
+      const ghost = document.getElementById('slide-ghost');
+      const targetTab = document.getElementById('left-tab-results');
+      if (!ghost || !targetTab) return;
+
+      const startRect = sourceEl
+        ? sourceEl.getBoundingClientRect()
+        : { left: window.innerWidth * 0.5, top: window.innerHeight * 0.3, width: 260, height: 44 };
+      const endRect = targetTab.getBoundingClientRect();
+
+      ghost.textContent = `${doc.number} · ${doc.title}`;
+      ghost.style.left = `${startRect.left}px`;
+      ghost.style.top = `${startRect.top}px`;
+      ghost.style.width = `${Math.min(startRect.width || 260, 320)}px`;
+      ghost.style.transform = 'translate(0, 0) scale(1)';
+      ghost.style.opacity = '0.95';
+      ghost.classList.remove('hidden');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const dx = endRect.left - startRect.left;
+          const dy = endRect.top - startRect.top;
+          ghost.style.transform = `translate(${dx}px, ${dy}px) scale(0.55)`;
+          ghost.style.opacity = '0.1';
+        });
+      });
+
+      setTimeout(() => {
+        ghost.classList.add('hidden');
+        ghost.style.transform = '';
+      }, 320);
+    }
+
+    function applyTheme() {
+      const isLight = state.theme === 'light';
+      document.getElementById('theme-icon').textContent = isLight ? '🌙' : '☀';
+      document.getElementById('theme-label').textContent = isLight ? 'Dark Theme' : 'Light Theme';
+
+      document.getElementById('app-body').className = isLight
+        ? 'h-screen overflow-hidden flex flex-col bg-stone-200 text-neutral-900 antialiased transition-colors duration-200'
+        : 'h-screen overflow-hidden flex flex-col bg-[#1b1b1b] text-neutral-100 antialiased transition-colors duration-200';
+
+      document.getElementById('top-header').className = isLight
+        ? 'shrink-0 bg-white border-b border-stone-300 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 transition-colors duration-200'
+        : 'shrink-0 bg-[#141414] border-b border-neutral-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 transition-colors duration-200';
+
+      document.getElementById('left-container').className = isLight
+        ? 'w-full lg:w-[350px] xl:w-[380px] h-full shrink-0 bg-stone-100 border border-stone-300 rounded-lg shadow-sm flex flex-col overflow-hidden transition-colors duration-200'
+        : 'w-full lg:w-[350px] xl:w-[380px] h-full shrink-0 bg-[#2a2a2a] border border-neutral-700/90 rounded-lg shadow-lg flex flex-col overflow-hidden transition-colors duration-200';
+
+      document.getElementById('right-container').className = isLight
+        ? 'flex-1 min-w-0 h-full bg-white border border-stone-300 rounded-lg shadow-sm flex flex-col overflow-hidden transition-colors duration-200'
+        : 'flex-1 min-w-0 h-full bg-[#2a2a2a] border border-neutral-700/90 rounded-lg shadow-lg flex flex-col overflow-hidden transition-colors duration-200';
+
+      document.getElementById('results-toolbar').className = isLight
+        ? 'shrink-0 bg-stone-50 border-b border-stone-200 px-4 py-2.5 flex items-center justify-between text-xs'
+        : 'shrink-0 bg-[#343434] border-b border-neutral-700/80 px-4 py-2.5 flex items-center justify-between text-xs';
+
+      document.getElementById('results-thead').className = isLight
+        ? 'sticky top-0 z-10 bg-stone-100 text-[11px] font-semibold uppercase tracking-wider text-stone-600 border-b border-stone-200'
+        : 'sticky top-0 z-10 bg-[#323232] text-[11px] font-semibold uppercase tracking-wider text-neutral-300 border-b border-neutral-700';
+
+      document.getElementById('wv-header').className = isLight
+        ? 'shrink-0 bg-stone-50 border-b border-stone-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2'
+        : 'shrink-0 bg-[#323232] border-b border-neutral-700 px-5 py-3 flex flex-wrap items-center justify-between gap-2';
+
+      document.getElementById('form-paper-card').className = isLight
+        ? 'max-w-4xl mx-auto bg-amber-50/40 border border-stone-300 rounded-md shadow-xs p-6 sm:p-8 space-y-6'
+        : 'max-w-4xl mx-auto bg-[#1f1f1f] border border-neutral-700 rounded-md shadow-sm p-6 sm:p-8 space-y-6';
+
+      renderLayout();
+    }
+
+    function setMode(newMode) {
+      state.mode = newMode;
+      const isLight = state.theme === 'light';
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === newMode;
+        if (active) {
+          btn.className = 'mode-btn px-3 py-1.5 rounded-md bg-amber-400 text-neutral-950 font-semibold transition';
+        } else {
+          btn.className = isLight
+            ? 'mode-btn px-3 py-1.5 rounded-md text-stone-700 hover:text-neutral-950 hover:bg-stone-200 transition'
+            : 'mode-btn px-3 py-1.5 rounded-md text-neutral-300 hover:text-white hover:bg-neutral-800 transition';
+        }
+      });
+
+      const labels = {
+        search: 'Mode: Search Results',
+        viewer: 'Mode: Web Viewer',
+        pdf: 'Mode: PDF Reader',
+        form: 'Mode: Form Filler'
+      };
+      document.getElementById('mode-badge').textContent = labels[newMode];
+
+      if (newMode === 'viewer') {
+        state.viewerLeftView = 'contents';
+      }
+
+      renderLayout();
+    }
+
+    function renderLayout() {
+      const leftTabsBar = document.getElementById('left-tabs-bar');
+      const leftSearchFilter = document.getElementById('left-search-filter');
+      const leftCondensedResults = document.getElementById('left-condensed-results');
+      const leftContentsIndex = document.getElementById('left-contents-index');
+      const leftFormSearch = document.getElementById('left-form-search');
+      const leftFormFieldsIndex = document.getElementById('left-form-fields-index');
+
+      const rightSearchResults = document.getElementById('right-search-results');
+      const rightWebViewer = document.getElementById('right-web-viewer');
+      const rightPdfViewer = document.getElementById('right-pdf-viewer');
+      const rightFormDropzone = document.getElementById('right-form-dropzone');
+      const rightFormEditor = document.getElementById('right-form-editor');
+
+      [
+        leftTabsBar, leftSearchFilter, leftCondensedResults, leftContentsIndex,
+        leftFormSearch, leftFormFieldsIndex,
+        rightSearchResults, rightWebViewer, rightPdfViewer, rightFormDropzone, rightFormEditor
+      ].forEach(el => el.classList.add('hidden'));
+      leftTabsBar.classList.remove('grid');
+
+      const filteredDocs = getFilteredDocs();
+      document.getElementById('condensed-count').textContent = filteredDocs.length;
+
+      if (state.mode === 'search') {
+        leftSearchFilter.classList.remove('hidden');
+        rightSearchResults.classList.remove('hidden');
+        renderResultsTable(filteredDocs);
+      }
+
+      if (state.mode === 'viewer') {
+        leftTabsBar.classList.remove('hidden');
+        leftTabsBar.classList.add('grid');
+
+        if (state.animateTabsNext) {
+          leftTabsBar.classList.remove('slide-left-shrink');
+          void leftTabsBar.offsetWidth;
+          leftTabsBar.classList.add('slide-left-shrink');
+          state.animateTabsNext = false;
+        }
+
+        syncViewerTabsUI();
+
+        if (state.viewerLeftView === 'results') {
+          leftCondensedResults.classList.remove('hidden');
+          renderCondensedResults(filteredDocs);
+        } else if (state.viewerLeftView === 'filter') {
+          leftSearchFilter.classList.remove('hidden');
+        } else {
+          leftContentsIndex.classList.remove('hidden');
+          renderContentsIndex();
+        }
+
+        rightWebViewer.classList.remove('hidden');
+        renderWebViewer();
+      }
+
+      if (state.mode === 'pdf') {
+        leftContentsIndex.classList.remove('hidden');
+        renderContentsIndex();
+        rightPdfViewer.classList.remove('hidden');
+        renderPdfView();
+      }
+
+      if (state.mode === 'form') {
+        if (state.selectedFormId) {
+          leftFormFieldsIndex.classList.remove('hidden');
+          rightFormEditor.classList.remove('hidden');
+          renderActiveForm();
+        } else {
+          leftFormSearch.classList.remove('hidden');
+          rightFormDropzone.classList.remove('hidden');
+          renderFormSearchList(document.getElementById('form-template-search').value);
+        }
+      }
+    }
+
+    function syncViewerTabsUI() {
+      const tabRes = document.getElementById('left-tab-results');
+      const tabSec = document.getElementById('left-tab-secondary');
+
+      if (state.viewerLeftView === 'results') {
+        tabSec.textContent = 'Filter';
+        tabRes.className = 'px-3 py-2.5 text-center border-b-2 border-amber-400 text-amber-400 bg-neutral-800/40 transition';
+        tabSec.className = 'px-3 py-2.5 text-center border-b-2 border-transparent text-neutral-400 hover:text-amber-400 transition';
+      } else if (state.viewerLeftView === 'filter') {
+        tabSec.textContent = 'Filter';
+        tabSec.className = 'px-3 py-2.5 text-center border-b-2 border-amber-400 text-amber-400 bg-neutral-800/40 transition';
+        tabRes.className = 'px-3 py-2.5 text-center border-b-2 border-transparent text-neutral-400 hover:text-amber-400 transition';
+      } else {
+        tabSec.textContent = 'Contents';
+        tabSec.className = 'px-3 py-2.5 text-center border-b-2 border-amber-400 text-amber-400 bg-neutral-800/40 transition';
+        tabRes.className = 'px-3 py-2.5 text-center border-b-2 border-transparent text-neutral-400 hover:text-amber-400 transition';
+      }
+    }
+
+    function getFilteredDocs() {
+      return DOCUMENTS.filter(doc => {
+        const q = state.filters.query.trim().toLowerCase();
+        const matchQuery = !q || doc.number.toLowerCase().includes(q) || doc.title.toLowerCase().includes(q);
+        const matchCat = state.filters.category === 'All' || doc.category === state.filters.category;
+        const matchAcc = state.filters.access === 'All' || doc.access === state.filters.access;
+        const matchSer = state.filters.series === 'All' || doc.series === state.filters.series;
+        return matchQuery && matchCat && matchAcc && matchSer;
+      });
+    }
+
+    function openResultInWebViewer(docId, sourceEl = null, shouldAnimate = true) {
+      const doc = DOCUMENTS.find(d => d.id === docId) || DOCUMENTS[0];
+      state.selectedDocId = doc.id;
+      state.viewerLeftView = 'contents';
+      if (shouldAnimate) {
+        state.animateTabsNext = true;
+        playSlideLeftIntoResultsTab(doc, sourceEl);
+      }
+      setMode('viewer');
+    }
+
+    function renderResultsTable(docs) {
+      const isLight = state.theme === 'light';
+      document.getElementById('results-count-label').textContent = docs.length;
+      const tbody = document.getElementById('results-table-body');
+      tbody.innerHTML = '';
+
+      docs.forEach(doc => {
+        const tr = document.createElement('tr');
+        const isSelected = doc.id === state.selectedDocId;
+        tr.className = `cursor-pointer transition ${
+          isSelected
+            ? 'bg-amber-400/15'
+            : (isLight ? 'hover:bg-stone-100' : 'hover:bg-neutral-700/40')
+        }`;
+        tr.addEventListener('click', () => openResultInWebViewer(doc.id, tr, true));
+
+        const numColor = isLight ? 'text-amber-700' : 'text-amber-400';
+        const btnCls = isLight
+          ? 'px-3 py-1 text-xs font-medium bg-white hover:bg-stone-100 text-neutral-800 border border-stone-300 rounded shadow-2xs'
+          : 'px-3 py-1 text-xs font-medium bg-[#222222] hover:bg-neutral-700 text-neutral-100 border border-neutral-500 rounded';
+
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 align-top">
+            <div class="font-bold ${numColor}">${doc.number}</div>
+            <div class="text-xs opacity-70">${doc.subLabel}</div>
+          </td>
+          <td class="py-3.5 px-4 align-top font-semibold">${doc.title}</td>
+          <td class="py-3.5 px-4 align-top opacity-80 hidden sm:table-cell">${doc.updated}</td>
+          <td class="py-3.5 px-4 align-top opacity-80 hidden md:table-cell">${doc.access}</td>
+          <td class="py-3.5 px-4 align-top text-right whitespace-nowrap" onclick="event.stopPropagation()">
+            <div class="inline-flex gap-1.5">
+              ${doc.hasWeb ? `<button type="button" data-open-web="${doc.id}" class="${btnCls}">Web</button>` : ''}
+              ${doc.hasPdf ? `<button type="button" data-open-pdf="${doc.id}" class="${btnCls}">PDF</button>` : ''}
+            </div>
+          </td>
+        `;
+
+        tr.querySelector('[data-open-web]')?.addEventListener('click', () => openResultInWebViewer(doc.id, tr, true));
+        tr.querySelector('[data-open-pdf]')?.addEventListener('click', () => {
+          state.selectedDocId = doc.id;
+          setMode('pdf');
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderCondensedResults(docs) {
+      const container = document.getElementById('condensed-results-list');
+      container.innerHTML = '';
+      docs.forEach(doc => {
+        const active = doc.id === state.selectedDocId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-2.5 rounded border transition ${
+          active
+            ? 'bg-amber-400/20 border-amber-400 font-semibold'
+            : 'border-neutral-600/50 hover:border-amber-400/70'
+        }`;
+        btn.innerHTML = `
+          <div class="font-bold text-xs text-amber-500">${doc.number}</div>
+          <div class="text-xs line-clamp-2 mt-0.5">${doc.title}</div>
+        `;
+        // Selecting a result from the left container switches back to Web Viewer with Contents tab & updated tabs
+        btn.addEventListener('click', () => openResultInWebViewer(doc.id, btn, false));
+        container.appendChild(btn);
+      });
+    }
+
+    function renderContentsIndex() {
+      const doc = DOCUMENTS.find(d => d.id === state.selectedDocId) || DOCUMENTS[0];
+      document.getElementById('contents-doc-title').textContent = doc.number;
+      document.getElementById('contents-doc-meta').textContent = doc.updated;
+
+      const filterText = (document.getElementById('contents-search-input').value || '').toLowerCase();
+      const list = document.getElementById('contents-outline-list');
+      list.innerHTML = '';
+
+      doc.contents
+        .filter(item => !filterText || item.title.toLowerCase().includes(filterText))
+        .forEach(item => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left px-2.5 py-2 rounded hover:bg-amber-400/15 flex items-center justify-between gap-2 transition';
+          btn.innerHTML = `
+            <span class="text-xs font-medium">${item.title}</span>
+            <span class="text-[11px] opacity-65 font-mono">p.${item.page}</span>
+          `;
+          btn.addEventListener('click', () => {
+            if (state.mode === 'pdf') {
+              const targetPage = document.getElementById(`pdf-page-${item.page}`);
+              targetPage?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              if (state.mode !== 'viewer') setMode('viewer');
+              const target = document.getElementById(`wv-sec-${item.id}`);
+              target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+          li.appendChild(btn);
+          list.appendChild(li);
+        });
+    }
+
+    function renderWebViewer() {
+      const isLight = state.theme === 'light';
+      const doc = DOCUMENTS.find(d => d.id === state.selectedDocId) || DOCUMENTS[0];
+      document.getElementById('wv-doc-number').textContent = doc.number;
+      document.getElementById('wv-doc-category').textContent = doc.subLabel;
+      document.getElementById('wv-doc-title').textContent = doc.title;
+
+      const secCls = isLight
+        ? 'bg-amber-50/50 border border-stone-200 rounded-lg p-5 scroll-mt-4 text-neutral-900'
+        : 'bg-[#222222] border border-neutral-700 rounded-lg p-5 scroll-mt-4 text-neutral-100';
+
+      const bodyCls = isLight ? 'text-sm text-neutral-700 leading-relaxed' : 'text-sm text-neutral-300 leading-relaxed';
+
+      const body = document.getElementById('wv-article-body');
+      body.innerHTML = doc.contents.map(sec => `
+        <section id="wv-sec-${sec.id}" class="${secCls}">
+          <h3 class="text-base font-bold mb-2">${sec.title}</h3>
+          <p class="${bodyCls}">${sec.body}</p>
+        </section>
+      `).join('');
+    }
+
+    async function renderPdfView() {
+      const doc = DOCUMENTS.find(d => d.id === state.selectedDocId) || DOCUMENTS[0];
+      document.getElementById('pdf-doc-label').textContent = `${doc.number}.pdf`;
+      const wrap = document.getElementById('pdf-canvas-wrap');
+      const note = document.getElementById('pdf-fallback-note');
+
+      wrap.querySelectorAll('.pdf-page-block').forEach(el => el.remove());
+
+      if (state.pdfDoc) {
+        state.pdfTotalPages = state.pdfDoc.numPages;
+        document.getElementById('pdf-page-info').textContent = `Scroll · ${state.pdfTotalPages} pages`;
+        note.classList.add('hidden');
+
+        for (let pageNum = 1; pageNum <= state.pdfDoc.numPages; pageNum++) {
+          const page = await state.pdfDoc.getPage(pageNum);
+          const viewport = page.getViewport({ scale: 1.2 });
+
+          const block = document.createElement('div');
+          block.id = `pdf-page-${pageNum}`;
+          block.dataset.pageNum = pageNum;
+          block.className = 'pdf-page-block flex flex-col items-center gap-1.5 w-full scroll-mt-4';
+
+          const canvas = document.createElement('canvas');
+          canvas.className = 'shadow-xl bg-white max-w-full rounded-sm';
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+
+          const caption = document.createElement('span');
+          caption.className = 'text-[11px] font-mono text-neutral-400';
+          caption.textContent = `Page ${pageNum} of ${state.pdfDoc.numPages}`;
+
+          block.appendChild(canvas);
+          block.appendChild(caption);
+          wrap.appendChild(block);
+
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        }
+      } else {
+        const pages = doc.contents.length || 1;
+        state.pdfTotalPages = pages;
+        document.getElementById('pdf-page-info').textContent = `Scroll · ${pages} preview pages`;
+        note.classList.remove('hidden');
+
+        for (let i = 0; i < pages; i++) {
+          const pageNum = i + 1;
+          const sec = doc.contents[i] || doc.contents[0];
+
+          const block = document.createElement('div');
+          block.id = `pdf-page-${pageNum}`;
+          block.dataset.pageNum = pageNum;
+          block.className = 'pdf-page-block flex flex-col items-center gap-1.5 w-full scroll-mt-4';
+
+          const canvas = document.createElement('canvas');
+          canvas.className = 'shadow-xl bg-white max-w-full rounded-sm';
+          canvas.width = 640;
+          canvas.height = 420;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = state.theme === 'light' ? '#fffbeb' : '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#111827';
+          ctx.font = 'bold 18px sans-serif';
+          ctx.fillText(`${doc.number} — ${doc.title}`, 32, 48);
+          ctx.fillStyle = '#6b7280';
+          ctx.font = '13px monospace';
+          ctx.fillText(`Scrollable Preview Page ${pageNum} of ${pages}`, 32, 76);
+
+          if (sec) {
+            ctx.fillStyle = '#1f2937';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillText(sec.title, 32, 120);
+            ctx.font = '14px sans-serif';
+            ctx.fillText(sec.body.slice(0, 78), 32, 150);
+            if (sec.body.length > 78) ctx.fillText(sec.body.slice(78, 156), 32, 172);
+          }
+
+          const caption = document.createElement('span');
+          caption.className = 'text-[11px] font-mono text-neutral-400';
+          caption.textContent = `Page ${pageNum} of ${pages}`;
+
+          block.appendChild(canvas);
+          block.appendChild(caption);
+          wrap.appendChild(block);
+        }
+      }
+    }
+
+    document.getElementById('pdf-canvas-wrap').addEventListener('scroll', (e) => {
+      const container = e.currentTarget;
+      const blocks = container.querySelectorAll('.pdf-page-block');
+      let current = 1;
+      blocks.forEach(b => {
+        if (b.offsetTop - container.scrollTop <= container.clientHeight * 0.45) {
+          current = Number(b.dataset.pageNum) || current;
+        }
+      });
+      document.getElementById('pdf-page-info').textContent = `Scroll · Page ${current} of ${state.pdfTotalPages}`;
+    });
+
+    function renderFormSearchList(query) {
+      const q = (query || '').trim().toLowerCase();
+      const box = document.getElementById('form-template-results');
+      box.innerHTML = '';
+
+      FORM_TEMPLATES
+        .filter(t => !q || t.code.toLowerCase().includes(q) || t.title.toLowerCase().includes(q))
+        .forEach(tpl => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left p-3 rounded border border-neutral-600/60 hover:border-amber-400 transition';
+          btn.innerHTML = `
+            <div class="text-xs font-bold text-amber-500">${tpl.code}</div>
+            <div class="text-xs opacity-85 mt-0.5 line-clamp-1">${tpl.title}</div>
+          `;
+          btn.addEventListener('click', () => openFormTemplate(tpl.id, {}));
+          box.appendChild(btn);
+        });
+    }
+
+    function openFormTemplate(templateId, initialValues = {}) {
+      state.selectedFormId = templateId;
+      state.formValues = { ...initialValues };
+      state.fieldsLocked = false;
+      document.getElementById('btn-lock-fields').textContent = 'Lock fields';
+      document.getElementById('form-status-text').textContent = Object.keys(initialValues).length
+        ? 'Loaded submission data.'
+        : 'Started a blank submission.';
+      renderLayout();
+    }
+
+    function renderActiveForm() {
+      const tpl = FORM_TEMPLATES.find(t => t.id === state.selectedFormId) || FORM_TEMPLATES[0];
+      document.getElementById('active-form-index-title').textContent = tpl.code;
+      document.getElementById('form-banner-name').textContent = tpl.edition;
+      document.getElementById('form-sheet-title').textContent = tpl.title;
+      document.getElementById('form-sheet-subtitle').textContent = tpl.subtitle;
+
+      const indexList = document.getElementById('form-field-index-list');
+      indexList.innerHTML = '';
+
+      const fieldsContainer = document.getElementById('form-dynamic-fields');
+      fieldsContainer.innerHTML = '';
+
+      tpl.fields.forEach((field, idx) => {
+        const val = state.formValues[field.id] ?? '';
+
+        const li = document.createElement('li');
+        const jumpBtn = document.createElement('button');
+        jumpBtn.type = 'button';
+        jumpBtn.className = 'w-full text-left px-2.5 py-2 rounded hover:bg-amber-400/15 flex items-center justify-between gap-2 transition';
+        jumpBtn.innerHTML = `
+          <span class="truncate">${idx + 1}. ${field.label}</span>
+          <span class="text-[10px] text-amber-500 font-mono">JUMP</span>
+        `;
+        jumpBtn.addEventListener('click', () => {
+          const targetWrap = document.getElementById(`wrap-${field.id}`);
+          targetWrap?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetWrap?.classList.add('ring-2', 'ring-amber-400');
+          setTimeout(() => targetWrap?.classList.remove('ring-2', 'ring-amber-400'), 1200);
+        });
+        li.appendChild(jumpBtn);
+        indexList.appendChild(li);
+
+        const wrap = document.createElement('div');
+        wrap.id = `wrap-${field.id}`;
+        wrap.className = 'border border-neutral-600/50 rounded p-3 transition';
+
+        let inputHtml = '';
+        if (field.type === 'select') {
+          inputHtml = `
+            <select data-field-id="${field.id}" ${state.fieldsLocked ? 'disabled' : ''}
+              class="form-control-input mt-1.5 w-full bg-white text-neutral-900 border border-neutral-400 rounded px-3 py-1.5 text-sm disabled:bg-neutral-200">
+              ${field.options.map(opt => `<option value="${opt}" ${val === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+            </select>
+          `;
+        } else {
+          inputHtml = `
+            <input type="${field.type}" data-field-id="${field.id}" value="${val}" placeholder="${field.placeholder || ''}"
+              ${state.fieldsLocked ? 'disabled' : ''}
+              class="form-control-input mt-1.5 w-full bg-white text-neutral-900 border border-neutral-400 rounded px-3 py-1.5 text-sm disabled:bg-neutral-200" />
+          `;
+        }
+
+        wrap.innerHTML = `
+          <label class="block text-xs font-bold uppercase tracking-wide">${field.label}</label>
+          ${inputHtml}
+        `;
+
+        wrap.querySelector('.form-control-input').addEventListener('input', e => {
+          state.formValues[field.id] = e.target.value;
+        });
+        wrap.querySelector('.form-control-input').addEventListener('change', e => {
+          state.formValues[field.id] = e.target.value;
+        });
+
+        fieldsContainer.appendChild(wrap);
+      });
+    }
+
+    // Theme toggle
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('portal_theme', state.theme);
+      applyTheme();
+      setMode(state.mode);
+    });
+
+    // Mode & filter listeners
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => setMode(btn.dataset.mode));
+    });
+
+    document.getElementById('filter-query').addEventListener('input', e => {
+      state.filters.query = e.target.value;
+      renderLayout();
+    });
+    document.getElementById('filter-category').addEventListener('change', e => {
+      state.filters.category = e.target.value;
+      renderLayout();
+    });
+    document.getElementById('filter-access').addEventListener('change', e => {
+      state.filters.access = e.target.value;
+      renderLayout();
+    });
+    document.querySelectorAll('.series-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        state.filters.series = pill.dataset.series;
+        document.querySelectorAll('.series-pill').forEach(p => {
+          p.className = p.dataset.series === state.filters.series
+            ? 'series-pill px-2.5 py-1 text-xs rounded-full bg-amber-400 text-neutral-950 font-semibold'
+            : 'series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100';
+        });
+        renderLayout();
+      });
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      state.filters = { query: '', category: 'All', access: 'All', series: 'All' };
+      document.getElementById('filter-query').value = '';
+      document.getElementById('filter-category').value = 'All';
+      document.getElementById('filter-access').value = 'All';
+      renderLayout();
+    });
+
+    document.getElementById('left-tab-results').addEventListener('click', () => {
+      state.viewerLeftView = 'results';
+      renderLayout();
+    });
+    document.getElementById('left-tab-secondary').addEventListener('click', () => {
+      if (state.viewerLeftView === 'results') {
+        state.viewerLeftView = 'filter';
+      } else if (state.viewerLeftView === 'filter') {
+        state.viewerLeftView = 'contents';
+      } else {
+        state.viewerLeftView = 'contents';
+      }
+      renderLayout();
+    });
+    document.getElementById('back-to-search-btn').addEventListener('click', () => {
+      setMode('search');
+    });
+    document.getElementById('contents-search-input').addEventListener('input', renderContentsIndex);
+    document.getElementById('wv-open-pdf-btn').addEventListener('click', () => setMode('pdf'));
+
+    document.getElementById('pdf-file-input').addEventListener('change', async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        state.pdfDoc = await window.pdfjsLib.getDocument({ data: buf }).promise;
+        document.getElementById('pdf-doc-label').textContent = file.name;
+        renderPdfView();
+      }
+    });
+
+    document.getElementById('form-template-search').addEventListener('input', e => {
+      renderFormSearchList(e.target.value);
+    });
+    document.getElementById('new-form-btn').addEventListener('click', () => {
+      openFormTemplate(FORM_TEMPLATES[0].id, {});
+    });
+    document.getElementById('change-form-btn').addEventListener('click', () => {
+      state.selectedFormId = null;
+      renderLayout();
+    });
+
+    function handleJsonUpload(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const tplId = parsed.templateId || FORM_TEMPLATES[0].id;
+          const values = parsed.values || parsed;
+          openFormTemplate(tplId, typeof values === 'object' ? values : {});
+          document.getElementById('form-status-text').textContent = `Loaded ${file.name}.`;
+        } catch {
+          alert('Invalid JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    document.getElementById('json-file-input').addEventListener('change', e => handleJsonUpload(e.target.files?.[0]));
+    document.getElementById('btn-load-json').addEventListener('change', e => handleJsonUpload(e.target.files?.[0]));
+
+    const dropLabel = document.getElementById('json-drop-label');
+    dropLabel.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropLabel.classList.add('border-amber-400', 'bg-amber-400/10');
+    });
+    dropLabel.addEventListener('dragleave', () => {
+      dropLabel.classList.remove('border-amber-400', 'bg-amber-400/10');
+    });
+    dropLabel.addEventListener('drop', e => {
+      e.preventDefault();
+      dropLabel.classList.remove('border-amber-400', 'bg-amber-400/10');
+      handleJsonUpload(e.dataTransfer.files?.[0]);
+    });
+
+    document.getElementById('btn-clear-form').addEventListener('click', () => {
+      state.formValues = {};
+      renderActiveForm();
+      document.getElementById('form-status-text').textContent = 'Form cleared.';
+    });
+
+    document.getElementById('btn-save-form').addEventListener('click', () => {
+      const payload = JSON.stringify({ templateId: state.selectedFormId, values: state.formValues }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${state.selectedFormId || 'submission'}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById('form-status-text').textContent = 'Saved submission JSON.';
+    });
+
+    document.getElementById('btn-lock-fields').addEventListener('click', e => {
+      state.fieldsLocked = !state.fieldsLocked;
+      e.target.textContent = state.fieldsLocked ? 'Unlock fields' : 'Lock fields';
+      renderActiveForm();
+      document.getElementById('form-status-text').textContent = state.fieldsLocked ? 'Fields locked.' : 'Fields unlocked.';
+    });
+
+    document.getElementById('btn-bulk-csv').addEventListener('click', () => {
+      const csv = Object.entries(state.formValues)
+        .map(([k, v]) => `"${k}","${String(v).replace(/"/g, '""')}"`)
+        .join('\n');
+      navigator.clipboard?.writeText(csv);
+      document.getElementById('form-status-text').textContent = 'CSV copied to clipboard.';
+    });
+
+    document.getElementById('btn-print-csv').addEventListener('click', () => {
+      const csv = Object.entries(state.formValues).map(([k, v]) => `${k}: ${v}`).join(' | ');
+      document.getElementById('form-status-text').textContent = csv || 'No field values to print.';
+    });
+
+    document.getElementById('btn-print-form').addEventListener('click', () => window.print());
+
+    applyTheme();
+  </script>
+</body>
+</html>
