@@ -135,14 +135,14 @@
       display: block;
     }
     .gov-text {
-      color: #e5e5e5;
+      color: var(--army-white);
     }
     .gov-link {
-      color: var(--hp1-yellow);
+      color: var(--army-gold);
       text-decoration: underline;
     }
     .gov-link:hover {
-      color: #fef08a;
+      color: var(--army-gold);
     }
 
     /* 2. Sticky Top Bar */
@@ -187,7 +187,13 @@
       display: block;
       color: var(--army-gold);
       font-size: 0.72rem;
+      font-weight: 750;
       text-transform: uppercase;
+      text-shadow:
+        -1px -1px 0 var(--army-black),
+         1px -1px 0 var(--army-black),
+        -1px  1px 0 var(--army-black),
+         1px  1px 0 var(--army-black);
     }
 
     .topbar-right {
@@ -284,18 +290,6 @@
     .theme-toggle:hover #theme-icon .icon-default { display: none; }
     .theme-toggle:hover #theme-icon .icon-hover { display: block; }
 
-    [data-theme="light"] .brand-title small {
-      display: block;
-      color: var(--army-gold);
-      font-size: 0.72rem;
-      font-weight: 750;
-      text-transform: uppercase;
-      text-shadow:
-        -1px -1px 0 var(--army-black),
-         1px -1px 0 var(--army-black),
-        -1px  1px 0 var(--army-black),
-         1px  1px 0 var(--army-black);
-    }
 
     /* ==================== APD LOGO LOCKUP (THIN / LIGHT STYLE) ==================== */
     .apd-hero-logo {
@@ -539,16 +533,47 @@
       flex-shrink: 0;
       transition: transform 160ms ease;
     }
-    .apd-category-trigger[aria-expanded="true"] .apd-chevron {
-      transform: rotate(180deg);
+    .apd-category-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 193px; /* Keeps the divider aligned with the dropdown's left edge */
+      min-width: 0;
+      height: 38px;
+      padding: 0 6px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--army-white);
+      font-size: 0.98rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .apd-category-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 163px; /* Aligns left edge & adjacent divider with the 185px dropdown */
+      min-width: 0;
+      height: 38px;
+      padding: 0 6px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--army-white);
+      font-size: 0.98rem;
+      font-weight: 500;
+      white-space: nowrap;
     }
 
-    /* Category Dropdown Menu (Positioned outside overflow:hidden roller) */
+    /* Tighter dropdown width sized for "Strategic Documents" + checkmark */
     .apd-category-menu {
       position: absolute;
-      top: 60px; /* 54px bar height + 6px gap */
+      top: 60px;
       right: 0;
-      width: 215px;
+      width: 185px;
       border-radius: 10px;
       border: 1.5px solid var(--army-gold);
       background-color: var(--army-black);
@@ -570,8 +595,8 @@
 
     /* Compact Header Dropdown Offset */
     .compact-search-wrap .apd-category-menu {
-      top: 46px; /* 40px compact bar height + 6px gap */
-      width: 185px;
+      top: 46px;
+      width: 172px;
     }
 
     .apd-category-option {
@@ -579,7 +604,7 @@
       border: 0;
       background: transparent;
       color: inherit;
-      padding: 9px 16px;
+      padding: 8px 14px;
       text-align: left;
       font-size: 0.92rem;
       display: flex;
@@ -630,7 +655,7 @@
       border-radius: 8px;
       border: 2px solid var(--army-gold);
       background-color: var(--army-black);
-      color: var(--army-white);
+      color: var(--army-gold);
       font-size: 0.95rem;
       font-weight: 500;
       transition: background-color 140ms ease, color 140ms ease;
@@ -639,12 +664,13 @@
       background-color: rgba(255, 204, 1, 0.14);
     }
     [data-theme="light"] .apd-btn-search {
-      background-color: var(--army-white);
+      background-color: transparent;
       color: var(--army-black);
       border-color: #404040;
     }
     [data-theme="light"] .apd-btn-search:hover {
-      background-color: #f3f4f6;
+      background-color: rgba(255, 204, 1, 0.14);     
+      border-color: var(--army-gold)
     }
 
     .apd-btn-ask {
@@ -674,7 +700,26 @@
       background-color: var(--army-gold);
     }
     [data-theme="light"] .apd-btn-ask {
-      border-color: #262626;
+    border-color: var(--army-black);
+    text-shadow: 
+    -1px -1px 0 var(--army-black),  
+     1px -1px 0 var(--army-black),
+    -1px  1px 0 var(--army-black),
+     1px  1px 0 var(--army-black);
+    }
+    [data-theme="light"] .apd-btn-ask:hover,
+    [data-theme="light"] .apd-btn-ask.ask-active {
+      background-color: var(--army-gold);
+      color: var(--army-black);
+      text-shadow: none; 
+    }
+
+    [data-theme="light"] .apd-btn-ask:hover {
+      filter: brightness(1.04);
+    }
+
+    [data-theme="light"] .apd-btn-ask.ask-active {
+      box-shadow: 0 0 0 2px var(--army-gold);
     }
 
     /* Compact Header Variant when docked into top right nav */
@@ -714,10 +759,11 @@
       height: 18px;
     }
     .compact-search-wrap .apd-category-trigger {
-      min-width: 108px;
+      width: 168px; /* Aligns with the 185px compact dropdown */
+      min-width: 0;
       height: 30px;
       padding: 0 4px;
-      font-size: 0.76rem;
+      font-size: 0.84rem;
       gap: 4px;
     }
     .compact-search-wrap .apd-chevron {
@@ -749,15 +795,16 @@
       background-color: var(--army-black);
       border-top: 1px solid #404040;
       font-size: 0.75rem;
-      color: #d4d4d4;
+      color: var(--army-white);
     }
     .footer-main {
       max-width: 80rem;
       margin: 0 auto;
-      padding: 0.5rem 1.5rem;
+      padding: 0.5rem 1.5rem 0.10rem;
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 2rem;
+      row-gap: 0.75rem;
       align-items: center;
     }
     .footer-col-seals {
@@ -788,7 +835,7 @@
       margin: 0;
       padding-left: 1.5rem;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--army-white);
       font-size: 0.875rem;
     }
     .contact-row {
@@ -801,7 +848,7 @@
       width: 16px;
       height: 16px;
       flex-shrink: 0;
-      color: #d4d4d4;
+      color: var(--army-white);
       margin-top: 2px;
     }
     .contact-row.center svg { margin-top: 0; }
@@ -836,7 +883,7 @@
       flex-direction: column;
       gap: 0.375rem;
       text-align: right;
-      color: #e5e5e5;
+      color: var(--army-white);
     }
     .policy-list a:hover { text-decoration: underline; }
 
@@ -848,13 +895,15 @@
     .footer-bottom-inner {
       max-width: 80rem;
       margin: 0 auto;
+      padding-top: 0.50rem;
+      border-top: 0.5px solid var(--army-field-02);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 0.25rem 1.25rem;
       font-size: 0.75rem;
-      color: #d4d4d4;
+      color: var(--army-white);
     }
     .footer-bottom-inner a:hover { text-decoration: underline; }
 
@@ -1092,14 +1141,14 @@
             <span>All Categories</span>
             <span class="apd-check" aria-hidden="true">&#10003;</span>
           </button>
-          <button type="button" class="apd-category-option" role="option" data-category="Publications" aria-selected="false">
-            <span>Publications</span>
-            <span class="apd-check" aria-hidden="true"></span>
-          </button>
           <button type="button" class="apd-category-option" role="option" data-category="Forms" aria-selected="false">
             <span>Forms</span>
             <span class="apd-check" aria-hidden="true"></span>
           </button>
+          <button type="button" class="apd-category-option" role="option" data-category="Publications" aria-selected="false">
+            <span>Publications</span>
+            <span class="apd-check" aria-hidden="true"></span>
+          </button>          
           <button type="button" class="apd-category-option" role="option" data-category="Strategic Documents" aria-selected="false">
             <span>Strategic Documents</span>
             <span class="apd-check" aria-hidden="true"></span>
@@ -1127,7 +1176,7 @@
       <div class="footer-col-seals">
         <div class="seal-row">
           <img src="../assets/Army_Seal.png" alt="Official Seal" class="seal-badge">
-          <p style="margin: 0; color: #e5e5e5; line-height: 1.35;">
+          <p style="margin: 0; color: var(--army-white); line-height: 1.35;">
             An official website of the Department of the Army
           </p>
         </div>
@@ -1273,15 +1322,6 @@
         activeTrigger = null;
       };
 
-      const positionDropdownForTrigger = trigger => {
-        if (!categoryMenu || !searchModule || !trigger) return;
-        const moduleRect = searchModule.getBoundingClientRect();
-        const trigRect = trigger.getBoundingClientRect();
-        const rightOffset = Math.max(0, moduleRect.right - trigRect.right);
-        categoryMenu.style.right = `${rightOffset}px`;
-        categoryMenu.style.left = 'auto';
-      };
-
       const setCategory = category => {
         selectedCategory = category;
         categoryLabels.forEach(lbl => {
@@ -1412,7 +1452,6 @@
           const alreadyOpen = activeTrigger === trigger && categoryMenu?.classList.contains('open');
           closeDropdown();
           if (!alreadyOpen && categoryMenu) {
-            positionDropdownForTrigger(trigger);
             categoryMenu.classList.add('open');
             trigger.setAttribute('aria-expanded', 'true');
             activeTrigger = trigger;
