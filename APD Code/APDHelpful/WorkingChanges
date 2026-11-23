@@ -296,7 +296,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 3.25rem;
+      margin-bottom: 2rem;
       user-select: none;
       font-family: 'G.I.', Arial, sans-serif;
       font-weight: 400;
