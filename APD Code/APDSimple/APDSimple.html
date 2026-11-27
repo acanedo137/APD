@@ -215,7 +215,14 @@
       padding: 0;
       flex-shrink: 0;
     }
+    .nav-item {
+      position: relative;
+    }
     .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      white-space: nowrap;
       border: 2px solid transparent;
       border-radius: 4px;
       background: transparent;
@@ -226,11 +233,127 @@
       transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
     }
     .nav-btn:hover,
-    .nav-btn.active {
+    .nav-btn.active,
+    .nav-btn[aria-expanded="true"] {
       background: var(--army-gold);
       color: var(--army-black);
       border-color: var(--army-gold);
       font-weight: 700;
+    }
+    .nav-chevron {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      transition: transform 160ms ease;
+    }
+    .nav-btn[aria-expanded="true"] .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Cascading Multi-Level Navigation Dropdowns */
+    .nav-submenu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 265px;
+      width: max-content;
+      max-width: 360px;
+      list-style: none;
+      margin: 0;
+      padding: 6px 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--army-gold);
+      background-color: var(--army-black);
+      color: var(--army-white);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58);
+      z-index: 80;
+      overflow: visible;
+    }
+    .nav-submenu.open {
+      display: block;
+    }
+    .nav-submenu.align-right {
+      left: auto;
+      right: 0;
+    }
+
+    /* Nested Sub-level Panels (Expand to the Right) */
+    .nav-submenu .nav-submenu {
+      top: -7px;
+      left: calc(100% + 2px);
+      right: auto;
+      z-index: 85;
+    }
+    /* Invisible hover bridge across the 2px gap between parent and right child */
+    .nav-submenu .nav-submenu::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -10px;
+      width: 12px;
+    }
+    /* Flip left ONLY if expanding right would overflow the viewport edge */
+    .nav-submenu .nav-submenu.flip-left {
+      left: auto;
+      right: calc(100% + 2px);
+    }
+    .nav-submenu .nav-submenu.flip-left::before {
+      left: auto;
+      right: -10px;
+    }
+
+    [data-theme="light"] .nav-submenu {
+      background-color: var(--army-white);
+      color: var(--army-black);
+      border: 1.5px solid var(--army-gold);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-menu-item {
+      position: relative;
+    }
+    .nav-menu-link {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 8px 14px;
+      text-align: left;
+      font-size: 0.89rem;
+      font-weight: 500;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .nav-menu-link:hover,
+    .nav-menu-link:focus-visible,
+    .nav-menu-item.sub-open > .nav-menu-link {
+      background-color: rgba(255, 204, 1, 0.16);
+      color: var(--army-gold);
+      outline: none;
+    }
+    [data-theme="light"] .nav-menu-link:hover,
+    [data-theme="light"] .nav-menu-link:focus-visible,
+    [data-theme="light"] .nav-menu-item.sub-open > .nav-menu-link {
+      background-color: rgba(255, 204, 1, 0.22);
+      color: #8f6900;
+      font-weight: 600;
+    }
+    .nav-sub-arrow {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.85;
+      transition: transform 140ms ease;
+    }
+    .nav-menu-item.sub-open > .nav-menu-link .nav-sub-arrow {
+      opacity: 1;
+      transform: translateX(2px);
     }
 
     /* Compact Header Search (Hidden at top, revealed ONLY when scrolled) */
@@ -752,6 +875,132 @@
       padding: 6.25rem 1.5rem 4.5rem;
     }
 
+    /* Strategic Documents Dialog Modal */
+    .sd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .sd-backdrop.open {
+      display: flex;
+    }
+    .sd-dialog {
+      width: min(1060px, 100%);
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      border: 1.5px solid var(--army-gold);
+      background-color: var(--army-black);
+      color: var(--army-white);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
+      overflow: hidden;
+    }
+    [data-theme="light"] .sd-dialog {
+      background-color: var(--army-white);
+      color: var(--army-black);
+    }
+    .sd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.35rem;
+      border-bottom: 1px solid var(--army-field-01);
+    }
+    .sd-title-group h2 {
+      font-size: 1.2rem;
+      font-weight: 750;
+      letter-spacing: 0.03em;
+      color: var(--army-gold);
+    }
+    [data-theme="light"] .sd-title-group h2 {
+      color: var(--army-black);
+    }
+    .sd-title-group p {
+      font-size: 0.82rem;
+      color: var(--theme-muted);
+      margin-top: 2px;
+    }
+    .sd-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1.5px solid var(--army-field-01);
+      background: transparent;
+      color: inherit;
+      font-size: 1.25rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sd-close:hover {
+      border-color: var(--army-gold);
+      background: var(--army-gold);
+      color: var(--army-black);
+    }
+    .sd-table-wrap {
+      overflow: auto;
+      padding: 1rem 1.35rem 1.35rem;
+    }
+    .sd-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .sd-table th,
+    .sd-table td {
+      border: 1px solid #404040;
+      padding: 0.58rem 0.72rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    [data-theme="light"] .sd-table th,
+    [data-theme="light"] .sd-table td {
+      border-color: #c5c5c7;
+    }
+    .sd-table thead th {
+      background-color: #161414;
+      color: var(--army-gold);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      position: sticky;
+      top: 0;
+    }
+    [data-theme="light"] .sd-table thead th {
+      background-color: #ececee;
+      color: var(--army-black);
+    }
+    .sd-table tbody tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+    [data-theme="light"] .sd-table tbody tr:nth-child(even) {
+      background-color: #f6f6f7;
+    }
+    .sd-doc-btn {
+      border: 0;
+      background: transparent;
+      color: var(--army-gold);
+      text-align: left;
+      text-decoration: underline;
+      font-weight: 600;
+      padding: 0;
+    }
+    [data-theme="light"] .sd-doc-btn {
+      color: #0b5ed7;
+    }
+    .sd-doc-btn:hover {
+      opacity: 0.85;
+    }
+
     /* Footer */
     footer.hp1-footer {
       background-color: var(--army-black);
@@ -871,7 +1120,7 @@
 
     .toast {
       position: fixed;
-      z-index: 60;
+      z-index: 95;
       right: 1rem;
       bottom: 1rem;
       padding: 0.7rem 0.95rem;
@@ -911,7 +1160,27 @@
       }
       .topbar-right.open { display: flex; }
       .nav-list { flex-direction: column; align-items: stretch; }
-      .nav-btn { text-align: left; width: 100%; }
+      .nav-btn { text-align: left; width: 100%; justify-content: space-between; }
+
+      /* Stack cascading menus cleanly inside the mobile drawer */
+      .nav-submenu,
+      .nav-submenu .nav-submenu,
+      .nav-submenu .nav-submenu.flip-left {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 4px 0 6px 12px;
+        padding: 4px 0;
+        border-radius: 0;
+        border-width: 0 0 0 2px;
+        box-shadow: none;
+      }
+      .nav-submenu .nav-submenu::before { display: none; }
+      .nav-menu-item.sub-open > .nav-menu-link .nav-sub-arrow {
+        transform: rotate(90deg);
+      }
+
       .compact-search-wrap.visible {
         max-width: 100%;
         width: 100%;
@@ -980,11 +1249,36 @@
 
       <div class="topbar-right" id="topbar-right">
         <nav aria-label="Primary">
-          <ul class="nav-list">
-            <li><button class="nav-btn" type="button" data-group-jump="Forms">Forms</button></li>
-            <li><button class="nav-btn" type="button" data-group-jump="Publications">Publications</button></li>
-            <li><button class="nav-btn" type="button" data-group-jump="Strategic Documents">Strategic Documents</button></li>
-            <li><button class="nav-btn" type="button" data-group-jump="Resources">Resources</button></li>
+          <ul class="nav-list" id="primary-nav-list">
+            <li class="nav-item">
+              <button class="nav-btn" type="button" data-group-jump="Forms" aria-haspopup="true" aria-expanded="false">
+                <span>Forms</span>
+                <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" type="button" data-group-jump="Publications" aria-haspopup="true" aria-expanded="false">
+                <span>Publications</span>
+                <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" type="button" data-group-jump="Strategic Documents">
+                <span>Strategic Documents</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" type="button" data-group-jump="Resources" aria-haspopup="true" aria-expanded="false">
+                <span>Resources</span>
+                <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+            </li>
           </ul>
         </nav>
 
@@ -1132,6 +1426,33 @@
     </div>
   </main>
 
+  <!-- Strategic Documents Modal -->
+  <div class="sd-backdrop" id="sd-backdrop" role="dialog" aria-modal="true" aria-labelledby="sd-modal-title">
+    <div class="sd-dialog">
+      <div class="sd-header">
+        <div class="sd-title-group">
+          <h2 id="sd-modal-title">STRATEGIC DOCUMENTS</h2>
+          <p>There are 12 records.</p>
+        </div>
+        <button type="button" class="sd-close" id="sd-close" aria-label="Close Strategic Documents">&times;</button>
+      </div>
+      <div class="sd-table-wrap">
+        <table class="sd-table">
+          <thead>
+            <tr>
+              <th>NUMBER</th>
+              <th>STATUS</th>
+              <th>DATE</th>
+              <th>TITLE</th>
+              <th>PROPONENT</th>
+            </tr>
+          </thead>
+          <tbody id="sd-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <!-- 5. Footer -->
   <footer class="hp1-footer">
     <div class="footer-main">
@@ -1251,11 +1572,197 @@
       const categoryMenu = $('#apd-category-menu');
       const categoryOptions = [...document.querySelectorAll('.apd-category-option')];
       const topNavButtons = [...document.querySelectorAll('.nav-btn')];
+      const primaryNavList = $('#primary-nav-list');
+
+      const sdBackdrop = $('#sd-backdrop');
+      const sdClose = $('#sd-close');
+      const sdTableBody = $('#sd-table-body');
+
+      // ==================== MULTI-LEVEL CASCADING NAV DATA ====================
+      const NAV_MENU_DATA = {
+        Forms: [
+          {
+            label: 'DA Forms/Labels/Posters',
+            children: [
+              { label: 'DA Forms 1-999' },
+              { label: 'DA Forms 1000-1999' },
+              { label: 'DA Forms 2000-2999' },
+              { label: 'DA Forms 3000-3999' },
+              { label: 'DA Forms 4000-4999' },
+              { label: 'DA Forms 5000-5999' },
+              { label: 'DA Forms 6000-6999' },
+              { label: 'DA Forms 7000-7999' },
+              { label: 'DA Forms 8000-8999' },
+              { label: 'DA Labels' },
+              { label: 'DA Poster' }
+            ]
+          },
+          {
+            label: 'Other Governmental Agency Forms',
+            children: [
+              { label: 'Department of Defense (DD)' },
+              { label: 'Standard (SF)/Optional (OF)' },
+              { label: 'Defense Health Agency (CAC required)' },
+              { label: 'Department of Veterans Affairs' },
+              { label: 'Office of Government Ethics (OGE)' },
+              { label: 'Office of Personnel Management (OPM)' },
+              { label: 'Government Publishing Office (GPO)' },
+              { label: 'Department of State' }
+            ]
+          },
+          {
+            label: 'Forms Management',
+            children: [
+              { label: 'Forms Management Mission' }
+            ]
+          },
+          {
+            label: 'HQDA Forms',
+            children: [
+              { label: 'HQDA Form 11' },
+              { label: 'HQDA Form 43 (Only Works If Downloaded)' },
+              { label: 'HQDA Form 917' }
+            ]
+          }
+        ],
+        Publications: [
+          {
+            label: 'Administrative',
+            children: [
+              { label: 'Administrative Series Collection' },
+              { label: 'AL - Army ALARACT Messages' },
+              { label: 'Army Dir - Army Directives' },
+              { label: 'AR - Army Regulations' },
+              { label: 'AGO - Army General Orders (Active)' },
+              { label: 'AGO - Army General Orders (Inactive)' },
+              { label: 'DA Memo - Memorandums' },
+              { label: 'HQDA Policy Notices' },
+              { label: 'PAM - DA Pamphlets' },
+              { label: 'Principal Officials’ Guidance' },
+              { label: 'Proponent Policy Memorandum' },
+              { label: 'DoA/EA – SecArmy Delegation of Authority and Executive Agent Memos (CACRequired)' }
+            ]
+          },
+          {
+            label: 'Technical & Equipment',
+            children: [
+              { label: 'EM - Electronic Media' },
+              { label: 'FT - Firing Tables' },
+              { label: 'LO - Lubrication Orders' },
+              { label: 'MWO - Modification Work Orders' },
+              { label: 'SB - Supply Bulletins' },
+              { label: 'SC - Supply Catalogs' },
+              { label: 'TB - Technical Bulletins' },
+              { label: 'TM - Technical Manuals (Range 1-8)' },
+              { label: 'TM - Technical Manuals (Range 9)' },
+              { label: 'TM - Technical Manuals (Range 10)' },
+              { label: 'TM - Technical Manuals (Range 11-4)' },
+              { label: 'TM - Technical Manuals (Range 11-5)' },
+              { label: 'TM - Technical Manuals (Range 11-6 &7)' },
+              { label: 'TM - Technical Manuals (Range >=14)' }
+            ]
+          },
+          {
+            label: 'Training and Doctrine',
+            children: [
+              { label: 'ADP - Army Doctrine Publications' },
+              { label: 'ADRP - Army Doctrine References Publications' },
+              { label: 'ATP - Army Techniques Publications' },
+              { label: 'ATTP - Army Tactics, Techniques, and Procedures' },
+              { label: 'CTA - Common Tables of Allowance' },
+              { label: 'FM - Field Manuals' },
+              { label: 'GTA - Graphic Training Aides' },
+              { label: 'JTA - Joint Tables of Allowance' },
+              { label: 'PB - Professional Bulletins' },
+              { label: 'STP - Soldier Training Publications' },
+              { label: 'TC - Training Circulars' },
+              { label: 'ADN - Army Doctrine Notes' }
+            ]
+          },
+          {
+            label: 'Engineering',
+            children: [
+              { label: 'TM - Technical Manuals' },
+              { label: 'TB - Technical Bulletins' }
+            ]
+          },
+          {
+            label: 'Medical',
+            children: [
+              { label: 'TM - Technical Manuals' },
+              { label: 'TB - Technical Bulletins' },
+              { label: 'SB - Supply Bulletins' },
+              { label: 'SC - Supply Catalogs' }
+            ]
+          },
+          {
+            label: 'Miscellaneous',
+            children: [
+              { label: 'MCM - Manuals for Courts-Martial' }
+            ]
+          }
+        ],
+        Resources: [
+          {
+            label: 'APD Reports',
+            children: [
+              { label: 'Army Publishing Index Custom Report (CAC required)' },
+              { label: 'New Publications' },
+              { label: 'New Forms' },
+              { label: 'Top 50 Web Views' }
+            ]
+          },
+          {
+            label: 'APD Publishing Guidance',
+            children: [
+              { label: 'Publishing Resources (CAC required)' },
+              { label: 'Form Resources (CAC required)' },
+              { label: 'PC/PCO/FMO/EPCO Directory (CAC required)' }
+            ]
+          },
+          {
+            label: 'FAQs',
+            children: [
+              { label: 'Frequently Asked Questions' }
+            ]
+          },
+          {
+            label: 'External Links',
+            children: [
+              { label: 'Links' }
+            ]
+          },
+          {
+            label: 'Printing and Ordering',
+            children: [
+              { label: 'Printing Services' },
+              { label: 'Ordering Services' }
+            ]
+          }
+        ]
+      };
+
+      const STRATEGIC_DOCUMENTS = [
+        { number: 'SD 01 CSA PAPER-01', status: 'ACTIVE', date: '03/16/2021', title: 'ARMY MULTI-DOMAIN TRANSFORMATION, READY TO WIN IN COMPETITION AND CONFLICT', proponent: 'CSA' },
+        { number: 'SD 02 CSA PAPER-02', status: 'ACTIVE', date: '03/01/2021', title: 'THE ARMY IN MILITARY COMPETITION', proponent: 'CSA' },
+        { number: 'SD 03 CSA PAPER-03', status: 'ACTIVE', date: '01/19/2021', title: 'UNITED STATES ARMY - REGAINING ARCTIC DOMINANCE', proponent: 'CSA' },
+        { number: 'SD 04 STRATEGY NOTE 2021-01', status: 'ACTIVE', date: '03/01/2021', title: 'ARMY BIOLOGICAL DEFENSE STRATEGY', proponent: 'G-3/5/7' },
+        { number: 'SD 08 STRATEGY NOTE 2021-02', status: 'ACTIVE', date: '02/01/2022', title: 'ARMY MODERNIZATION STRATEGY: INVESTING IN THE FUTURE', proponent: 'CSA' },
+        { number: 'SD 10 STRATEGY NOTE 2022-02', status: 'ACTIVE', date: '02/08/2022', title: 'SECARMY MESSAGE TO THE FORCE FEBRUARY 2022', proponent: 'SA' },
+        { number: 'SD 11 STRATEGY NOTE 2025', status: 'ACTIVE', date: '03/06/2025', title: 'ARMY UNIFIED NETWORK PLAN 2.0', proponent: 'G-6' },
+        { number: 'SD 12 STRATEGY NOTE 2022-04', status: 'ACTIVE', date: '04/01/2022', title: 'INSTITUTIONAL STRATEGY', proponent: 'G-3/5/7' },
+        { number: 'SD 13 AIMS 2023', status: 'ACTIVE', date: '11/29/2023', title: 'THE ARMY INTELLIGENCE MODERNIZATION STRATEGY', proponent: 'G-2' },
+        { number: 'SD 14 ATAS 2024', status: 'ACTIVE', date: '01/31/2024', title: 'ARMY TALENT ASSESSMENT STRATEGY', proponent: 'G-1' },
+        { number: 'SD 15 WHINSEC 2024-2035', status: 'ACTIVE', date: '06/17/2024', title: 'FORGING RELATIONSHIPS & STRENGTHENING DEMOCRACIES - A STRATEGY FOR THE WESTERN HEMISPHERE INSTITUTE FOR SECURITY COOPERATION, 2024–2035', proponent: 'G-3/5/7' },
+        { number: 'SD 16 ABS 2026', status: 'ACTIVE', date: '09/01/2026', title: 'ARMY BIODEFENSE STRATEGY 2026', proponent: 'G-3/5/7' }
+      ];
 
       let selectedCategory = 'All Categories';
       let askActive = false;
       let isDocked = false;
       let activeTrigger = null;
+      let openRootItem = null;
+      let hoverIntentTimer = null;
       let toastTimer;
 
       const notify = msg => {
@@ -1284,6 +1791,312 @@
         triggers.forEach(tr => tr.setAttribute('aria-expanded', 'false'));
         activeTrigger = null;
       };
+
+      // ==================== STRATEGIC DOCUMENTS TABLE MODAL ====================
+      if (sdTableBody) {
+        STRATEGIC_DOCUMENTS.forEach(doc => {
+          const tr = document.createElement('tr');
+          const tdNum = document.createElement('td');
+          const docBtn = document.createElement('button');
+          docBtn.type = 'button';
+          docBtn.className = 'sd-doc-btn';
+          docBtn.textContent = doc.number;
+          docBtn.addEventListener('click', () => notify(`Selected: ${doc.number}`));
+          tdNum.appendChild(docBtn);
+
+          const tdStatus = document.createElement('td');
+          tdStatus.textContent = doc.status;
+
+          const tdDate = document.createElement('td');
+          tdDate.textContent = doc.date;
+
+          const tdTitle = document.createElement('td');
+          tdTitle.textContent = doc.title;
+
+          const tdProp = document.createElement('td');
+          tdProp.textContent = doc.proponent;
+
+          tr.append(tdNum, tdStatus, tdDate, tdTitle, tdProp);
+          sdTableBody.appendChild(tr);
+        });
+      }
+
+      const openStrategicModal = () => {
+        sdBackdrop?.classList.add('open');
+        sdClose?.focus({ preventScroll: true });
+      };
+
+      const closeStrategicModal = () => {
+        sdBackdrop?.classList.remove('open');
+      };
+
+      sdClose?.addEventListener('click', closeStrategicModal);
+      sdBackdrop?.addEventListener('click', e => {
+        if (e.target === sdBackdrop) closeStrategicModal();
+      });
+
+      // ==================== CASCADING NAV MENU ENGINE ====================
+      const closeSubmenusInside = container => {
+        if (!container) return;
+        container.querySelectorAll('.nav-submenu.open').forEach(sub => {
+          sub.classList.remove('open', 'flip-left', 'align-right');
+          sub.style.top = '';
+        });
+        container.querySelectorAll('.nav-menu-item.sub-open').forEach(mi => {
+          mi.classList.remove('sub-open');
+          mi.querySelector(':scope > .nav-menu-link')?.setAttribute('aria-expanded', 'false');
+        });
+      };
+
+      const closeAllNavMenus = () => {
+        clearTimeout(hoverIntentTimer);
+        document.querySelectorAll('.nav-item').forEach(item => {
+          item.querySelector(':scope > .nav-btn[aria-haspopup="true"]')?.setAttribute('aria-expanded', 'false');
+          closeSubmenusInside(item);
+        });
+        openRootItem = null;
+      };
+
+      const positionSubmenu = (submenu, depth) => {
+        if (!submenu) return;
+        submenu.classList.remove('flip-left', 'align-right');
+        submenu.style.top = '';
+        if (window.innerWidth <= 860) return;
+
+        const pad = 12;
+        const rect = submenu.getBoundingClientRect();
+
+        if (depth === 1) {
+          if (rect.right > window.innerWidth - pad) {
+            submenu.classList.add('align-right');
+          }
+        } else {
+          if (rect.right > window.innerWidth - pad) {
+            submenu.classList.add('flip-left');
+          }
+          // Shift upward if a tall submenu extends past the bottom of the viewport
+          const updatedRect = submenu.getBoundingClientRect();
+          if (updatedRect.bottom > window.innerHeight - pad) {
+            const overflow = updatedRect.bottom - (window.innerHeight - pad);
+            const maxShift = Math.max(0, updatedRect.top - 100);
+            const shift = Math.min(overflow, maxShift);
+            if (shift > 0) {
+              submenu.style.top = `${-7 - shift}px`;
+            }
+          }
+        }
+      };
+
+      const openMenuItemBranch = (menuItem, depth) => {
+        const parentList = menuItem.parentElement;
+        if (parentList) {
+          [...parentList.children].forEach(sibling => {
+            if (sibling !== menuItem && sibling.classList.contains('nav-menu-item')) {
+              sibling.classList.remove('sub-open');
+              sibling.querySelector(':scope > .nav-menu-link')?.setAttribute('aria-expanded', 'false');
+              closeSubmenusInside(sibling);
+            }
+          });
+        }
+
+        const childSubmenu = menuItem.querySelector(':scope > .nav-submenu');
+        if (!childSubmenu) return;
+
+        menuItem.classList.add('sub-open');
+        menuItem.querySelector(':scope > .nav-menu-link')?.setAttribute('aria-expanded', 'true');
+        childSubmenu.classList.add('open');
+        positionSubmenu(childSubmenu, depth + 1);
+      };
+
+      const buildSubmenu = (items, depth, trail) => {
+        const ul = document.createElement('ul');
+        ul.className = 'nav-submenu';
+        ul.setAttribute('role', 'menu');
+        ul.dataset.depth = String(depth);
+
+        items.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'nav-menu-item';
+          li.setAttribute('role', 'none');
+
+          const hasChildren = Array.isArray(item.children) && item.children.length > 0;
+          const nextTrail = [...trail, item.label];
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nav-menu-link';
+          btn.setAttribute('role', 'menuitem');
+          btn.textContent = item.label;
+
+          if (hasChildren) {
+            btn.setAttribute('aria-haspopup', 'true');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.insertAdjacentHTML(
+              'beforeend',
+              '<svg class="nav-sub-arrow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>'
+            );
+          }
+
+          li.appendChild(btn);
+
+          if (hasChildren) {
+            const childMenu = buildSubmenu(item.children, depth + 1, nextTrail);
+            li.appendChild(childMenu);
+          }
+
+          // Hover behavior on desktop (>860px): opens sub-level to the right with smooth diagonal intent
+          li.addEventListener('mouseenter', () => {
+            if (window.innerWidth <= 860) return;
+            clearTimeout(hoverIntentTimer);
+
+            const siblingHasOpen = [...ul.children].some(
+              sib => sib !== li && sib.classList.contains('sub-open')
+            );
+
+            if (hasChildren) {
+              if (siblingHasOpen) {
+                hoverIntentTimer = setTimeout(() => openMenuItemBranch(li, depth), 95);
+              } else {
+                openMenuItemBranch(li, depth);
+              }
+            } else if (siblingHasOpen) {
+              hoverIntentTimer = setTimeout(() => {
+                [...ul.children].forEach(sib => {
+                  sib.classList.remove('sub-open');
+                  sib.querySelector(':scope > .nav-menu-link')?.setAttribute('aria-expanded', 'false');
+                  closeSubmenusInside(sib);
+                });
+              }, 95);
+            }
+          });
+
+          // Click behavior: expand submenu if it has children, or select leaf item
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            clearTimeout(hoverIntentTimer);
+
+            if (hasChildren) {
+              if (window.innerWidth <= 860 && li.classList.contains('sub-open')) {
+                li.classList.remove('sub-open');
+                btn.setAttribute('aria-expanded', 'false');
+                closeSubmenusInside(li);
+              } else {
+                openMenuItemBranch(li, depth);
+              }
+            } else {
+              const rootGroup = nextTrail[0];
+              const rootBtn = primaryNavList?.querySelector(`.nav-btn[data-group-jump="${rootGroup}"]`);
+              setActiveTopNav(rootBtn);
+              setCategory(rootGroup);
+              notify(nextTrail.join(' > '));
+              closeAllNavMenus();
+              $('#topbar-right')?.classList.remove('open');
+              $('#menu-toggle')?.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          // Keyboard navigation inside cascading menu
+          btn.addEventListener('keydown', e => {
+            const siblings = [...ul.querySelectorAll(':scope > .nav-menu-item > .nav-menu-link')];
+            const idx = siblings.indexOf(btn);
+
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              siblings[(idx + 1) % siblings.length]?.focus();
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              siblings[(idx - 1 + siblings.length) % siblings.length]?.focus();
+            } else if (e.key === 'ArrowRight' && hasChildren) {
+              e.preventDefault();
+              openMenuItemBranch(li, depth);
+              li.querySelector(':scope > .nav-submenu > .nav-menu-item > .nav-menu-link')?.focus();
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              if (depth > 1) {
+                const parentItem = ul.closest('.nav-menu-item');
+                if (parentItem) {
+                  parentItem.classList.remove('sub-open');
+                  closeSubmenusInside(parentItem);
+                  const parentBtn = parentItem.querySelector(':scope > .nav-menu-link');
+                  parentBtn?.setAttribute('aria-expanded', 'false');
+                  parentBtn?.focus();
+                }
+              } else {
+                const rootNavItem = ul.closest('.nav-item');
+                const rootBtn = rootNavItem?.querySelector(':scope > .nav-btn');
+                closeAllNavMenus();
+                rootBtn?.focus();
+              }
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              const rootNavItem = ul.closest('.nav-item');
+              const rootBtn = rootNavItem?.querySelector(':scope > .nav-btn');
+              closeAllNavMenus();
+              rootBtn?.focus();
+            }
+          });
+
+          ul.appendChild(li);
+        });
+
+        return ul;
+      };
+
+      // Initialize cascading menus for each top-level nav button
+      document.querySelectorAll('#primary-nav-list > .nav-item').forEach(navItem => {
+        const navBtn = navItem.querySelector(':scope > .nav-btn');
+        const group = navBtn?.dataset.groupJump;
+        const items = NAV_MENU_DATA[group];
+
+        if (navBtn && items?.length) {
+          const level1Menu = buildSubmenu(items, 1, [group]);
+          navItem.appendChild(level1Menu);
+
+          navBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            closeDropdown();
+            closeStrategicModal();
+
+            const wasOpen = openRootItem === navItem && level1Menu.classList.contains('open');
+            closeAllNavMenus();
+
+            if (!wasOpen) {
+              openRootItem = navItem;
+              setActiveTopNav(navBtn);
+              setCategory(group);
+              navBtn.setAttribute('aria-expanded', 'true');
+              level1Menu.classList.add('open');
+              positionSubmenu(level1Menu, 1);
+            }
+          });
+
+          navBtn.addEventListener('keydown', e => {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              closeDropdown();
+              closeStrategicModal();
+              closeAllNavMenus();
+              openRootItem = navItem;
+              setActiveTopNav(navBtn);
+              navBtn.setAttribute('aria-expanded', 'true');
+              level1Menu.classList.add('open');
+              positionSubmenu(level1Menu, 1);
+              level1Menu.querySelector(':scope > .nav-menu-item > .nav-menu-link')?.focus();
+            }
+          });
+        } else if (navBtn && group === 'Strategic Documents') {
+          navBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            closeDropdown();
+            closeAllNavMenus();
+            setActiveTopNav(navBtn);
+            setCategory('Strategic Documents');
+            openStrategicModal();
+            $('#topbar-right')?.classList.remove('open');
+            $('#menu-toggle')?.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
 
       const positionDropdownForTrigger = trigger => {
         if (!categoryMenu || !searchModule || !trigger) return;
@@ -1433,6 +2246,7 @@
       triggers.forEach(trigger => {
         trigger.addEventListener('click', e => {
           e.stopPropagation();
+          closeAllNavMenus();
           const alreadyOpen = activeTrigger === trigger && categoryMenu?.classList.contains('open');
           closeDropdown();
           if (!alreadyOpen && categoryMenu) {
@@ -1457,10 +2271,17 @@
         if (!categoryMenu?.contains(e.target) && !triggers.some(tr => tr.contains(e.target))) {
           closeDropdown();
         }
+        if (!primaryNavList?.contains(e.target)) {
+          closeAllNavMenus();
+        }
       });
 
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') closeDropdown();
+        if (e.key === 'Escape') {
+          closeDropdown();
+          closeAllNavMenus();
+          closeStrategicModal();
+        }
       });
 
       const getCurrentQuery = () => {
@@ -1507,17 +2328,8 @@
         if (inputStandard) inputStandard.value = '';
         if (inputAsk) inputAsk.value = '';
         setActiveTopNav(null);
-      });
-
-      topNavButtons.forEach(navBtn => {
-        navBtn.addEventListener('click', () => {
-          const group = navBtn.dataset.groupJump;
-          setActiveTopNav(navBtn);
-          setCategory(group);
-          notify(`Filter: ${group}`);
-          $('#topbar-right')?.classList.remove('open');
-          $('#menu-toggle')?.setAttribute('aria-expanded', 'false');
-        });
+        closeAllNavMenus();
+        closeStrategicModal();
       });
 
       document.querySelectorAll('[data-util]').forEach(link => {
@@ -1530,6 +2342,7 @@
       $('#menu-toggle')?.addEventListener('click', e => {
         const open = $('#topbar-right').classList.toggle('open');
         e.currentTarget.setAttribute('aria-expanded', String(open));
+        if (!open) closeAllNavMenus();
       });
 
       window.addEventListener('scroll', updateScrollDock, { passive: true });
@@ -1538,6 +2351,9 @@
         if (activeTrigger && categoryMenu?.classList.contains('open')) {
           positionDropdownForTrigger(activeTrigger);
         }
+        document.querySelectorAll('.nav-submenu.open').forEach(sub => {
+          positionSubmenu(sub, Number(sub.dataset.depth || 1));
+        });
       }, { passive: true });
       updateScrollDock();
     })();

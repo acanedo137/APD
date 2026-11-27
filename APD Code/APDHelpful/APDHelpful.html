@@ -52,6 +52,17 @@
       --theme-muted: #a3a3a3;
       --theme-accent: #FFCC01;
 
+      /* Hip-Pocket View Colors (Dark Mode Defaults) */
+      --hp-olive-card: #2E2D22;
+      --hp-bento-card: var(--army-gray-02);
+      --hp-bento-text: var(--army-black);
+      --hp-bento-title: var(--army-black);
+      --hp-pill-bg: #2E2D22;
+      --hp-folder-bg: #EFE6D3;
+      --hp-folder-alt: #EAD79B;
+      --hp-folder-tab-a: #E5DBC7;
+      --hp-folder-tab-b: #B8B29D;
+
       /* Banner & Footer Colors */
       --hp1-banner-bg: #000000;
       --hp1-yellow: #fce373;
@@ -71,6 +82,10 @@
       --theme-border: #727365;
       --theme-muted: #565557;
       --theme-accent: #2F372F;
+
+      --hp-bento-card: #2E2D22;
+      --hp-bento-text: #FFFFFF;
+      --hp-bento-title: var(--army-gold);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -864,20 +879,931 @@
       max-width: 30ch;
     }
 
+    /* ==================== HIP-POCKET PUBS SHOWCASE SECTION ==================== */
+    .hip-pocket-section {
+      width: 100%;
+      border-top: 1px solid var(--theme-border);
+      padding: 3.5rem 1.5rem 5rem;
+      scroll-margin-top: 96px;
+    }
+
+    .hip-pocket-inner {
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .hip-pocket-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--theme-border);
+    }
+
+    .hip-pocket-heading small {
+      display: block;
+      color: var(--army-gold);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    [data-theme="light"] .hip-pocket-heading small {
+      color: var(--army-black);
+    }
+
+    .hip-pocket-heading h2 {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 750;
+      line-height: 1.15;
+      color: var(--theme-text);
+    }
+
+    .hip-pocket-heading p {
+      margin-top: 0.35rem;
+      color: var(--theme-muted);
+      font-size: 0.92rem;
+    }
+
+    .hp-view-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.24);
+      padding: 0.35rem;
+      border-radius: 12px;
+      border: 1px solid var(--theme-border);
+    }
+
+    [data-theme="light"] .hp-view-switcher {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .hp-view-btn {
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--theme-text);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .hp-view-btn:hover {
+      background-color: rgba(255, 204, 1, 0.14);
+      border-color: rgba(255, 204, 1, 0.45);
+    }
+
+    .hp-view-btn.active {
+      background-color: var(--army-gold);
+      color: var(--army-black);
+      border-color: var(--army-gold);
+      font-weight: 750;
+    }
+
+    .hp-stage {
+      width: 100%;
+    }
+
+    /* Shared Structured Content Helpers Inside Views */
+    /* Shared 2-Column DA vs DD Chart Across All Views */
+    .hp-compare-chart {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .hp-compare-chart th,
+    .hp-compare-chart td {
+      width: 50%;
+      padding: 0.85rem 1rem;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .hp-compare-chart thead th {
+      text-align: center;
+      font-weight: 750;
+      color: var(--army-gold);
+      border-bottom: 1px solid rgba(191, 187, 166, 0.45);
+    }
+
+    .hp-compare-col-sub {
+      display: block;
+      font-weight: 400;
+      font-size: 0.86em;
+      opacity: 0.92;
+    }
+
+    .hp-compare-chart th + th,
+    .hp-compare-chart td + td {
+      border-left: 1px solid rgba(191, 187, 166, 0.45);
+    }
+
+    .hp-compare-chart tbody tr + tr td {
+      border-top: 1px solid rgba(191, 187, 166, 0.35);
+    }
+
+    /* Compact sizing inside Bento card */
+    .hp-bento-face--back .hp-compare-chart {
+      font-size: 0.77rem;
+      line-height: 1.35;
+    }
+
+    .hp-bento-face--back .hp-compare-chart th,
+    .hp-bento-face--back .hp-compare-chart td {
+      padding: 0.48rem 0.5rem;
+    }
+
+    [data-theme="dark"] .hp-bento-card .hp-compare-chart thead th {
+      color: var(--army-black);
+      border-bottom-color: rgba(34, 31, 32, 0.35);
+    }
+
+    [data-theme="dark"] .hp-bento-card .hp-compare-chart th + th,
+    [data-theme="dark"] .hp-bento-card .hp-compare-chart td + td {
+      border-left-color: rgba(34, 31, 32, 0.35);
+    }
+
+    [data-theme="dark"] .hp-bento-card .hp-compare-chart tbody tr + tr td {
+      border-top-color: rgba(34, 31, 32, 0.25);
+    }
+
+    /* Dark ink & subtle lines inside Reader & Folder views */
+    .hp-reader-panel .hp-compare-chart thead th,
+    .hp-folder-body .hp-compare-chart thead th {
+      color: var(--army-black);
+      border-bottom-color: rgba(34, 31, 32, 0.35);
+    }
+
+    .hp-reader-panel .hp-compare-chart th + th,
+    .hp-reader-panel .hp-compare-chart td + td,
+    .hp-folder-body .hp-compare-chart th + th,
+    .hp-folder-body .hp-compare-chart td + td {
+      border-left-color: rgba(34, 31, 32, 0.28);
+    }
+
+    .hp-reader-panel .hp-compare-chart tbody tr + tr td,
+    .hp-folder-body .hp-compare-chart tbody tr + tr td {
+      border-top-color: rgba(34, 31, 32, 0.22);
+    }
+
+    .hp-data-table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .hp-data-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+    }
+
+    .hp-data-table th,
+    .hp-data-table td {
+      padding: 0.9rem 0.95rem;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .hp-data-table thead th {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: 0.96rem;
+      font-weight: 750;
+    }
+
+    .hp-pub-code {
+      display: block;
+      font-weight: 750;
+      font-size: 0.98rem;
+    }
+
+    .hp-pub-name {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .hp-examples-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    /* ---------- VIEW 1: BENTO VIEW (3D FLIP CARDS) ---------- */
+    .hp-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: minmax(390px, auto) minmax(350px, auto);
+      gap: 1.25rem;
+    }
+
+    .hp-bento-card {
+      position: relative;
+      perspective: 1400px;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      min-height: 350px;
+      user-select: none;
+    }
+
+    .hp-bento-card--doctrinal {
+      grid-column: span 2;
+      min-height: 390px;
+    }
+
+    .hp-bento-card--admin {
+      grid-column: 3;
+      grid-row: span 2;
+      min-height: 760px;
+    }
+
+    .hp-bento-card--acronyms {
+      grid-column: 1;
+    }
+
+    .hp-bento-card--dadd {
+      grid-column: 2;
+    }
+
+    .hp-bento-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      transform-style: preserve-3d;
+      transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hp-bento-card.flipped .hp-bento-inner {
+      transform: rotateY(180deg);
+    }
+
+    .hp-bento-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      background-color: var(--hp-bento-card);
+      color: var(--hp-bento-text);
+      border: 3px solid transparent;
+      padding: 1.25rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .hp-bento-face--front {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.65rem;
+    }
+
+    .hp-bento-card:hover .hp-bento-face--front {
+      border-color: rgba(255, 204, 1, 0.65);
+    }
+
+    .hp-bento-face--back {
+      transform: rotateY(180deg);
+      border-color: var(--army-gold);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+      justify-content: flex-start;
+      gap: 0.65rem;
+      overflow-y: auto;
+    }
+
+    .hp-bento-title {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: 1.3rem;
+      font-weight: 750;
+      line-height: 1.25;
+      color: var(--hp-bento-title);
+      text-align: center;
+    }
+
+    .hp-bento-face--back .hp-bento-title {
+      font-size: 1.15rem;
+       margin-bottom: 0.75rem;
+    }
+
+    .hp-bento-hint {
+      font-size: 0.78rem;
+      opacity: 0.7;
+      text-align: center;
+    }
+
+    .hp-bento-flip-back {
+      margin-top: auto;
+      padding-top: 0.4rem;
+      font-size: 0.74rem;
+      opacity: 0.68;
+      text-align: center;
+    }
+
+    /* Clean Bento Table (Image 1 style) */
+    .hp-bento-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .hp-bento-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+      line-height: 1.34;
+    }
+
+    .hp-bento-table th,
+    .hp-bento-table td {
+      padding: 0.48rem 0.4rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .hp-bento-table thead th {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-weight: 750;
+      font-size: 0.78rem;
+      color: var(--hp-bento-title);
+      border-bottom: 1.5px solid rgba(34, 31, 32, 0.45);
+    }
+
+    [data-theme="light"] .hp-bento-table thead th {
+      border-bottom-color: rgba(191, 187, 166, 0.45);
+    }
+
+    .hp-bento-table tbody tr + tr td {
+      border-top: 1px solid rgba(34, 31, 32, 0.14);
+    }
+
+    [data-theme="light"] .hp-bento-table tbody tr + tr td {
+      border-top-color: rgba(191, 187, 166, 0.22);
+    }
+
+    .hp-bento-table tbody tr:nth-child(odd) {
+      background-color: rgba(34, 31, 32, 0.055);
+    }
+
+    [data-theme="light"] .hp-bento-table tbody tr:nth-child(odd) {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .hp-bento-table .hp-pub-code {
+      font-size: 0.8rem;
+    }
+
+    .hp-bento-table .hp-pub-name {
+      font-size: 0.68rem;
+    }
+
+    /* Acronym Soup CTA Back */
+    .hp-bento-cta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1rem;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .hp-bento-cta p {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      max-width: 30ch;
+    }
+
+    .hp-bento-cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      border: 2px solid var(--army-gold);
+      background-color: var(--army-black);
+      color: var(--army-gold);
+      font-size: 0.88rem;
+      font-weight: 750;
+      transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+    }
+
+    .hp-bento-cta-link:hover {
+      background-color: var(--army-gold);
+      color: var(--army-black);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="light"] .hp-bento-cta-link {
+      background-color: var(--army-gold);
+      color: var(--army-black);
+      border-color: var(--army-gold);
+    }
+
+    [data-theme="light"] .hp-bento-cta-link:hover {
+      filter: brightness(1.06);
+    }
+
+    .hp-pill-panel .hp-bento-cta,
+    .hp-reader-panel .hp-bento-cta,
+    .hp-rolodex-body .hp-bento-cta,
+    .hp-folder-pad .hp-bento-cta {
+      padding: 2.25rem 1.25rem;
+      gap: 1.25rem;
+    }
+
+    .hp-pill-panel .hp-bento-cta p,
+    .hp-reader-panel .hp-bento-cta p,
+    .hp-rolodex-body .hp-bento-cta p,
+    .hp-folder-pad .hp-bento-cta p {
+      font-size: 1rem;
+      max-width: 46ch;
+    }
+
+    [data-theme="light"] .hp-reader-panel .hp-bento-cta-link,
+    [data-theme="light"] .hp-folder-body .hp-bento-cta-link {
+      border-color: var(--army-black);
+    }
+
+    /* ---------- VIEW 2: PILL VIEW ---------- */
+    .hp-pill-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .hp-pill-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .hp-pill-btn {
+      appearance: none;
+      min-width: 210px;
+      padding: 0.7rem 1.35rem;
+      border-radius: 999px;
+      border: 3px solid transparent;
+      background-color: var(--hp-pill-bg);
+      color: var(--army-gold);
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.25;
+      text-align: center;
+      transition: transform 140ms ease, border-color 140ms ease, font-weight 140ms ease;
+    }
+
+    .hp-pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 204, 1, 0.5);
+    }
+
+    .hp-pill-btn.active {
+      border-color: var(--army-gold);
+      font-weight: 750;
+    }
+
+    .hp-pill-panel {
+      background-color: var(--hp-pill-bg);
+      color: var(--army-white);
+      border: 3px solid var(--army-gold);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+    }
+
+    .hp-pill-panel .hp-data-table th {
+      color: var(--army-gold);
+      border-bottom: 1px solid rgba(191, 187, 166, 0.3);
+    }
+
+    .hp-pill-panel .hp-data-table tbody tr + tr td {
+      border-top: 1px solid rgba(191, 187, 166, 0.2);
+    }
+
+    /* ---------- VIEW 3: READER VIEW ---------- */
+    .hp-reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .hp-reader-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .hp-reader-tab {
+      appearance: none;
+      border: 3px solid transparent;
+      border-radius: 12px;
+      min-height: 76px;
+      padding: 0.85rem 1.1rem;
+      color: var(--army-black);
+      font-size: 0.98rem;
+      font-weight: 500;
+      line-height: 1.25;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+
+    .hp-reader-tab:nth-child(odd) {
+      background-color: var(--army-field-02);
+    }
+
+    .hp-reader-tab:nth-child(even) {
+      background-color: var(--army-gray-02);
+    }
+
+    [data-theme="light"] .hp-reader-tab:nth-child(even) {
+      background-color: var(--army-white);
+    }
+
+    .hp-reader-tab:hover {
+      border-color: rgba(255, 204, 1, 0.6);
+    }
+
+    .hp-reader-tab.active {
+      border-color: var(--army-gold);
+      font-weight: 750;
+    }
+
+    .hp-reader-panel {
+      background-color: var(--army-gray-02);
+      color: var(--army-black);
+      border: 3px solid var(--army-gold);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 430px;
+    }
+
+    [data-theme="light"] .hp-reader-panel {
+      background-color: var(--army-white);
+    }
+
+    .hp-reader-panel .hp-data-table th {
+      color: var(--army-black);
+      border-bottom: 1.5px solid var(--army-field-01);
+    }
+
+    .hp-reader-panel .hp-data-table tbody tr + tr td {
+      border-top: 1px solid rgba(114, 115, 101, 0.35);
+    }
+
+    /* ---------- VIEW 4: ROLODEX VIEW (VERTICAL CAROUSEL + WHEEL SCROLL) ---------- */
+    .hp-rolodex-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .hp-rolodex-deck {
+      position: relative;
+      width: min(940px, 100%);
+      height: 580px;
+      outline: none;
+    }
+
+    .hp-rolodex-card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52px;
+      height: 476px;
+      border-radius: 16px;
+      border: 2px solid var(--army-field-01);
+      background-color: #2f2e2e;
+      color: var(--army-white);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    [data-theme="light"] .hp-rolodex-card {
+      background-color: #464546;
+      color: var(--army-white);
+    }
+
+    .hp-rolodex-card[data-pos="prev"] {
+      z-index: 6;
+      transform: translateY(-48px) scale(0.94);
+      opacity: 0.88;
+      cursor: pointer;
+    }
+
+    .hp-rolodex-card[data-pos="next"] {
+      z-index: 6;
+      transform: translateY(48px) scale(0.94);
+      opacity: 0.88;
+      cursor: pointer;
+    }
+
+    .hp-rolodex-card[data-pos="back"] {
+      z-index: 1;
+      transform: translateY(0) scale(0.86);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hp-rolodex-card[data-pos="prev"]:hover,
+    .hp-rolodex-card[data-pos="next"]:hover {
+      border-color: var(--army-gold);
+      opacity: 1;
+    }
+
+    .hp-rolodex-card[data-pos="active"] {
+      z-index: 10;
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      background-color: #4c4b4c;
+      border: 3px solid var(--army-gold);
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.42), 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] .hp-rolodex-card[data-pos="active"] {
+      background-color: #2E2D22;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25), 0 12px 26px rgba(0, 0, 0, 0.2);
+    }
+
+    .hp-rolodex-head {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 750;
+      color: var(--army-gray-02);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-rolodex-head {
+      color: var(--army-gold);
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(255, 204, 1, 0.35);
+    }
+
+    .hp-rolodex-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-rolodex-body {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .hp-rolodex-foot {
+      flex-shrink: 0;
+      text-align: center;
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: 1.02rem;
+      font-weight: 750;
+      color: var(--army-gray-02);
+      padding-top: 0.35rem;
+      display: none;
+    }
+
+    .hp-rolodex-card[data-pos="next"] .hp-rolodex-foot {
+      display: block;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-data-table th {
+      color: var(--army-gold);
+      border-bottom: 1px solid rgba(191, 187, 166, 0.35);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-data-table td {
+      padding: 0.45rem 0.65rem;
+      font-size: 0.8rem;
+      line-height: 1.32;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-data-table .hp-pub-code {
+      font-size: 0.88rem;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-data-table .hp-pub-name {
+      font-size: 0.74rem;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-data-table tbody tr + tr td {
+      border-top: 1px solid rgba(191, 187, 166, 0.2);
+    }
+
+    .hp-rolodex-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .hp-rolodex-nav-btn {
+      border: 1.5px solid var(--theme-border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--theme-text);
+      padding: 0.45rem 1rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .hp-rolodex-nav-btn:hover {
+      border-color: var(--army-gold);
+      background-color: rgba(255, 204, 1, 0.14);
+    }
+
+    .hp-rolodex-dots {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hp-rolodex-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--theme-border);
+      transition: transform 140ms ease, background-color 140ms ease;
+    }
+
+    .hp-rolodex-dot.active {
+      background: var(--army-gold);
+      transform: scale(1.25);
+    }
+
+    .hp-rolodex-scroll-hint {
+      font-size: 0.8rem;
+      color: var(--theme-muted);
+    }
+
+    /* ---------- VIEW 5: FOLDER VIEW (UNIFORM MANILA BODY, NO 2-COLOR SHADING) ---------- */
+    .hp-folder-wrap {
+      width: 100%;
+    }
+
+    .hp-folder-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: end;
+      padding-right: 12%;
+    }
+
+    .hp-folder-tab {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 2px solid transparent;
+      border-bottom: 0;
+      border-radius: 14px 14px 0 0;
+      min-height: 54px;
+      padding: 0.65rem 0.85rem;
+      color: var(--army-black);
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.2;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: filter 140ms ease;
+    }
+
+    .hp-folder-tab:nth-child(odd) {
+      background-color: var(--hp-folder-tab-a);
+    }
+
+    .hp-folder-tab:nth-child(even) {
+      background-color: var(--hp-folder-tab-b);
+    }
+
+    .hp-folder-tab + .hp-folder-tab {
+      margin-left: -6px;
+    }
+
+    .hp-folder-tab:hover:not(.active) {
+      filter: brightness(1.03);
+    }
+
+    .hp-folder-tab.active {
+      z-index: 4;
+      border: 3px solid var(--army-gold);
+      border-bottom: 0;
+      font-weight: 750;
+      padding-bottom: calc(0.65rem + 4px);
+      margin-bottom: -3px;
+    }
+
+    .hp-folder-body {
+      position: relative;
+      z-index: 3;
+      background-color: var(--hp-folder-bg);
+      color: var(--army-black);
+      border: 3px solid var(--army-gold);
+      border-radius: 0 14px 14px 14px;
+      overflow: hidden;
+    }
+
+    .hp-folder-body--tab-not-first {
+      border-top-left-radius: 14px;
+    }
+
+    .hp-folder-wrap:has(.hp-folder-tab:nth-child(odd).active) .hp-folder-body {
+      background-color: var(--hp-folder-tab-a);
+    }
+
+    .hp-folder-wrap:has(.hp-folder-tab:nth-child(even).active) .hp-folder-body {
+      background-color: var(--hp-folder-tab-b);
+    }
+
+    .hp-folder-vtable {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+    }
+
+    .hp-folder-vtable th,
+    .hp-folder-vtable td {
+      padding: 1.1rem 1.15rem;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .hp-folder-vtable thead th {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 750;
+      padding-top: 1.75rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1.5px solid rgba(34, 31, 32, 0.35);
+    }
+
+    .hp-folder-vtable tbody tr + tr td {
+      border-top: 1px solid rgba(34, 31, 32, 0.16);
+    }
+
+    .hp-folder-pad {
+      padding: 1.75rem;
+    }
+
     /* Footer */
     footer.hp1-footer {
       background-color: var(--army-black);
       border-top: 1px solid #404040;
       font-size: 0.75rem;
-      color: #d4d4d4;
+      color: var(--army-white);
     }
     .footer-main {
       max-width: 80rem;
       margin: 0 auto;
-      padding: 0.5rem 1.5rem;
+      padding: 0.5rem 1.5rem 0.10rem;
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 2rem;
+      row-gap: 0.75rem;
       align-items: center;
     }
     .footer-col-seals {
@@ -968,13 +1894,15 @@
     .footer-bottom-inner {
       max-width: 80rem;
       margin: 0 auto;
+      padding-top: 0.50rem;
+      border-top: 0.5px solid var(--army-field-02);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
       gap: 0.25rem 1.25rem;
       font-size: 0.75rem;
-      color: #d4d4d4;
+      color: var(--army-white);
     }
     .footer-bottom-inner a:hover { text-decoration: underline; }
 
@@ -1034,6 +1962,40 @@
         border-left: 0;
         border-top: 1px solid var(--theme-border);
       }
+
+      .hip-pocket-section { padding: 2.5rem 1rem 3.5rem; }
+      .hp-bento-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .hp-bento-card,
+      .hp-bento-card--doctrinal,
+      .hp-bento-card--admin,
+      .hp-bento-card--acronyms,
+      .hp-bento-card--dadd {
+        grid-column: auto;
+        grid-row: auto;
+        min-height: 360px;
+      }
+      .hp-bento-card--doctrinal,
+      .hp-bento-card--admin {
+        min-height: 440px;
+      }
+
+      .hp-reader-layout { grid-template-columns: 1fr; }
+      .hp-reader-tab { min-height: 54px; }
+
+      .hp-rolodex-deck { height: 540px; }
+      .hp-rolodex-card { height: 430px; top: 55px; padding: 0.9rem 1rem; }
+      .hp-rolodex-card[data-pos="active"] .hp-rolodex-body { overflow-y: auto; }
+
+      .hp-folder-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-right: 0;
+        gap: 0.25rem;
+      }
+      .hp-folder-tab + .hp-folder-tab { margin-left: 0; }
+      .hp-folder-body { border-radius: 0 0 14px 14px; }
 
       .apd-hero-logo { margin-bottom: 1.5rem; }
       .apd-hero-acronym { font-size: 54px; padding-right: 16px; }
@@ -1286,6 +2248,29 @@
           <h2 class="highlight-title">F.A.Q.s</h2>
           <p class="highlight-desc">Find answers to common questions on publications, forms, and APD services.</p>
         </button>
+      </div>
+    </section>
+
+    <!-- ==================== HIP-POCKET PUBS VIEWS ==================== -->
+    <section class="hip-pocket-section" id="hip-pocket-section" aria-label="Hip-Pocket Publications Reference">
+      <div class="hip-pocket-inner">
+        <div class="hip-pocket-header">
+          <div class="hip-pocket-heading">
+            <small>Quick-Reference Field Guide</small>
+            <h2>Hip-Pocket Pubs</h2>
+            <p>Switch layouts below to preview how Army publications, forms, and acronyms appear across each view.</p>
+          </div>
+
+          <div class="hp-view-switcher" role="tablist" aria-label="Hip-Pocket Pubs View Layouts">
+            <button type="button" class="hp-view-btn active" role="tab" aria-selected="true" data-hp-view="bento">Bento View</button>
+            <button type="button" class="hp-view-btn" role="tab" aria-selected="false" data-hp-view="pill">Pill View</button>
+            <button type="button" class="hp-view-btn" role="tab" aria-selected="false" data-hp-view="reader">Reader View</button>
+            <button type="button" class="hp-view-btn" role="tab" aria-selected="false" data-hp-view="rolodex">Rolodex View</button>
+            <button type="button" class="hp-view-btn" role="tab" aria-selected="false" data-hp-view="folder">Folder View</button>
+          </div>
+        </div>
+
+        <div class="hp-stage" id="hp-view-stage"></div>
       </div>
     </section>
   </main>
@@ -1689,6 +2674,13 @@
       document.querySelectorAll('.highlight-card').forEach(card => {
         card.addEventListener('click', () => {
           const label = card.dataset.highlight;
+          if (label === 'Hip-Pocket Pubs') {
+            const hpSection = document.getElementById('hip-pocket-section');
+            if (hpSection) {
+              hpSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            return;
+          }
           if (label) notify(`Opening ${label}`);
         });
       });
@@ -1713,6 +2705,632 @@
         }
       }, { passive: true });
       updateScrollDock();
+
+      /* ==================== HIP-POCKET PUBS MULTI-VIEW SYSTEM ==================== */
+      const hpTopics = {
+        admin: {
+          id: 'admin',
+          title: 'Administrative Publications',
+          columns: ['Publication', 'Core Purpose & Function', 'Usability', 'Common Examples'],
+          rows: [
+            {
+              code: 'AR',
+              name: '(Army Regulation)',
+              purpose: 'Establishes mandatory policies, command structures, and legal rules across the force.',
+              usability: '<strong>All Ranks</strong><br>(Heavy emphasis on Leaders &amp; HR staff)',
+              examples: ['AR 600-20 (Command Policy)', 'AR 670-1 (Uniform Appearance)']
+            },
+            {
+              code: 'DA PAM',
+              name: '(Department of the Army Pamphlet)',
+              purpose: 'Provides highly detailed, practical "how-to" step-by-step procedures to execute an Army Regulation.',
+              usability: '<strong>NCOs &amp; Officers</strong><br>(Executing daily unit metrics/reports)',
+              examples: ['DA PAM 623-3 (Evaluation Reporting System Procedures)']
+            },
+            {
+              code: 'AGO',
+              name: '(Army General Orders)',
+              purpose: 'Formally announces high-level executive actions, unit awards, activations, or major organizational changes.',
+              usability: '<strong>Commanders &amp; Strategic Leaders</strong><br>(LTC to GEN)',
+              examples: ['Unit lineage updates and official organizational restructuring']
+            },
+            {
+              code: 'ALARACT',
+              name: '(All Army Activities)',
+              purpose: 'Broadcasts urgent, time-sensitive policy updates globally to the entire force immediately.',
+              usability: '<strong>Commanders, 1SGs, &amp; S1/G1 Personnel</strong>',
+              examples: ['Immediate, temporary uniform or administrative changes']
+            }
+          ]
+        },
+        'da-dd': {
+          id: 'da-dd',
+          title: 'DA vs DD Forms',
+          subtitle: 'What’s the difference?',
+          daTitle: 'DA Forms',
+          daSub: '(Department of the Army)',
+          ddTitle: 'DD Forms',
+          ddSub: '(Department of Defense)',
+          rows: [
+            {
+              label: 'Acronym',
+              da: '<strong>DA Forms</strong><span class="hp-compare-col-sub">(Department of the Army)</span>',
+              dd: '<strong>DD Forms</strong><span class="hp-compare-col-sub">(Department of Defense)</span>'
+            },
+            {
+              label: 'Core Purpose & Function',
+              da: 'Standardizes workflows, actions, requests, and record-keeping exclusively for <em>Army</em> use.',
+              dd: 'Standardizes data systems and functions across <strong>all</strong> military branches for <strong>joint</strong> interoperability.'
+            },
+            {
+              label: 'Usability',
+              da: '<strong>All Ranks</strong> (Driven by NCOs and Officers for personnel actions)',
+              dd: '<strong>All Military Branches</strong> (Personnel, contractors, and veterans)'
+            },
+            {
+              label: 'Common Examples',
+              da: 'DA Form 31 (Leave Request)<br>DA Form 4856 (Developmental Counseling)',
+              dd: 'DD Form 214 (Discharge Certificate)<br>DD Form 2977 (Deliberate Risk Assessment)'
+            }
+          ]
+        },
+        doctrinal: {
+          id: 'doctrinal',
+          title: 'Doctrinal & Training Publications',
+          columns: ['Publication', 'Core Purpose & Function', 'Usability', 'Common Examples'],
+          rows: [
+            {
+              code: 'ADP',
+              name: '(Army Doctrine Publication)',
+              purpose: 'Details the bedrock, fundamental principles and core operational philosophy.',
+              usability: '<strong>Senior NCOs &amp; Officers</strong><br>(SFC to GEN)',
+              examples: ['ADP 6-22 (Army Leadership)', 'ADP 3-0 (Operations)']
+            },
+            {
+              code: 'FM',
+              name: '(Field Manual)',
+              purpose: 'Focuses on core tactical principles, strategies, and operational frameworks used by units to fight.',
+              usability: '<strong>Field-Grade Officers &amp; Platoon Sergeants</strong>',
+              examples: ['FM 3-21.8 (Infantry Platoon/Squad)', 'FM 3-0 (Operations)']
+            },
+            {
+              code: 'ATP',
+              name: '(Army Techniques Publication)',
+              purpose: 'Provide hyper-specific techniques, checklists, and low-level task execution instructions.',
+              usability: '<strong>Junior Officers &amp; Squad/Platoon NCOs</strong>',
+              examples: ['Small-unit tactical maneuvers and checklists']
+            },
+            {
+              code: 'TC',
+              name: '(Training Circular)',
+              purpose: 'Details standardized individual and collective training methods and qualification tables.',
+              usability: '<strong>Squad Leaders, Platoon Sergeants, &amp; Range Staff</strong>',
+              examples: ['TC 3-22.9 (Rifle and Carbine Marksmanship)']
+            },
+            {
+              code: 'STP',
+              name: '(Soldier Training Publication)',
+              purpose: 'Outlines individual Military Occupational Specialty (MOS) proficiency standards.',
+              usability: '<strong>Junior Enlisted</strong><br>(PVT to SPC)',
+              examples: ['Soldier’s Manual of Common Tasks (SMCT)']
+            },
+            {
+              code: 'TM',
+              name: '(Technical Manual)',
+              purpose: 'Exhaustive operation, operator maintenance, troubleshooting, and parts guides for equipment.',
+              usability: '<strong>Gear Operators &amp; Maintenance Technicians</strong>',
+              examples: ['TM 9-1005-319-10 (Operator’s Manual for M4 Carbine)']
+            }
+          ]
+        },
+        acronyms: {
+          id: 'acronyms',
+          title: 'Acronym Soup: Army Edition',
+          columns: ['Acronym', 'Core Purpose & Function', 'Usability', 'Common Examples'],
+          rows: [
+            {
+              code: 'APD',
+              name: '(Army Publishing Directorate)',
+              purpose: 'Central Army agency responsible for managing, publishing, and distributing official publications and forms.',
+              usability: '<strong>All Ranks &amp; DoD Civilians</strong><br>(Force-wide official reference source)',
+              examples: ['armypubs.army.mil', 'A.S.K Documentation Search']
+            },
+            {
+              code: 'HQDA',
+              name: '(Headquarters, Department of the Army)',
+              purpose: 'Senior executive headquarters establishing Army-wide policy, directives, and publication proponents.',
+              usability: '<strong>Staff Agencies &amp; Proponents</strong><br>(Pentagon &amp; ACOM policy authors)',
+              examples: ['HQDA EXORDs', 'HQDA G-1 / G-3/5/7 Policy Memos']
+            },
+            {
+              code: 'DA / DD',
+              name: '(Dept. of the Army / Dept. of Defense)',
+              purpose: 'Distinguishes Army-specific publications and forms (DA) from joint, multi-branch standards (DD).',
+              usability: '<strong>All Ranks &amp; Joint Personnel</strong><br>(Daily administrative &amp; joint ops)',
+              examples: ['DA Form 4856 (Counseling)', 'DD Form 214 (Discharge)']
+            },
+            {
+              code: 'SMCT',
+              name: '(Soldier’s Manual of Common Tasks)',
+              purpose: 'Standardizes core warrior tasks, battle drills, and MOS skill-level proficiency requirements.',
+              usability: '<strong>Junior Enlisted &amp; NCOs</strong><br>(Skill Level 1–4 training)',
+              examples: ['STP 21-1-SMCT (Skill Level 1)', 'STP 21-24-SMCT']
+            }
+          ]
+        }
+      };
+
+      const hpOrder = ['admin', 'da-dd', 'doctrinal', 'acronyms'];
+      const hpStage = $('#hp-view-stage');
+      const hpViewButtons = [...document.querySelectorAll('.hp-view-btn')];
+
+      let currentView = 'bento';
+      const bentoFlipped = {
+        doctrinal: false,
+        admin: false,
+        acronyms: false,
+        'da-dd': false
+      };
+      const viewTopicState = {
+        pill: 'admin',
+        reader: 'admin',
+        rolodex: 'admin',
+        folder: 'admin'
+      };
+      let rolodexWheelLockUntil = 0;
+
+     const renderStandardTable = (topic, extraClass = '') => {
+        return `
+          <div class="hp-data-table-scroll">
+            <table class="hp-data-table ${extraClass}">
+              <thead>
+                <tr>
+                  ${topic.columns.map(col => `<th>${col}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${topic.rows.map(row => `
+                  <tr>
+                    <td>
+                      <span class="hp-pub-code">${row.code}</span>
+                      <span class="hp-pub-name">${row.name}</span>
+                    </td>
+                    <td>${row.purpose}</td>
+                    <td>${row.usability}</td>
+                    <td>
+                      <ul class="hp-examples-list">
+                        ${row.examples.map(ex => `<li>${ex}</li>`).join('')}
+                      </ul>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      };
+
+      const renderCompareChart = topic => {
+        const rows = topic.rows.slice(1);
+        return `
+          <div class="hp-data-table-scroll">
+            <table class="hp-compare-chart">
+              <thead>
+                <tr>
+                  <th>${topic.daTitle}:<span class="hp-compare-col-sub">${topic.daSub.replace(/[()]/g, '')}</span></th>
+                  <th>${topic.ddTitle}:<span class="hp-compare-col-sub">${topic.ddSub.replace(/[()]/g, '')}</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `
+                  <tr>
+                    <td>${r.da}</td>
+                    <td>${r.dd}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      };
+
+      const renderAcronymCta = () => {
+        return `
+          <div class="hp-bento-cta">
+            <p>Lost in Army abbreviations and military acronyms? Browse the complete official Abbreviations, Brevity Codes, and Acronyms directory on APD.</p>
+            <a
+              href="https://armypubs.army.mil/ABCA/ShowAllABCAIndex.aspx"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hp-bento-cta-link"
+            >
+              Open Official APD ABCA Index &rarr;
+            </a>
+          </div>
+        `;
+      };
+
+      const renderTopicContent = topicId => {
+        const topic = hpTopics[topicId];
+        if (!topic) return '';
+        if (topicId === 'acronyms') return renderAcronymCta();
+        return topicId === 'da-dd' ? renderCompareChart(topic) : renderStandardTable(topic);
+      };
+
+      const renderBentoCardBack = topicId => {
+        const topic = hpTopics[topicId];
+        if (!topic) return '';
+
+        if (topicId === 'acronyms') {
+          return renderAcronymCta();
+        }
+
+        if (topicId === 'da-dd') {
+          return `<div class="hp-bento-table-wrap">${renderCompareChart(topic)}</div>`;
+        }
+
+        return `
+          <div class="hp-bento-table-wrap">
+            <table class="hp-bento-table">
+              <thead>
+                <tr>
+                  ${topic.columns.map(col => `<th>${col}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${topic.rows.map(row => `
+                  <tr>
+                    <td>
+                      <span class="hp-pub-code">${row.code}</span>
+                      <span class="hp-pub-name">${row.name}</span>
+                    </td>
+                    <td>${row.purpose}</td>
+                    <td>${row.usability}</td>
+                    <td>
+                      <ul class="hp-examples-list">
+                        ${row.examples.map(ex => `<li>${ex}</li>`).join('')}
+                      </ul>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      };
+
+      const renderBentoView = () => {
+        const bentoCards = [
+          { id: 'doctrinal', cls: 'hp-bento-card--doctrinal' },
+          { id: 'admin', cls: 'hp-bento-card--admin' },
+          { id: 'acronyms', cls: 'hp-bento-card--acronyms' },
+          { id: 'da-dd', cls: 'hp-bento-card--dadd' }
+        ];
+
+        return `
+          <div class="hp-bento-grid">
+            ${bentoCards.map(item => {
+              const topic = hpTopics[item.id];
+              const isFlipped = Boolean(bentoFlipped[item.id]);
+              return `
+                <div
+                  class="hp-bento-card ${item.cls} ${isFlipped ? 'flipped' : ''}"
+                  data-bento-flip="${item.id}"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="${isFlipped}"
+                  aria-label="${topic.title}. Click to flip card."
+                >
+                  <div class="hp-bento-inner">
+                    <div class="hp-bento-face hp-bento-face--front">
+                      <div class="hp-bento-title">${topic.title}</div>
+                      <span class="hp-bento-hint">Click card to flip</span>
+                    </div>
+
+                    <div class="hp-bento-face hp-bento-face--back">
+                      <div class="hp-bento-title">${topic.title}</div>
+                      ${renderBentoCardBack(item.id)}
+                      <span class="hp-bento-flip-back">Click card to flip back</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      };
+
+      const renderPillView = () => {
+        const activeId = viewTopicState.pill;
+        return `
+          <div class="hp-pill-wrap">
+            <div class="hp-pill-nav" role="tablist" aria-label="Pill View Topics">
+              ${hpOrder.map(id => {
+                const t = hpTopics[id];
+                const isActive = id === activeId;
+                return `
+                  <button type="button" class="hp-pill-btn ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}" data-hp-topic="${id}">
+                    ${t.title}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="hp-pill-panel">
+              ${renderTopicContent(activeId)}
+            </div>
+          </div>
+        `;
+      };
+
+      const renderReaderView = () => {
+        const activeId = viewTopicState.reader;
+        return `
+          <div class="hp-reader-layout">
+            <div class="hp-reader-sidebar" role="tablist" aria-orientation="vertical" aria-label="Reader View Topics">
+              ${hpOrder.map(id => {
+                const t = hpTopics[id];
+                const isActive = id === activeId;
+                return `
+                  <button type="button" class="hp-reader-tab ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}" data-hp-topic="${id}">
+                    ${t.title}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="hp-reader-panel">
+              ${renderTopicContent(activeId)}
+            </div>
+          </div>
+        `;
+      };
+
+      const getRolodexPos = (idx, activeIdx, total) => {
+        if (idx === activeIdx) return 'active';
+        if (idx === (activeIdx - 1 + total) % total) return 'prev';
+        if (idx === (activeIdx + 1) % total) return 'next';
+        return 'back';
+      };
+
+      const updateRolodexPositions = () => {
+        const deck = hpStage?.querySelector('.hp-rolodex-deck');
+        if (!deck) return;
+        const activeIdx = hpOrder.indexOf(viewTopicState.rolodex);
+        const cards = [...deck.querySelectorAll('.hp-rolodex-card')];
+        cards.forEach(card => {
+          const idx = hpOrder.indexOf(card.dataset.rolodexId);
+          const pos = getRolodexPos(idx, activeIdx, hpOrder.length);
+          card.setAttribute('data-pos', pos);
+          card.setAttribute('aria-hidden', pos === 'back' ? 'true' : 'false');
+        });
+        hpStage.querySelectorAll('.hp-rolodex-dot').forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === activeIdx);
+        });
+      };
+
+      const stepRolodex = step => {
+        const idx = hpOrder.indexOf(viewTopicState.rolodex);
+        const nextIdx = (idx + step + hpOrder.length) % hpOrder.length;
+        viewTopicState.rolodex = hpOrder[nextIdx];
+        updateRolodexPositions();
+      };
+
+      const renderRolodexView = () => {
+        const activeIdx = hpOrder.indexOf(viewTopicState.rolodex);
+        return `
+          <div class="hp-rolodex-wrap">
+            <div class="hp-rolodex-deck" tabindex="0" aria-label="Vertical Rolodex Carousel — use mouse wheel or arrow keys to scroll">
+              ${hpOrder.map((id, idx) => {
+                const pos = getRolodexPos(idx, activeIdx, hpOrder.length);
+                return `
+                  <div
+                    class="hp-rolodex-card"
+                    data-rolodex-id="${id}"
+                    data-pos="${pos}"
+                    aria-hidden="${pos === 'back'}"
+                  >
+                    <div class="hp-rolodex-head">${hpTopics[id].title}</div>
+                    <div class="hp-rolodex-body">
+                      ${renderTopicContent(id)}
+                    </div>
+                    <div class="hp-rolodex-foot">${hpTopics[id].title}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="hp-rolodex-controls">
+              <button type="button" class="hp-rolodex-nav-btn" data-rolodex-step="-1">&uarr; Previous</button>
+              <div class="hp-rolodex-dots" aria-label="Rolodex vertical card indicator">
+                ${hpOrder.map((id, idx) => `
+                  <button
+                    type="button"
+                    class="hp-rolodex-dot ${idx === activeIdx ? 'active' : ''}"
+                    data-rolodex-jump="${id}"
+                    aria-label="Show ${hpTopics[id].title}"
+                  ></button>
+                `).join('')}
+              </div>
+              <button type="button" class="hp-rolodex-nav-btn" data-rolodex-step="1">Next &darr;</button>
+            </div>
+            <span class="hp-rolodex-scroll-hint">Scroll up or down with your mouse wheel over the deck, or click a peeking card</span>
+          </div>
+        `;
+      };
+
+      const renderFolderContent = topicId => {
+        const topic = hpTopics[topicId];
+        if (!topic) return '';
+
+        if (topicId === 'acronyms') {
+          return `<div class="hp-folder-pad">${renderAcronymCta()}</div>`;
+        }
+
+        if (topicId === 'da-dd') {
+          return `<div class="hp-folder-pad">${renderCompareChart(topic)}</div>`;
+        }
+
+        return `
+          <div class="hp-data-table-scroll">
+            <table class="hp-folder-vtable">
+              <thead>
+                <tr>
+                  ${topic.columns.map(col => `<th>${col}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${topic.rows.map(row => `
+                  <tr>
+                    <td>
+                      <span class="hp-pub-code">${row.code}</span>
+                      <span class="hp-pub-name">${row.name}</span>
+                    </td>
+                    <td>${row.purpose}</td>
+                    <td>${row.usability}</td>
+                    <td>
+                      <ul class="hp-examples-list">
+                        ${row.examples.map(ex => `<li>${ex}</li>`).join('')}
+                      </ul>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      };
+
+      const renderFolderView = () => {
+        const activeId = viewTopicState.folder;
+        const isFirst = activeId === hpOrder[0];
+
+        return `
+          <div class="hp-folder-wrap">
+            <div class="hp-folder-tabs" role="tablist" aria-label="Folder View Tabs">
+              ${hpOrder.map(id => {
+                const t = hpTopics[id];
+                const isActive = id === activeId;
+                return `
+                  <button type="button" class="hp-folder-tab ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}" data-hp-topic="${id}">
+                    ${t.title}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="hp-folder-body ${isFirst ? '' : 'hp-folder-body--tab-not-first'}">
+              ${renderFolderContent(activeId)}
+            </div>
+          </div>
+        `;
+      };
+
+      const renderHipPocketStage = () => {
+        if (!hpStage) return;
+
+        if (currentView === 'bento') hpStage.innerHTML = renderBentoView();
+        else if (currentView === 'pill') hpStage.innerHTML = renderPillView();
+        else if (currentView === 'reader') hpStage.innerHTML = renderReaderView();
+        else if (currentView === 'rolodex') hpStage.innerHTML = renderRolodexView();
+        else if (currentView === 'folder') hpStage.innerHTML = renderFolderView();
+
+        // Bento 3D Flip Interactions
+        hpStage.querySelectorAll('[data-bento-flip]').forEach(card => {
+          const toggleFlip = () => {
+            const id = card.dataset.bentoFlip;
+            if (!id) return;
+            bentoFlipped[id] = !bentoFlipped[id];
+            card.classList.toggle('flipped', bentoFlipped[id]);
+            card.setAttribute('aria-pressed', String(bentoFlipped[id]));
+          };
+
+          card.addEventListener('click', toggleFlip);
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleFlip();
+            }
+          });
+        });
+
+        hpStage.querySelectorAll('.hp-bento-cta-link').forEach(link => {
+          link.addEventListener('click', e => e.stopPropagation());
+          link.addEventListener('keydown', e => e.stopPropagation());
+        });
+
+        // Pill, Reader, Folder Topic Tabs
+        hpStage.querySelectorAll('[data-hp-topic]').forEach(el => {
+          el.addEventListener('click', () => {
+            const topicId = el.dataset.hpTopic;
+            if (!topicId) return;
+            viewTopicState[currentView] = topicId;
+            renderHipPocketStage();
+          });
+        });
+
+        // Vertical Rolodex Interactions (wheel, click peeking cards, buttons, keys)
+        const rolodexDeck = hpStage.querySelector('.hp-rolodex-deck');
+        if (rolodexDeck) {
+          rolodexDeck.addEventListener('wheel', e => {
+            if (Math.abs(e.deltaY) < 4) return;
+            e.preventDefault();
+            const now = performance.now();
+            if (now < rolodexWheelLockUntil) return;
+            rolodexWheelLockUntil = now + 260;
+            stepRolodex(e.deltaY > 0 ? 1 : -1);
+          }, { passive: false });
+
+          rolodexDeck.addEventListener('keydown', e => {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              stepRolodex(1);
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              stepRolodex(-1);
+            }
+          });
+
+          rolodexDeck.querySelectorAll('.hp-rolodex-card').forEach(card => {
+            card.addEventListener('click', () => {
+              const pos = card.getAttribute('data-pos');
+              if (pos === 'prev') stepRolodex(-1);
+              else if (pos === 'next') stepRolodex(1);
+            });
+          });
+        }
+
+        hpStage.querySelectorAll('[data-rolodex-step]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            stepRolodex(Number(btn.dataset.rolodexStep || 1));
+          });
+        });
+
+        hpStage.querySelectorAll('[data-rolodex-jump]').forEach(dot => {
+          dot.addEventListener('click', () => {
+            const id = dot.dataset.rolodexJump;
+            if (!id) return;
+            viewTopicState.rolodex = id;
+            updateRolodexPositions();
+          });
+        });
+      };
+
+      hpViewButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const view = btn.dataset.hpView;
+          if (!view || view === currentView) return;
+          currentView = view;
+          hpViewButtons.forEach(b => {
+            const match = b === btn;
+            b.classList.toggle('active', match);
+            b.setAttribute('aria-selected', String(match));
+          });
+          renderHipPocketStage();
+        });
+      });
+
+      renderHipPocketStage();
     })();
   </script>
 
