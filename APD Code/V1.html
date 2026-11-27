@@ -1,0 +1,2041 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Army Publishing Directorate</title>
+  <style>
+    :root {
+        /* Existing Brand Colors */
+        --army-black: #221F20;
+        --army-gold: #FFCC01;
+        --army-white: #FFFFFF;
+        --army-green: #2F372F;
+        --army-tan: #F1E4C7;
+        --army-field-01: #727365;
+        --army-field-02: #BFBBA6;
+        --army-gray-01: #565557;
+        --army-gray-02: #D5D5D7;
+        --army-highlight-orange: #F16521;
+        --army-highlight-green: #2DAA27;
+        --army-highlight-red: #CF0000;
+
+        --pill-bg: #282524;
+        --pill-border: #3a3837;
+        --pill-hover-bg: #2d2922;
+
+        /* Dynamic Theme Defaults (Dark Mode) */
+        --theme-bg: #221F20;
+        --theme-text: #FFFFFF;
+        --theme-surface: #1c1a19;
+        --theme-border: #727365;
+        --theme-muted: #a3a3a3;
+        --theme-accent: #FFCC01;
+
+        /* Homepage1 Banner, Search & Footer Colors */
+        --hp1-banner-bg: #000000;
+        --hp1-yellow: #fce373;
+        --hp1-btn-gray: #dcdcdc;
+        --hp1-footer-bg: #1b1b1b;
+        --hp1-footer-sub: #232722;
+        --hp1-seal-gold: #d4af37;
+        --hp1-ice-blue: #6bb6e8;
+        --max: 1360px;
+        }
+
+        /* Light Theme Overrides */
+        [data-theme="light"] {
+        --theme-bg: #D5D5D7;
+        --theme-text: #000000;
+        --theme-surface: #e4e4e6;
+        --theme-border: #727365;
+        --theme-muted: #565557;
+        --theme-accent: #2F372F; /* Darker contrast for light mode accents */
+        --pill-bg: #e4e4e6;
+        --pill-border: #a3a3a3;
+        --pill-hover-bg: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--theme-bg);
+      color: var(--theme-text);
+      font-family: 'G.I.', Arial, sans-serif;
+      font-weight: 530;
+      font-size: 16px;
+      line-height: 1.45;
+      letter-spacing: 0;
+      font-kerning: normal;
+      hyphens: none;
+      text-align: left;
+    }
+
+    button, input, select { font: inherit; letter-spacing: 0; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible {
+      outline: 3px solid var(--army-gold);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip {
+      position: absolute;
+      z-index: 100;
+      left: 1rem;
+      top: -4rem;
+      padding: 0.6rem 0.95rem;
+      background: var(--army-gold);
+      color: var(--army-black);
+      font-weight: 750;
+    }
+    .skip:focus { top: 0.75rem; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* 1. Official Government Banner */
+    .gov {
+      background-color: var(--hp1-banner-bg);
+      border-bottom: 1px solid #262626;
+      font-size: 0.75rem;
+      padding: 0.375rem 1rem;
+    }
+    .gov-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .gov-flag {
+      width: 16px;
+      height: 12px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .gov-text {
+      color: #e5e5e5;
+    }
+    .gov-link {
+      color: var(--hp1-yellow);
+      text-decoration: underline;
+    }
+    .gov-link:hover {
+      color: #fef08a;
+    }
+
+    /* 2. Minimal Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--theme-bg);
+      border-bottom: 1px solid var(--army-field-01);
+    }
+    .topbar .wrap {
+      min-height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+    .brand img {
+      width: 74px;
+      height: 92px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-title {
+      padding-left: 1rem;
+      border-left: 1px solid var(--army-field-01);
+      color: var(--theme-text);
+      font-size: 1.05rem;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+    .brand-title small {
+      display: block;
+      color: var(--theme-text);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-left: auto;
+    }
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--theme-text);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 750;
+    }
+    .nav-btn:hover {
+      border-color: var(--army-field-02);
+      background: var(--army-field-01);
+      color: var(--army-gold);
+    }
+    .browse-btn {
+      border: 1px solid var(--army-field-02);
+      background: var(--army-field-01);
+      color: var(--army-white);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 750;
+    }
+    .browse-btn:hover {
+      border-color: var(--army-gold);
+      color: var(--army-gold);
+    }
+
+    /* Compact Header Search (Revealed on Scroll) */
+    .compact-search {
+      display: flex;
+      align-items: center;
+      width: 0;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      background: var(--army-white);
+      transition: width 160ms linear, opacity 160ms linear;
+    }
+    .compact-search.visible {
+      width: 270px;
+      opacity: 1;
+      pointer-events: auto;
+      border-color: var(--army-field-02);
+    }
+    .compact-search input {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      border: 0;
+      padding: 0 0.85rem;
+      background: transparent;
+      color: var(--army-black);
+      font-size: 0.86rem;
+    }
+    .compact-search input:focus { outline: none; }
+    .compact-search:focus-within {
+      outline: 3px solid var(--army-gold);
+      outline-offset: 2px;
+    }
+    .compact-search button {
+      height: 36px;
+      border: 0;
+      border-left: 1px solid var(--army-black);
+      border-radius: 0 9999px 9999px 0;
+      padding: 0 0.85rem;
+      background: var(--army-gold);
+      color: var(--army-black);
+      font-size: 0.8rem;
+      font-weight: 750;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--army-field-02);
+      background: transparent;
+      color: var(--army-white);
+      padding: 0.45rem 0.7rem;
+      font-weight: 750;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      height: 36px;
+      padding: 0 0.75rem;
+      border: 1px solid var(--theme-border);
+      background: transparent;
+      color: var(--theme-text);
+      font-size: 0.82rem;
+      font-weight: 750;
+      white-space: nowrap;
+      flex-shrink: 0; /* Ensures it never shrinks or gets pushed off when search expands */
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    #theme-icon {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    font-size: 0.9rem;
+    transform: translateY(-1px);
+    }
+
+    /* Default (Dark Mode): Hovering previews the Light Theme colors */
+    .theme-toggle:hover {
+    border-color: var(--army-black);
+    background: var(--army-gray-02); /* #D5D5D7 */
+    color: var(--army-black);        /* #221F20 */
+    }
+
+    /* Light Mode: Hovering previews the Dark Theme colors */
+    [data-theme="light"] .theme-toggle:hover {
+    border-color: var(--army-gold);
+    background: var(--army-black);   /* #221F20 */
+    color: var(--army-white);        /* #FFFFFF */
+    }
+
+    /* 3. Centered Sliding AI Search Bar */
+    main { flex: 1; }
+
+    .search-stage {
+      padding: 2.5rem 0 1.25rem;
+    }
+    .search-center {
+      max-width: 672px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .oval-search {
+      position: relative;
+      width: 100%;
+      height: 64px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid #000000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -4px rgba(0, 0, 0, 0.25);
+      transition: border-color 250ms ease, box-shadow 250ms ease;
+    }
+    .oval-search.ai-active {
+      border: 2px solid #FFCC01;
+      box-shadow: 0 0 0 2px rgba(255, 204, 1, 0.28), 0 10px 18px -3px rgba(0, 0, 0, 0.45);
+    }
+
+    .oval-search input {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      padding: 0 192px 0 1.75rem;
+      color: #262626;
+      font-size: 1rem;
+      transition: padding 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .oval-search input:focus { outline: none; }
+    .oval-search input::placeholder { color: #a3a3a3; }
+
+    .oval-search.ai-active input {
+      z-index: 20;
+      padding: 0 84px 0 9rem;
+    }
+
+    .clear-input {
+      position: absolute;
+      z-index: 25;
+      right: 196px;
+      width: 26px;
+      height: 26px;
+      border: 0;
+      border-radius: 9999px;
+      background: var(--army-gray-02);
+      color: var(--army-black);
+      font-size: 0.9rem;
+      font-weight: 750;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .clear-input.show { display: inline-flex; }
+    .oval-search.ai-active .clear-input { right: 74px; }
+
+    /* Sliding Yellow AI Background Pill */
+    .ai-slider-bg {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 185px;
+      background-color: var(--hp1-yellow);
+      border-radius: 9999px 0 0 9999px;
+      border-left: 1px solid #000000;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .oval-search.ai-active .ai-slider-bg {
+      width: 100%;
+      border-radius: 9999px;
+      border-left: 0;
+    }
+
+    .ai-toggle-btn {
+      pointer-events: auto;
+      position: absolute;
+      left: 0.5rem;
+      top: 0;
+      bottom: 0;
+      width: 115px;
+      z-index: 20;
+      border: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #000000;
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.2;
+      user-select: none;
+    }
+    .ai-toggle-btn:focus { outline: none; }
+    .ai-toggle-btn:focus-visible {
+      outline: 2px solid #000000;
+      outline-offset: -4px;
+      border-radius: 9999px;
+    }
+
+    .ai-placeholder-text {
+      position: absolute;
+      left: 135px;
+      color: #737373;
+      font-size: 1rem;
+      font-weight: 400;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 300ms ease;
+      pointer-events: none;
+      user-select: none;
+    }
+    .ai-placeholder-text.visible {
+      opacity: 1;
+    }
+
+    .search-submit {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 64px;
+      height: 100%;
+      border: 0;
+      border-left: 1px solid #000000;
+      border-radius: 9999px;
+      background-color: var(--hp1-btn-gray);
+      color: #000000;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 150ms ease;
+    }
+    .search-submit:hover {
+      background-color: #d4d4d4;
+    }
+    .search-submit svg {
+      width: 26px;
+      height: 26px;
+      stroke-width: 2.2;
+    }
+
+    /* Try Asking Prompt Pills Row */
+    .try-asking-row {
+      margin-top: 1.15rem;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+    .try-asking-label {
+      color: var(--theme-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-right: 0.15rem;
+      white-space: nowrap;
+    }
+    .prompt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: 9999px;
+      border: 1px solid var(--pill-border); 
+      background: var(--pill-bg);           
+      color: var(--theme-text);           
+      font-size: 0.75rem;
+      font-weight: 550;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+    }
+    .prompt-pill:hover {
+      border-color: var(--theme-accent);
+      color: var(--hp1-yellow);
+      background: #2d2922;
+    }
+    .prompt-pill .sparkle {
+      font-size: 0.8rem;
+      color: #d4d4d4;
+      line-height: 1;
+      transition: color 150ms ease;
+    }
+    .prompt-pill:hover .sparkle {
+      color: var(--hp1-yellow);
+    }
+
+    /* Highlight Cards Grid (Recently Updated Publications & Most Downloaded Forms) */
+    .highlights-section {
+      padding: 2rem 0 5rem;
+    }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .highlight-card {
+      background: var(--army-field-01);
+      border: 1px solid #333130;
+      border-radius: 10px;
+      padding: 1.65rem 1.85rem;
+    }
+    .highlight-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #333130;
+    }
+    .highlight-header h2 {
+      margin: 0;
+      color: color-mix(in srgb, var(--army-gold) 75%, #e5e5e5);;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .highlight-link {
+      color: #a3a3a3;
+      font-size: 0.85rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+    .highlight-link:hover {
+      color: var(--army-gold);
+    }
+    .highlight-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .highlight-item {
+      padding: 1.05rem 0 0.25rem;
+    }
+    .highlight-item + .highlight-item {
+      margin-top: 0.75rem;
+    }
+    .highlight-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.28rem;
+    }
+    .highlight-code {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--army-white);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.96rem;
+      font-weight: 750;
+      text-align: left;
+    }
+    .highlight-code:hover {
+      color: var(--army-gold);
+      text-decoration: underline;
+    }
+    .highlight-date {
+      color: #9ca3af;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+    .highlight-format {
+      border: 1px solid #3f3d3b;
+      background: #242220;
+      color: #d4d4d4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      padding: 0.16rem 0.45rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .highlight-format:hover {
+      border-color: var(--army-gold);
+      color: var(--army-gold);
+    }
+    .highlight-desc {
+      margin: 0;
+      color: #d4d4d4;
+      font-size: 0.94rem;
+      line-height: 1.4;
+    }
+
+    /* 4. Side-by-Side Workspace: Left Pill Filter Table + Right Main Publications Table */
+    .pub-section {
+      padding: 0.5rem 0 3.5rem;
+      scroll-margin-top: 120px;
+    }
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    /* Left Category Pill Filters Table */
+    .pill-table-card {
+      border: 1px solid var(--army-gray-01);
+      background: var(--army-gray-01);
+    }
+    .pill-table {
+      width: 100%;
+      min-width: 0;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .pill-table thead th {
+      padding: 0.72rem 0.9rem;
+      background: var(--army-gray-01);
+      color: var(--army-white);
+      border-bottom: 1px solid var(--army-field-01);
+      font-size: 0.74rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+    .pill-table tbody tr {
+      border-bottom: 1px solid var(--army-gray-01);
+    }
+    .pill-table tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .pill-table tbody tr:hover td {
+      background: transparent;
+    }
+    .pill-table td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 0;
+      vertical-align: top;
+    }
+    .pill-group-heading {
+      display: block;
+      margin-bottom: 0.45rem;
+      color: var(--army-field-02);
+      font-size: 0.7rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .pill {
+      border: 1px solid var(--army-field-01);
+      border-radius: 9999px;
+      padding: 0.28rem 0.68rem;
+      background: var(--army-gray-01);
+      color: var(--army-white);
+      font-size: 0.76rem;
+      font-weight: 750;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: background-color 140ms linear, color 140ms linear, border-color 140ms linear;
+    }
+    .pill:hover {
+      border-color: var(--army-gold);
+      color: var(--army-gold);
+    }
+    .pill[aria-pressed="true"] {
+      border-color: var(--army-field-02);
+      background: var(--army-field-02);
+      color: var(--army-black);
+    }
+
+    /* Right Main Publications Table */
+    .pub-shell {
+      border: 1px solid var(--army-field-01);
+      background: var(--army-gray-01);
+      min-width: 0;
+    }
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(115px, 0.75fr)) auto;
+      gap: 0.65rem;
+      align-items: end;
+      padding: 0.85rem 1rem;
+      background: var(--army-gray-01);
+      border-bottom: 1px solid var(--army-field-01);
+    }
+    .field {
+      display: grid;
+      gap: 0.25rem;
+      color: var(--army-gray-02);
+      font-size: 0.7rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+    .field input, .field select {
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      border: 1px solid var(--army-field-02);
+      padding: 0 0.6rem;
+      background: var(--army-white);
+      color: var(--army-black);
+      font-size: 0.85rem;
+      text-transform: none;
+    }
+    .bar-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      height: 38px;
+      white-space: nowrap;
+      font-size: 0.82rem;
+      color: var(--army-white);
+    }
+    .bar-meta strong { color: var(--army-gold); }
+    .reset-btn {
+      border: 1px solid var(--army-field-02);
+      background: var(--army-black);
+      color: var(--army-white);
+      height: 38px;
+      padding: 0 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 750;
+      display: none;
+    }
+    .reset-btn.show { display: inline-block; }
+    .reset-btn:hover {
+      border-color: var(--army-gold);
+      color: var(--army-gold);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    .pub-table {
+      width: 100%;
+      min-width: 740px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .pub-table th {
+      padding: 0.68rem 0.9rem;
+      background: var(--army-gray-01);
+      color: var(--army-white);
+      border-bottom: 1px solid var(--army-field-01);
+      font-size: 0.7rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .pub-table th button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-transform: uppercase;
+    }
+    .pub-table th button:hover { color: var(--army-gold); }
+    .pub-table td {
+      padding: 0.82rem 0.9rem;
+      border-bottom: 1px solid var(--army-gray-01);
+      color: var(--army-white);
+      font-size: 0.86rem;
+      vertical-align: middle;
+    }
+    .pub-table tbody tr:last-child td { border-bottom: 0; }
+    .pub-table tbody tr:hover td { background: var(--army-field-01); }
+
+    .pub-num {
+      color: var(--army-gold);
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .pub-series {
+      display: block;
+      color: var(--army-field-02);
+      font-size: 0.73rem;
+    }
+    .pub-title { font-weight: 750; }
+    .pub-prop {
+      color: var(--army-gray-02);
+      font-size: 0.82rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.16rem 0.45rem;
+      font-size: 0.68rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: var(--army-highlight-green);
+      color: var(--army-black);
+    }
+    .badge.superseded {
+      background: var(--army-highlight-orange);
+      color: var(--army-black);
+    }
+    .badge.cac {
+      background: var(--army-highlight-red);
+      color: var(--army-white);
+    }
+
+    .file-actions {
+      display: inline-flex;
+      gap: 0.4rem;
+    }
+    .file-btn {
+      border: 1px solid var(--army-field-02);
+      padding: 0.28rem 0.55rem;
+      color: var(--army-white);
+      background: transparent;
+      font-size: 0.75rem;
+      font-weight: 750;
+    }
+    .file-btn:hover {
+      border-color: var(--army-gold);
+      background: var(--army-gold);
+      color: var(--army-black);
+    }
+
+    .empty {
+      display: none;
+      margin: 0;
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--army-gray-02);
+      font-size: 0.9rem;
+    }
+    .empty.show { display: block; }
+
+    /* 5. Footer */
+    footer.hp1-footer {
+      background-color: var(--army-black);
+      border-top: 1px solid #404040;
+      font-size: 0.75rem;
+      color: #d4d4d4;
+    }
+    .footer-main {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+    .footer-col-seals {
+      grid-column: span 4 / span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .seal-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .seal-badge {
+        height: 44px; /* Matches your previous badge height */
+        width: auto;  /* Keeps your JPG's original proportions without stretching */
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .footer-col-contact {
+      grid-column: span 4 / span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .footer-col-contact h3 {
+      margin: 0;
+      padding-left: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 0.875rem;
+    }
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+    }
+    .contact-row.center { align-items: center; }
+    .contact-row svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: #d4d4d4;
+      margin-top: 2px;
+    }
+    .contact-row.center svg { margin-top: 0; }
+    .contact-row p { margin: 0; line-height: 1.35; }
+    .contact-row a:hover { text-decoration: underline; }
+
+    .footer-col-ice {
+      grid-column: span 2 / span 2;
+      display: flex;
+      justify-content: center;
+    }
+    .ice-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+    .ice-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      color: var(--hp1-ice-blue);
+      line-height: 1;
+    }
+    .ice-link:hover .ice-title { color: #7dd3fc; }
+    .ice-sub {
+      font-size: 7px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--hp1-ice-blue);
+      margin-top: 0.25rem;
+    }
+    .ice-logo {
+      max-height: 60px;
+      width: auto;
+      display: block;
+    }
+
+
+    .footer-col-policy {
+      grid-column: span 2 / span 2;
+    }
+    .policy-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      text-align: right;
+      color: #e5e5e5;
+    }
+    .policy-list a:hover { text-decoration: underline; }
+
+    .footer-bottom {
+      background-color: var(--army-black);
+      border-top: 1px solid #262626;
+      padding: 0.625rem 1rem;
+    }
+    .footer-bottom-inner {
+      max-width: 80rem;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem 1.25rem;
+      font-size: 0.75rem;
+      color: #d4d4d4;
+    }
+    .footer-bottom-inner a:hover { text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      z-index: 60;
+      right: 1rem;
+      bottom: 1rem;
+      padding: 0.7rem 0.95rem;
+      border: 1px solid var(--army-black);
+      background: var(--army-gold);
+      color: var(--army-black);
+      font-size: 0.84rem;
+      font-weight: 750;
+      transform: translateY(160%);
+      transition: transform 160ms linear;
+    }
+    .toast.show { transform: translateY(0); }
+
+    @media (max-width: 1024px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .topbar .wrap { min-height: 92px; flex-wrap: wrap; padding: 0.5rem 0; }
+      .brand img { width: 64px; height: 80px; }
+      .brand-title { font-size: 0.95rem; padding-left: 0.75rem; }
+      .menu-toggle { display: inline-block; margin-left: auto; }
+      .topbar-right {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--army-field-01);
+      }
+      .topbar-right.open { display: flex; }
+      .nav-list { flex-direction: column; align-items: stretch; }
+      .nav-btn, .browse-btn { text-align: left; width: 100%; }
+      .compact-search.visible { width: 100%; }
+
+      .search-stage { padding: 1.75rem 0 1rem; }
+      .oval-search { height: 56px; }
+      .oval-search input { padding: 0 156px 0 1.1rem; font-size: 0.95rem; }
+      .ai-slider-bg { width: 146px; }
+      .ai-toggle-btn { width: 92px; font-size: 0.75rem; }
+      .ai-placeholder-text { left: 106px; font-size: 0.9rem; }
+      .oval-search.ai-active input { padding: 0 64px 0 6.75rem; }
+      .search-submit { width: 54px; }
+      .clear-input { right: 152px; }
+
+      .highlight-card { padding: 1.25rem 1.35rem; }
+
+      .filter-bar { grid-template-columns: 1fr 1fr; }
+      .filter-bar .field:first-child { grid-column: 1 / -1; }
+      .bar-meta { grid-column: 1 / -1; justify-content: space-between; }
+
+      .footer-col-seals,
+      .footer-col-contact,
+      .footer-col-ice,
+      .footer-col-policy {
+        grid-column: span 12 / span 12;
+      }
+      .footer-col-ice { justify-content: flex-start; }
+      .policy-list { text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#pub-list">Skip to publication list</a>
+
+  <!-- 1. Official Government Banner -->
+  <div class="gov">
+    <div class="gov-inner">
+      <svg class="gov-flag" viewBox="0 0 7410 3900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="7410" height="3900" fill="#b22234"/>
+        <path d="M0,450H7410m0,600H0m0,600H7410m0,600H0m0,600H7410m0,600H0" stroke="#fff" stroke-width="300"/>
+        <rect width="2964" height="2100" fill="#3c3b6e"/>
+      </svg>
+      <span class="gov-text">An official website of the United States government</span>
+      <a href="#top" class="gov-link" data-util>Here's how you know</a>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Header & Navigation -->
+  <header class="topbar" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top" id="brand-reset">
+        <img id="brand-logo" src="ArmyLogo.jpg" width="150" height="150" alt="U.S. Army">
+        <span class="brand-title">
+          <small>Department of the Army</small>
+          Army Publishing Directorate
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="topbar-right">Menu</button>
+
+      <div class="topbar-right" id="topbar-right">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><button class="nav-btn" type="button" data-group-jump="Administrative">Publications</button></li>
+            <li><button class="nav-btn" type="button" data-group-jump="Forms">Forms</button></li>
+            <li><button class="nav-btn" type="button" data-group-jump="Strategic">Strategic Documents</button></li>
+            <li><button class="nav-btn" type="button" data-group-jump="Resources">Resources</button></li>
+          </ul>
+        </nav>
+        <button class="browse-btn" id="browse-btn" type="button">Browse</button>
+        <form class="compact-search" id="compact-search" role="search">
+          <label class="sr-only" for="compact-input">Search publications</label>
+          <input id="compact-input" type="search" placeholder="Search...">
+          <button type="submit">Go</button>
+        </form>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle light/dark theme">
+          <span id="theme-icon" aria-hidden="true">☀️</span>
+          <span id="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. Sliding AI Search Bar + Suggested Prompt Pills -->
+    <section class="search-stage" aria-label="Search publications">
+      <div class="wrap">
+        <div class="search-center">
+          <form class="oval-search" id="hero-search" role="search">
+            <label class="sr-only" for="hero-input">Search documentation or ask a question</label>
+            <input
+              id="hero-input"
+              type="text"
+              placeholder="Search documentation or ask a question..."
+              autocomplete="off"
+              autofocus
+            >
+            <button class="clear-input" id="clear-input" type="button" aria-label="Clear search">×</button>
+
+            <div class="ai-slider-bg" id="ai-slider-bg">
+              <button
+                class="ai-toggle-btn"
+                id="ai-toggle"
+                type="button"
+                aria-pressed="false"
+                title="Toggle AI Search"
+              >
+                <span>AI</span>
+                <span>Search</span>
+              </button>
+              <span class="ai-placeholder-text" id="ai-placeholder-text">
+                Ask a doctrine or policy question...
+              </span>
+            </div>
+
+            <button class="search-submit" type="submit" aria-label="Submit Search">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Try Asking Prompt Pills -->
+          <div class="try-asking-row" aria-label="Suggested prompts">
+            <span class="try-asking-label">Try asking:</span>
+            <button class="prompt-pill" type="button" data-prompt="PCS Move Checklist" data-filter="">
+              <span class="sparkle" aria-hidden="true">✦</span>
+              <span>PCS Move Checklist</span>
+            </button>
+            <button class="prompt-pill" type="button" data-prompt="AR 670-1 Uniform Policy" data-filter="AR 670-1">
+              <span class="sparkle" aria-hidden="true">✦</span>
+              <span>AR 670-1 Uniform Policy</span>
+            </button>
+            <button class="prompt-pill" type="button" data-prompt="DA Form 31 Leave Rules" data-filter="DA FORM 31">
+              <span class="sparkle" aria-hidden="true">✦</span>
+              <span>DA Form 31 Leave Rules</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3b. Recently Updated Publications & Most Downloaded Forms -->
+    <section class="highlights-section" aria-label="Featured publications and forms">
+      <div class="wrap">
+        <div class="highlights-grid">
+          <!-- Card 1: Recently Updated Publications -->
+          <article class="highlight-card">
+            <div class="highlight-header">
+              <h2>Recently Updated Publications</h2>
+              <a href="#pub-list" class="highlight-link" id="view-all-pubs">View all</a>
+            </div>
+            <ul class="highlight-list">
+              <li class="highlight-item">
+                <div class="highlight-item-top">
+                  <button type="button" class="highlight-code" data-quick-pub="AR 600-8-10">AR 600-8-10</button>
+                  <span class="highlight-date">Nov 2026</span>
+                </div>
+                <p class="highlight-desc">Leaves and Passes — Updated parental leave guidance</p>
+              </li>
+              <li class="highlight-item">
+                <div class="highlight-item-top">
+                  <button type="button" class="highlight-code" data-quick-pub="DA PAM 25-30">DA PAM 25-30</button>
+                  <span class="highlight-date">Oct 2026</span>
+                </div>
+                <p class="highlight-desc">Consolidated Index of Army Publications and Blank Forms</p>
+              </li>
+              <li class="highlight-item">
+                <div class="highlight-item-top">
+                  <button type="button" class="highlight-code" data-quick-pub="AR 25-50">AR 25-50</button>
+                  <span class="highlight-date">Oct 2026</span>
+                </div>
+                <p class="highlight-desc">Preparing and Managing Correspondence</p>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card 2: Most Downloaded Forms -->
+          <article class="highlight-card">
+            <div class="highlight-header">
+              <h2>Most Downloaded Forms</h2>
+              <a href="#pub-list" class="highlight-link" id="browse-forms-link">Browse forms</a>
+            </div>
+            <ul class="highlight-list">
+              <li class="highlight-item">
+                <div class="highlight-item-top">
+                  <button type="button" class="highlight-code" data-quick-pub="DA FORM 31">DA Form 31</button>
+                  <button type="button" class="highlight-format" data-quick-file="DA Form 31 (PDF / XFDL)">PDF / XFDL</button>
+                </div>
+                <p class="highlight-desc">Request and Authority for Leave</p>
+              </li>
+              <li class="highlight-item">
+                <div class="highlight-item-top">
+                  <button type="button" class="highlight-code" data-quick-pub="DA FORM 4856">DA Form 4856</button>
+                  <button type="button" class="highlight-format" data-quick-file="DA Form 4856 (PDF)">PDF</button>
+                </div>
+                <p class="highlight-desc">Developmental Counseling Form</p>
+              </li>
+              <li class="highlight-item">
+                <div class="highlight-item-top">
+                  <button type="button" class="highlight-code" data-quick-pub="DA FORM 2062">DA Form 2062</button>
+                  <button type="button" class="highlight-format" data-quick-file="DA Form 2062 (PDF)">PDF</button>
+                </div>
+                <p class="highlight-desc">Hand Receipt / Annex Number</p>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Side-by-Side Pill Filter Table (Left) + Main Publications Table (Right) -->
+    <section class="pub-section" id="pub-list" aria-label="Publications directory">
+      <div class="wrap">
+        <div class="workspace-grid">
+
+          <!-- Left: Pill Filters in its own table -->
+          <aside class="pill-table-card" aria-label="Category pill filters">
+            <table class="pill-table">
+              <thead>
+                <tr>
+                  <th>Series &amp; Category Filters</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="pill-group-heading">Administrative</span>
+                    <div class="pill-list">
+                      <button class="pill" type="button" data-pill="" aria-pressed="true">All</button>
+                      <button class="pill" type="button" data-pill="AR" aria-pressed="false">AR</button>
+                      <button class="pill" type="button" data-pill="DA PAM" aria-pressed="false">DA PAM</button>
+                      <button class="pill" type="button" data-pill="ARMY DIR" aria-pressed="false">Army Dir</button>
+                      <button class="pill" type="button" data-pill="ALARACT" aria-pressed="false">ALARACT</button>
+                      <button class="pill" type="button" data-pill="AGO" aria-pressed="false">AGO</button>
+                      <button class="pill" type="button" data-pill="DA MEMO" aria-pressed="false">DA Memo</button>
+                      <button class="pill" type="button" data-pill="HQDA POLICY" aria-pressed="false">HQDA Policy</button>
+                      <button class="pill" type="button" data-pill="DOA/EA" data-access="CAC" aria-pressed="false">DoA / EA (CAC)</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="pill-group-heading">Doctrine &amp; Training</span>
+                    <div class="pill-list">
+                      <button class="pill" type="button" data-pill="ADP" aria-pressed="false">ADP</button>
+                      <button class="pill" type="button" data-pill="ATP" aria-pressed="false">ATP</button>
+                      <button class="pill" type="button" data-pill="FM" aria-pressed="false">FM</button>
+                      <button class="pill" type="button" data-pill="TC" aria-pressed="false">TC</button>
+                      <button class="pill" type="button" data-pill="STP" aria-pressed="false">STP</button>
+                      <button class="pill" type="button" data-pill="CTA" aria-pressed="false">CTA</button>
+                      <button class="pill" type="button" data-pill="GTA" aria-pressed="false">GTA</button>
+                      <button class="pill" type="button" data-pill="PB" aria-pressed="false">PB</button>
+                      <button class="pill" type="button" data-pill="MCM" aria-pressed="false">MCM</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="pill-group-heading">Technical</span>
+                    <div class="pill-list">
+                      <button class="pill" type="button" data-pill="TM" aria-pressed="false">TM</button>
+                      <button class="pill" type="button" data-pill="TB" aria-pressed="false">TB</button>
+                      <button class="pill" type="button" data-pill="SB" aria-pressed="false">SB</button>
+                      <button class="pill" type="button" data-pill="SC" aria-pressed="false">SC</button>
+                      <button class="pill" type="button" data-pill="MWO" aria-pressed="false">MWO</button>
+                      <button class="pill" type="button" data-pill="LO" aria-pressed="false">LO</button>
+                      <button class="pill" type="button" data-pill="FT" aria-pressed="false">FT</button>
+                      <button class="pill" type="button" data-pill="EM" aria-pressed="false">EM</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="pill-group-heading">Forms</span>
+                    <div class="pill-list">
+                      <button class="pill" type="button" data-pill="DA FORM" aria-pressed="false">DA Forms</button>
+                      <button class="pill" type="button" data-pill="DD FORM" aria-pressed="false">DD Forms</button>
+                      <button class="pill" type="button" data-pill="SF" aria-pressed="false">SF / OF</button>
+                      <button class="pill" type="button" data-pill="HQDA FORM" aria-pressed="false">HQDA Forms</button>
+                      <button class="pill" type="button" data-pill="DA LABEL" aria-pressed="false">DA Labels</button>
+                      <button class="pill" type="button" data-pill="DA POSTER" aria-pressed="false">DA Posters</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <span class="pill-group-heading">Strategic &amp; Resources</span>
+                    <div class="pill-list">
+                      <button class="pill" type="button" data-pill="STRATEGIC" aria-pressed="false">Strategic Docs</button>
+                      <button class="pill" type="button" data-pill="ENGINEERING" aria-pressed="false">Engineering</button>
+                      <button class="pill" type="button" data-pill="MEDICAL" aria-pressed="false">Medical</button>
+                      <button class="pill" type="button" data-pill="ABCA" aria-pressed="false">ABCA</button>
+                      <button class="pill" type="button" data-pill="INDEX" data-access="CAC" aria-pressed="false">Publishing Index (CAC)</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </aside>
+
+          <!-- Right: Main Publications Table with Filter Bar -->
+          <div class="pub-shell">
+            <div class="filter-bar">
+              <label class="field">
+                Filter
+                <input id="list-query" type="search" placeholder="Number, title, or proponent">
+              </label>
+              <label class="field">
+                Category
+                <select id="list-type">
+                  <option value="">All</option>
+                  <option value="Administrative">Administrative</option>
+                  <option value="Doctrine &amp; Training">Doctrine &amp; Training</option>
+                  <option value="Technical">Technical</option>
+                  <option value="Forms">Forms</option>
+                  <option value="Strategic &amp; Resources">Strategic &amp; Resources</option>
+                </select>
+              </label>
+              <label class="field">
+                Status
+                <select id="list-status">
+                  <option value="">All</option>
+                  <option value="Current">Current</option>
+                  <option value="Superseded">Superseded</option>
+                </select>
+              </label>
+              <label class="field">
+                Access
+                <select id="list-access">
+                  <option value="">All</option>
+                  <option value="Public">Public</option>
+                  <option value="CAC">CAC</option>
+                </select>
+              </label>
+              <div class="bar-meta">
+                <span id="record-count"><strong>22</strong> items</span>
+                <button class="reset-btn" id="reset-btn" type="button">Reset</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="pub-table">
+                <caption class="sr-only">Army publications and forms</caption>
+                <thead>
+                  <tr>
+                    <th><button type="button" data-sort="number">Number ↕</button></th>
+                    <th><button type="button" data-sort="title">Title ↕</button></th>
+                    <th>Proponent</th>
+                    <th>Status</th>
+                    <th><button type="button" data-sort="updated">Updated ↕</button></th>
+                    <th>Access</th>
+                    <th>Files</th>
+                  </tr>
+                </thead>
+                <tbody id="pub-rows">
+                  <tr data-number="AR 670-1" data-series="AR" data-title="Wear and Appearance of Army Uniforms and Insignia" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-10">
+                    <td><span class="pub-num">AR 670-1</span><span class="pub-series">Army Regulation</span></td>
+                    <td class="pub-title">Wear and Appearance of Army Uniforms and Insignia</td>
+                    <td class="pub-prop">DCS, G-1</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Oct 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="AR 600-8-10" data-series="AR" data-title="Leaves and Passes" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-11">
+                    <td><span class="pub-num">AR 600-8-10</span><span class="pub-series">Army Regulation</span></td>
+                    <td class="pub-title">Leaves and Passes</td>
+                    <td class="pub-prop">DCS, G-1</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Nov 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="AR 25-50" data-series="AR" data-title="Preparing and Managing Correspondence" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-10">
+                    <td><span class="pub-num">AR 25-50</span><span class="pub-series">Army Regulation</span></td>
+                    <td class="pub-title">Preparing and Managing Correspondence</td>
+                    <td class="pub-prop">CIO</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Oct 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DA PAM 25-30" data-series="DA PAM INDEX" data-title="Consolidated Index of Army Publications and Blank Forms" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-10">
+                    <td><span class="pub-num">DA PAM 25-30</span><span class="pub-series">DA Pamphlet</span></td>
+                    <td class="pub-title">Consolidated Index of Army Publications and Blank Forms</td>
+                    <td class="pub-prop">APD</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Oct 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DA PAM 670-1" data-series="DA PAM" data-title="Guide to the Wear and Appearance of Army Uniforms and Insignia" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-10">
+                    <td><span class="pub-num">DA PAM 670-1</span><span class="pub-series">DA Pamphlet</span></td>
+                    <td class="pub-title">Guide to the Wear and Appearance of Army Uniforms and Insignia</td>
+                    <td class="pub-prop">DCS, G-1</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Oct 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DA PAM 25-40" data-series="DA PAM INDEX" data-title="Army Publishing Program Procedures" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-09">
+                    <td><span class="pub-num">DA PAM 25-40</span><span class="pub-series">DA Pamphlet</span></td>
+                    <td class="pub-title">Army Publishing Program Procedures</td>
+                    <td class="pub-prop">APD</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Sep 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="ARMY DIR 2026-07" data-series="ARMY DIR HQDA POLICY" data-title="Parenthood, Pregnancy, and Postpartum Policy Directive" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-08">
+                    <td><span class="pub-num">ARMY DIR 2026-07</span><span class="pub-series">Army Directive</span></td>
+                    <td class="pub-title">Parenthood, Pregnancy, and Postpartum Policy Directive</td>
+                    <td class="pub-prop">SecArmy</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Aug 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="ALARACT 084/2026" data-series="ALARACT" data-title="Operational Readiness Reporting Procedures" data-type="Administrative" data-status="Current" data-access="CAC" data-updated="2026-11">
+                    <td><span class="pub-num">ALARACT 084/2026</span><span class="pub-series">ALARACT</span></td>
+                    <td class="pub-title">Operational Readiness Reporting Procedures</td>
+                    <td class="pub-prop">DCS, G-3/5/7</td>
+                    <td><span class="badge cac">CAC</span></td>
+                    <td>Nov 2026</td>
+                    <td>CAC</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="AGO 2026-04" data-series="AGO DA MEMO" data-title="Assignment of General Court-Martial Convening Authority" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-05">
+                    <td><span class="pub-num">AGO 2026-04</span><span class="pub-series">General Order</span></td>
+                    <td class="pub-title">Assignment of General Court-Martial Convening Authority</td>
+                    <td class="pub-prop">HQDA</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>May 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DOA/EA MEMO 12" data-series="DOA/EA" data-title="Delegation of Authority — Enterprise Cloud Operations" data-type="Administrative" data-status="Current" data-access="CAC" data-updated="2026-06">
+                    <td><span class="pub-num">DOA/EA MEMO 12</span><span class="pub-series">Delegation Memo</span></td>
+                    <td class="pub-title">Delegation of Authority — Enterprise Cloud Operations</td>
+                    <td class="pub-prop">SecArmy</td>
+                    <td><span class="badge cac">CAC</span></td>
+                    <td>Jun 2026</td>
+                    <td>CAC</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="ADP 6-22" data-series="ADP" data-title="Army Leadership and the Profession" data-type="Doctrine &amp; Training" data-status="Current" data-access="Public" data-updated="2024-06">
+                    <td><span class="pub-num">ADP 6-22</span><span class="pub-series">Doctrine</span></td>
+                    <td class="pub-title">Army Leadership and the Profession</td>
+                    <td class="pub-prop">CADD</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Jun 2024</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="ATP 3-21.8" data-series="ATP" data-title="Infantry Platoon and Squad" data-type="Doctrine &amp; Training" data-status="Current" data-access="Public" data-updated="2026-10">
+                    <td><span class="pub-num">ATP 3-21.8</span><span class="pub-series">Techniques</span></td>
+                    <td class="pub-title">Infantry Platoon and Squad</td>
+                    <td class="pub-prop">USAIS</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Oct 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="FM 7-0" data-series="FM STP CTA GTA PB" data-title="Training" data-type="Doctrine &amp; Training" data-status="Current" data-access="Public" data-updated="2025-03">
+                    <td><span class="pub-num">FM 7-0</span><span class="pub-series">Field Manual</span></td>
+                    <td class="pub-title">Training</td>
+                    <td class="pub-prop">CAC</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Mar 2025</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="TC 3-22.9" data-series="TC" data-title="Rifle and Carbine" data-type="Doctrine &amp; Training" data-status="Current" data-access="Public" data-updated="2025-07">
+                    <td><span class="pub-num">TC 3-22.9</span><span class="pub-series">Training Circular</span></td>
+                    <td class="pub-title">Rifle and Carbine</td>
+                    <td class="pub-prop">USAIS</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Jul 2025</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="MCM 2024" data-series="MCM" data-title="Manual for Courts-Martial United States" data-type="Doctrine &amp; Training" data-status="Current" data-access="Public" data-updated="2024-08">
+                    <td><span class="pub-num">MCM 2024</span><span class="pub-series">Courts-Martial</span></td>
+                    <td class="pub-title">Manual for Courts-Martial United States</td>
+                    <td class="pub-prop">OTJAG</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Aug 2024</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="TM 9-2350-261-10" data-series="TM LO MWO FT EM" data-title="Operator Manual for Armored Vehicle Systems" data-type="Technical" data-status="Current" data-access="CAC" data-updated="2025-04">
+                    <td><span class="pub-num">TM 9-2350-261-10</span><span class="pub-series">Technical Manual</span></td>
+                    <td class="pub-title">Operator Manual for Armored Vehicle Systems</td>
+                    <td class="pub-prop">ASC</td>
+                    <td><span class="badge cac">CAC</span></td>
+                    <td>Apr 2025</td>
+                    <td>CAC</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="TB MED 507" data-series="TB SB SC MEDICAL ENGINEERING" data-title="Heat Stress Control and Heat Casualty Management" data-type="Technical" data-status="Current" data-access="Public" data-updated="2025-02">
+                    <td><span class="pub-num">TB MED 507</span><span class="pub-series">Technical Bulletin</span></td>
+                    <td class="pub-title">Heat Stress Control and Heat Casualty Management</td>
+                    <td class="pub-prop">MEDCOM</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Feb 2025</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DA FORM 31" data-series="DA FORM DA LABEL DA POSTER" data-title="Request and Authority for Leave" data-type="Forms" data-status="Current" data-access="Public" data-updated="2025-08">
+                    <td><span class="pub-num">DA FORM 31</span><span class="pub-series">DA Form</span></td>
+                    <td class="pub-title">Request and Authority for Leave</td>
+                    <td class="pub-prop">DCS, G-1</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Aug 2025</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a><a class="file-btn" href="#" data-file="XFDL">XFDL</a></div></td>
+                  </tr>
+                  <tr data-number="DA FORM 4856" data-series="DA FORM" data-title="Developmental Counseling Form" data-type="Forms" data-status="Current" data-access="Public" data-updated="2025-05">
+                    <td><span class="pub-num">DA FORM 4856</span><span class="pub-series">DA Form</span></td>
+                    <td class="pub-title">Developmental Counseling Form</td>
+                    <td class="pub-prop">DCS, G-1</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>May 2025</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DA FORM 2062" data-series="DA FORM" data-title="Hand Receipt / Annex Number" data-type="Forms" data-status="Current" data-access="Public" data-updated="2024-09">
+                    <td><span class="pub-num">DA FORM 2062</span><span class="pub-series">DA Form</span></td>
+                    <td class="pub-title">Hand Receipt / Annex Number</td>
+                    <td class="pub-prop">DCS, G-4</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Sep 2024</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DD FORM 214" data-series="DD FORM SF HQDA FORM" data-title="Certificate of Release or Discharge from Active Duty" data-type="Forms" data-status="Current" data-access="Public" data-updated="2024-11">
+                    <td><span class="pub-num">DD FORM 214</span><span class="pub-series">DD Form</span></td>
+                    <td class="pub-title">Certificate of Release or Discharge from Active Duty</td>
+                    <td class="pub-prop">DoD</td>
+                    <td><span class="badge">Current</span></td>
+                    <td>Nov 2024</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="ARMY STRATEGY" data-series="STRATEGIC ABCA INDEX" data-title="The Army Strategy" data-type="Strategic &amp; Resources" data-status="Superseded" data-access="Public" data-updated="2023-10">
+                    <td><span class="pub-num">ARMY STRATEGY</span><span class="pub-series">Strategic Document</span></td>
+                    <td class="pub-title">The Army Strategy</td>
+                    <td class="pub-prop">HQDA</td>
+                    <td><span class="badge superseded">Superseded</span></td>
+                    <td>Oct 2023</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="empty" id="empty-state">No matching publications.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Footer -->
+  <footer class="hp1-footer">
+    <div class="footer-main">
+      <!-- Column 1: Seals & Official Info -->
+      <div class="footer-col-seals">
+        <div class="seal-row">
+          <img src="Army_Seal.png" alt="Official Seal" class="seal-badge">
+          <p style="margin: 0; color: #e5e5e5; line-height: 1.35;">
+            An official website of the Department of the Army
+          </p>
+        </div>
+
+        <div class="seal-row">
+          <img src="CIO_Seal.svg" alt="Official Seal" class="seal-badge">
+          <div style="line-height: 1.35;">
+            <p style="margin: 0; font-weight: 700; color: #ffffff;">Office of the Chief Information Officer</p>
+            <p style="margin: 0; color: #d4d4d4;">107 Army Pentagon , Washington DC 20310-0107</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Contact Details -->
+      <div class="footer-col-contact">
+        <h3>Army Publishing Directorate</h3>
+
+        <div class="contact-row">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+            <circle cx="12" cy="11" r="2"/>
+          </svg>
+          <p>9301 Chapek Road., Bldg. 1458<br>Fort Belvoir, VA 22060</p>
+        </div>
+
+        <div class="contact-row center">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <a href="tel:7036143727">(703) 614-3727</a>
+        </div>
+
+        <div class="contact-row center">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <a href="mailto:usarmy.pentagon.hqda-apd.mbx.customer-service@army.mil" style="word-break: break-all;">
+            usarmy.pentagon.hqda-apd.mbx.customer-service@army.mil
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 3: ICE Logo -->
+      <div class="footer-col-ice">
+       <a href="https://ice.disa.mil/index.cfm?fa=card&service_provider_id=83325" class="ice-link" target="_blank" rel="noopener noreferrer">
+         <img src="IceComment.png" alt="ICE - Interactive Customer Evaluation for Army Publishing Directorate" class="ice-logo">
+       </a>
+      </div>
+
+      <!-- Column 4: Policy Links -->
+      <div class="footer-col-policy">
+        <ul class="policy-list">
+          <li><a href="#top" data-util>Privacy and Security</a></li>
+          <li><a href="#top" data-util>Privacy Program</a></li>
+          <li><a href="#top" data-util>Accessibility/Section 508</a></li>
+          <li><a href="#top" data-util>Strategic Plan</a></li>
+          <li><a href="#top" data-util>Contact Us</a></li>
+          <li><a href="#top" data-util>Site Map</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Utility Bar -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <a href="#top" data-util>CIO</a>
+        <a href="#top" data-util>EEO</a>
+        <a href="#top" data-util>FOIA</a>
+        <a href="#top" data-util>No Fear Act Data</a>
+        <a href="#top" data-util>Open Government</a>
+        <a href="#top" data-util>Plan Writing</a>
+        <a href="#top" data-util>Information Quality</a>
+        <a href="#top" data-util>External Link Disclaimer</a>
+        <a href="#top" data-util>Army.mil</a>
+        <a href="#top" data-util>USA.gov</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const $ = s => document.querySelector(s);
+      const rows = [...document.querySelectorAll('#pub-rows tr')];
+      const pills = [...document.querySelectorAll('.pill')];
+      const heroForm = $('#hero-search');
+      const heroInput = $('#hero-input');
+      const clearInputBtn = $('#clear-input');
+      const aiToggle = $('#ai-toggle');
+      const aiPlaceholderText = $('#ai-placeholder-text');
+      const listQuery = $('#list-query');
+      const listType = $('#list-type');
+      const listStatus = $('#list-status');
+      const listAccess = $('#list-access');
+      const resetBtn = $('#reset-btn');
+      const countEl = $('#record-count');
+      const emptyEl = $('#empty-state');
+      const compactForm = $('#compact-search');
+      const compactInput = $('#compact-input');
+      let aiMode = false;
+      let activePill = '';
+      let toastTimer;
+
+      const notify = msg => {
+        const t = $('#toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      };
+
+      const syncClearButton = () => {
+        clearInputBtn.classList.toggle('show', heroInput.value.trim().length > 0);
+      };
+
+      const updateAiPlaceholderVisibility = () => {
+        const show = aiMode && heroInput.value.length === 0;
+        aiPlaceholderText.classList.toggle('visible', show);
+      };
+
+      const setAiMode = enable => {
+        aiMode = Boolean(enable);
+        heroForm.classList.toggle('ai-active', aiMode);
+        aiToggle.setAttribute('aria-pressed', String(aiMode));
+
+        if (aiMode) {
+          heroInput.placeholder = '';
+          updateAiPlaceholderVisibility();
+        } else {
+          updateAiPlaceholderVisibility();
+          heroInput.placeholder = 'Search documentation or ask a question...';
+        }
+      };
+
+      const setActivePill = value => {
+        activePill = value;
+        pills.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.pill === value)));
+      };
+
+      const applyFilters = () => {
+        const q = listQuery.value.trim().toLowerCase();
+        const type = listType.value;
+        const status = listStatus.value;
+        const access = listAccess.value;
+        let shown = 0;
+
+        rows.forEach(row => {
+          const haystack = `${row.textContent} ${row.dataset.series || ''}`.toLowerCase();
+          const match =
+            (!q || haystack.includes(q)) &&
+            (!type || row.dataset.type === type) &&
+            (!status || row.dataset.status === status) &&
+            (!access || row.dataset.access === access);
+          row.hidden = !match;
+          if (match) shown++;
+        });
+
+        countEl.innerHTML = `<strong>${shown}</strong> item${shown === 1 ? '' : 's'}`;
+        emptyEl.classList.toggle('show', shown === 0);
+        resetBtn.classList.toggle('show', Boolean(q || type || status || access));
+      };
+
+      const resetAll = () => {
+        heroInput.value = '';
+        compactInput.value = '';
+        listQuery.value = '';
+        listType.value = '';
+        listStatus.value = '';
+        listAccess.value = '';
+        setActivePill('');
+        syncClearButton();
+        updateAiPlaceholderVisibility();
+        applyFilters();
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        heroInput.focus({ preventScroll: true });
+      });
+
+      heroInput.addEventListener('input', () => {
+        syncClearButton();
+        updateAiPlaceholderVisibility();
+        listQuery.value = heroInput.value;
+        compactInput.value = heroInput.value;
+        setActivePill(heroInput.value.trim() ? '__custom__' : '');
+        applyFilters();
+      });
+
+      clearInputBtn.addEventListener('click', () => {
+        resetAll();
+        heroInput.focus();
+      });
+
+      aiToggle.addEventListener('click', () => {
+        setAiMode(!aiMode);
+        heroInput.focus();
+      });
+
+      heroForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const q = heroInput.value.trim();
+        listQuery.value = q;
+        applyFilters();
+        if (aiMode && q) notify(`AI Search: "${q}"`);
+        $('#pub-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      compactForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const q = compactInput.value.trim();
+        heroInput.value = q;
+        listQuery.value = q;
+        syncClearButton();
+        updateAiPlaceholderVisibility();
+        setActivePill(q ? '__custom__' : '');
+        applyFilters();
+        $('#pub-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      /* Try Asking Prompt Pills */
+      document.querySelectorAll('[data-prompt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const promptText = btn.dataset.prompt;
+          const filterVal = btn.dataset.filter;
+          setAiMode(true);
+          heroInput.value = promptText;
+          compactInput.value = filterVal || promptText;
+          listQuery.value = filterVal;
+          listType.value = '';
+          listStatus.value = '';
+          listAccess.value = '';
+          setActivePill(filterVal ? '__custom__' : '');
+          syncClearButton();
+          updateAiPlaceholderVisibility();
+          applyFilters();
+          notify(`AI Search: "${promptText}"`);
+          heroInput.focus();
+        });
+      });
+
+      /* Highlight Card Quick Links */
+      document.querySelectorAll('[data-quick-pub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pub = btn.dataset.quickPub;
+          setAiMode(false);
+          heroInput.value = pub;
+          compactInput.value = pub;
+          listQuery.value = pub;
+          listType.value = '';
+          listStatus.value = '';
+          listAccess.value = '';
+          setActivePill('__custom__');
+          syncClearButton();
+          updateAiPlaceholderVisibility();
+          applyFilters();
+          $('#pub-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      document.querySelectorAll('[data-quick-file]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          notify(btn.dataset.quickFile);
+        });
+      });
+
+      $('#view-all-pubs').addEventListener('click', e => {
+        e.preventDefault();
+        resetAll();
+        $('#pub-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      $('#browse-forms-link').addEventListener('click', e => {
+        e.preventDefault();
+        resetAll();
+        listType.value = 'Forms';
+        setActivePill('__custom__');
+        applyFilters();
+        $('#pub-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const val = pill.dataset.pill;
+          const isSame = activePill === val && val !== '';
+          if (isSame || val === '') {
+            resetAll();
+            return;
+          }
+          setActivePill(val);
+          heroInput.value = val;
+          compactInput.value = val;
+          listQuery.value = val;
+          listType.value = '';
+          listStatus.value = '';
+          listAccess.value = pill.dataset.access || '';
+          syncClearButton();
+          updateAiPlaceholderVisibility();
+          applyFilters();
+          $('#pub-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      [listQuery, listType, listStatus, listAccess].forEach(ctrl => {
+        ctrl.addEventListener('input', () => {
+          heroInput.value = listQuery.value;
+          compactInput.value = listQuery.value;
+          syncClearButton();
+          updateAiPlaceholderVisibility();
+          setActivePill(listQuery.value || listType.value || listStatus.value || listAccess.value ? '__custom__' : '');
+          applyFilters();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        resetAll();
+        heroInput.focus();
+      });
+
+      $('#brand-reset').addEventListener('click', () => resetAll());
+      $('#browse-btn').addEventListener('click', () => {
+        $('#pub-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        listQuery.focus({ preventScroll: true });
+      });
+
+      document.querySelectorAll('[data-group-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          resetAll();
+          listType.value = btn.dataset.groupJump;
+          setActivePill('__custom__');
+          applyFilters();
+          $('#pub-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      document.querySelectorAll('[data-sort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.sort;
+          const dir = btn.dataset.dir === 'asc' ? -1 : 1;
+          document.querySelectorAll('[data-sort]').forEach(b => {
+            b.dataset.dir = '';
+            b.textContent = b.textContent.replace(/[↑↓]/g, '↕');
+          });
+          btn.dataset.dir = dir === 1 ? 'asc' : 'desc';
+          btn.textContent = btn.textContent.replace('↕', dir === 1 ? '↑' : '↓');
+          rows
+            .sort((a, b) => (a.dataset[key] || '').localeCompare(b.dataset[key] || '', undefined, { numeric: true }) * dir)
+            .forEach(r => $('#pub-rows').appendChild(r));
+        });
+      });
+
+      document.querySelectorAll('[data-file]').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          const num = e.currentTarget.closest('tr').dataset.number;
+          notify(`${num} (${e.currentTarget.dataset.file})`);
+        });
+      });
+
+      document.querySelectorAll('[data-util]').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          notify(e.currentTarget.textContent.trim());
+        });
+      });
+
+      $('#menu-toggle').addEventListener('click', e => {
+        const open = $('#topbar-right').classList.toggle('open');
+        e.currentTarget.setAttribute('aria-expanded', String(open));
+      });
+
+      new IntersectionObserver(
+        entries => compactForm.classList.toggle('visible', !entries[0].isIntersecting),
+        { threshold: 0.1 }
+      ).observe(heroForm);
+
+      applyFilters();
+    })();
+  </script>
+  <script>
+  (function () {
+    const toggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeLabel = document.getElementById('theme-label');
+    const brandLogo = document.getElementById('brand-logo');
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        root.setAttribute('data-theme', 'light');
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Dark';
+        toggleBtn.setAttribute('aria-label', 'Switch to dark theme');
+        if (brandLogo) brandLogo.src = 'ArmyLogoLight.png';
+      } else {
+        root.removeAttribute('data-theme');
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Light';
+        toggleBtn.setAttribute('aria-label', 'Switch to light theme');
+        if (brandLogo) brandLogo.src = 'ArmyLogo.jpg'; // Dark theme logo
+      }
+    }
+
+    // Load saved theme preference on page load
+    const savedTheme = localStorage.getItem('apd-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    // Toggle theme on click
+    toggleBtn.addEventListener('click', () => {
+      const currentTheme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+      localStorage.setItem('apd-theme', nextTheme);
+      applyTheme(nextTheme);
+    });
+  })();
+  </script>
+</body>
+</html>
