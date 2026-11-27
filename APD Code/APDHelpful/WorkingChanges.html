@@ -52,6 +52,17 @@
       --theme-muted: #a3a3a3;
       --theme-accent: #FFCC01;
 
+      /* Hip-Pocket View Colors (Dark Mode Defaults) */
+      --hp-olive-card: #2E2D22;
+      --hp-bento-card: var(--army-gray-02);
+      --hp-bento-text: var(--army-black);
+      --hp-bento-title: var(--army-black);
+      --hp-pill-bg: #2E2D22;
+      --hp-folder-bg: #EFE6D3;
+      --hp-folder-alt: #EAD79B;
+      --hp-folder-tab-a: #E5DBC7;
+      --hp-folder-tab-b: #B8B29D;
+
       /* Banner & Footer Colors */
       --hp1-banner-bg: #000000;
       --hp1-yellow: #fce373;
@@ -71,6 +82,10 @@
       --theme-border: #727365;
       --theme-muted: #565557;
       --theme-accent: #2F372F;
+
+      --hp-bento-card: #2E2D22;
+      --hp-bento-text: #FFFFFF;
+      --hp-bento-title: var(--army-gold);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -136,14 +151,14 @@
       display: block;
     }
     .gov-text {
-      color: var(--army-white);
+      color: #e5e5e5;
     }
     .gov-link {
-      color: var(--army-gold);
+      color: var(--hp1-yellow);
       text-decoration: underline;
     }
     .gov-link:hover {
-      color: var(--army-gold);
+      color: #fef08a;
     }
 
     /* 2. Sticky Top Bar */
@@ -188,13 +203,7 @@
       display: block;
       color: var(--army-gold);
       font-size: 0.72rem;
-      font-weight: 750;
       text-transform: uppercase;
-      text-shadow:
-        -1px -1px 0 var(--army-black),
-         1px -1px 0 var(--army-black),
-        -1px  1px 0 var(--army-black),
-         1px  1px 0 var(--army-black);
     }
 
     .topbar-right {
@@ -209,151 +218,248 @@
     .nav-list {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
       list-style: none;
       margin: 0;
       padding: 0;
       flex-shrink: 0;
     }
-    .nav-item {
-      position: relative;
-    }
-    .nav-btn {
+
+    .nav-home-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.38rem;
-      white-space: nowrap;
+      justify-content: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
       border: 2px solid transparent;
-      border-radius: 4px;
+      border-radius: 6px;
       background: transparent;
       color: var(--army-white);
-      padding: 0.42rem 0.85rem;
+      padding: 0.42rem 0.58rem;
       font-size: 0.92rem;
       font-weight: 600;
       transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
     }
+    .nav-home-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .nav-home-label {
+      display: none;
+    }
+    .nav-home-btn:hover {
+      background: var(--army-gold);
+      color: var(--army-black);
+      border-color: var(--army-gold);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--army-white);
+      padding: 0.42rem 0.78rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
     .nav-btn:hover,
-    .nav-btn.active,
-    .nav-btn[aria-expanded="true"] {
+    .nav-btn.active {
       background: var(--army-gold);
       color: var(--army-black);
       border-color: var(--army-gold);
       font-weight: 700;
     }
-    .nav-chevron {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      transition: transform 160ms ease;
-    }
-    .nav-btn[aria-expanded="true"] .nav-chevron {
-      transform: rotate(180deg);
-    }
 
-    /* Cascading Multi-Level Navigation Dropdowns */
-    .nav-submenu {
-      display: none;
+    /* Nested Accordion Dropdown (Forms left edge -> Home right edge) */
+    .nav-nest-drawer {
       position: absolute;
-      top: calc(100% + 8px);
+      top: calc(100% + 4px);
       left: 0;
-      min-width: 265px;
-      width: max-content;
-      max-width: 360px;
-      list-style: none;
-      margin: 0;
-      padding: 6px 0;
-      border-radius: 10px;
-      border: 1.5px solid var(--army-gold);
-      background-color: var(--army-black);
-      color: var(--army-white);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58);
-      z-index: 80;
-      overflow: visible;
+      right: 0;
+      z-index: 45;
+      padding-bottom: 18px;
+      display: none;
+      pointer-events: none;
     }
-    .nav-submenu.open {
+    .nav-nest-drawer.open {
       display: block;
     }
-    .nav-submenu.align-right {
-      left: auto;
-      right: 0;
-    }
 
-    /* Nested Sub-level Panels (Expand to the Right) */
-    .nav-submenu .nav-submenu {
-      top: -7px;
-      left: calc(100% + 2px);
-      right: auto;
-      z-index: 85;
+    .nav-nest-panel {
+      width: auto;
+      margin: 0;
+      border-radius: 12px;
+      border: 2px solid var(--army-gold);
+      background: #272523;
+      color: var(--army-white);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.62);
+      overflow: hidden;
+      max-height: calc(100vh - 118px);
+      overflow-y: auto;
+      pointer-events: auto;
     }
-    /* Invisible hover bridge across the 2px gap between parent and right child */
-    .nav-submenu .nav-submenu::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: -10px;
-      width: 12px;
-    }
-    /* Flip left ONLY if expanding right would overflow the viewport edge */
-    .nav-submenu .nav-submenu.flip-left {
-      left: auto;
-      right: calc(100% + 2px);
-    }
-    .nav-submenu .nav-submenu.flip-left::before {
-      left: auto;
-      right: -10px;
-    }
-
-    [data-theme="light"] .nav-submenu {
-      background-color: var(--army-white);
+    [data-theme="light"] .nav-nest-panel {
+      background: #dcdce0;
       color: var(--army-black);
-      border: 1.5px solid var(--army-gold);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
     }
 
-    .nav-menu-item {
-      position: relative;
+    /* Nested List Rows (Icon Rail + Label + Hover-Expand Sub-Panel) */
+    .nav-nest-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
-    .nav-menu-link {
+
+    .nav-nest-item {
+      border-top: 1px solid rgba(255, 204, 1, 0.28);
+    }
+    .nav-nest-item:first-child {
+      border-top: 0;
+    }
+    [data-theme="light"] .nav-nest-item {
+      border-top-color: rgba(34, 31, 32, 0.22);
+    }
+
+    .nav-nest-trigger {
       width: 100%;
       border: 0;
-      background: transparent;
-      color: inherit;
-      padding: 8px 14px;
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) 36px;
+      align-items: center;
       text-align: left;
-      font-size: 0.89rem;
-      font-weight: 500;
-      line-height: 1.3;
+      min-height: 48px;
+      padding: 0;
+      background: linear-gradient(180deg, #3b3937 0%, #2a2826 100%);
+      color: var(--army-white);
+      transition: background 140ms ease, color 140ms ease;
+    }
+    [data-theme="light"] .nav-nest-trigger {
+      background: linear-gradient(180deg, #f1f1f3 0%, #d2d2d7 100%);
+      color: var(--army-black);
+    }
+
+    .nav-nest-item.is-open > .nav-nest-trigger,
+    .nav-nest-trigger:hover {
+      background: linear-gradient(180deg, #4b473a 0%, #343127 100%);
+      color: var(--army-gold);
+    }
+    [data-theme="light"] .nav-nest-item.is-open > .nav-nest-trigger,
+    [data-theme="light"] .nav-nest-trigger:hover {
+      background: linear-gradient(180deg, #ffdf5e 0%, #f5c400 100%);
+      color: var(--army-black);
+    }
+
+    .nav-nest-icon {
+      height: 100%;
+      min-height: 48px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: background-color 120ms ease, color 120ms ease;
-    }
-    .nav-menu-link:hover,
-    .nav-menu-link:focus-visible,
-    .nav-menu-item.sub-open > .nav-menu-link {
-      background-color: rgba(255, 204, 1, 0.16);
+      justify-content: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--army-gold);
+    }
+    [data-theme="light"] .nav-nest-icon {
+      border-right-color: rgba(34, 31, 32, 0.16);
+      color: var(--army-black);
+    }
+    .nav-nest-icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .nav-nest-label {
+      padding: 0.65rem 1rem;
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .nav-nest-caret {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.72;
+      transition: transform 200ms ease, opacity 150ms ease;
+    }
+    .nav-nest-item.is-open .nav-nest-caret {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+    .nav-nest-caret svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    /* Smooth Expandable Nested Sub-Drawer */
+    .nav-nest-subwrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      background: #f2efe7;
+      color: var(--army-black);
+    }
+    [data-theme="light"] .nav-nest-subwrap {
+      background: #ffffff;
+    }
+    .nav-nest-item.is-open > .nav-nest-subwrap {
+      grid-template-rows: 1fr;
+    }
+
+    .nav-nest-subinner {
+      overflow: hidden;
+    }
+
+    .nav-nest-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.25rem 1.25rem;
+      padding: 0.8rem 1.15rem 0.9rem 4rem;
+      border-top: 1px solid rgba(34, 31, 32, 0.16);
+    }
+    .nav-nest-subgrid.single-col {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+
+    .nav-nest-sublink {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--army-black);
+      text-align: left;
+      width: 100%;
+      padding: 0.28rem 0.45rem;
+      margin-left: -0.45rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.32;
+      transition: background-color 120ms ease, padding-left 120ms ease;
+    }
+    .nav-nest-sublink:hover,
+    .nav-nest-sublink:focus-visible {
+      background-color: rgba(255, 204, 1, 0.42);
+      padding-left: 0.65rem;
+      font-weight: 750;
       outline: none;
     }
-    [data-theme="light"] .nav-menu-link:hover,
-    [data-theme="light"] .nav-menu-link:focus-visible,
-    [data-theme="light"] .nav-menu-item.sub-open > .nav-menu-link {
-      background-color: rgba(255, 204, 1, 0.22);
-      color: #8f6900;
-      font-weight: 600;
-    }
-    .nav-sub-arrow {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      opacity: 0.85;
-      transition: transform 140ms ease;
-    }
-    .nav-menu-item.sub-open > .nav-menu-link .nav-sub-arrow {
-      opacity: 1;
-      transform: translateX(2px);
+
+    .nav-nest-sd-meta {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 400;
+      color: #565557;
+      margin-top: 0.1rem;
     }
 
     /* Compact Header Search (Hidden at top, revealed ONLY when scrolled) */
@@ -369,10 +475,10 @@
       transition: max-width 220ms ease, width 220ms ease, flex-basis 220ms ease, opacity 180ms ease;
     }
     .compact-search-wrap.visible {
-      flex: 1 1 320px;
-      max-width: 440px;
-      width: clamp(200px, 28vw, 440px);
-      min-width: 190px;
+      flex: 1 1 260px;
+      max-width: 360px;
+      width: clamp(180px, 24vw, 360px);
+      min-width: 170px;
       opacity: 1;
       overflow: visible;
       pointer-events: auto;
@@ -413,6 +519,19 @@
     #theme-icon .icon-hover { display: none; }
     .theme-toggle:hover #theme-icon .icon-default { display: none; }
     .theme-toggle:hover #theme-icon .icon-hover { display: block; }
+
+    [data-theme="light"] .brand-title small {
+      display: block;
+      color: var(--army-gold);
+      font-size: 0.72rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      text-shadow:
+        -1px -1px 0 var(--army-black),
+         1px -1px 0 var(--army-black),
+        -1px  1px 0 var(--army-black),
+         1px  1px 0 var(--army-black);
+    }
 
     /* ==================== APD LOGO LOCKUP (THIN / LIGHT STYLE) ==================== */
     .apd-hero-logo {
@@ -532,8 +651,8 @@
       height: 54px;
       border-radius: 14px;
       border: 2px solid var(--army-gold);
-      background-color: var(--army-black);
-      color: var(--army-white);
+      background-color: var(--army-gray-02);
+      color: var(--army-gray-01);
       display: flex;
       align-items: center;
       padding: 0 12px 0 16px;
@@ -566,16 +685,16 @@
       width: 22px;
       height: 22px;
       flex-shrink: 0;
-      color: var(--army-white);
+      color: var(--army-gray-01);
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
     [data-theme="light"] .apd-lead-icon {
-      color: #8c8c8c;
+      color: var(--army-gray-01);
     }
     .apd-search-box.ask-mode .apd-lead-icon {
-      color: #000000;
+      color: var(--army-black);
     }
     .apd-lead-icon svg {
       width: 20px;
@@ -590,11 +709,11 @@
       height: 100%;
       border: 0;
       background: transparent;
-      color: var(--army-white);
+      color: var(--army-black);
       font-size: 0.98rem;
     }
     .apd-search-input::placeholder {
-      color: #a3a3a3;
+      color: var(--army-field-01);
     }
     .apd-search-input:focus {
       outline: none;
@@ -603,19 +722,19 @@
       color: var(--army-black);
     }
     [data-theme="light"] .apd-search-input::placeholder {
-      color: #9ca3af;
+      color: var(--army-field-01);
     }
     .apd-search-box.ask-mode .apd-search-input {
       color: #000000;
     }
     .apd-search-box.ask-mode .apd-search-input::placeholder {
-      color: #4a4218;
+      color: var(--army-gray-01);
     }
 
     .apd-search-divider {
       width: 1.5px;
       height: 48%;
-      background-color: #d4d4d4;
+      background-color: var(--army-gray-01);
       flex-shrink: 0;
       transition: height 180ms ease;
     }
@@ -638,23 +757,25 @@
       border: 0;
       border-radius: 8px;
       background: transparent;
-      color: var(--army-white);
+      color: var(--army-black);
       font-size: 0.98rem;
       font-weight: 500;
       white-space: nowrap;
     }
     .apd-category-trigger:hover {
-      color: var(--army-gold);
+      color: var(--army-black);
+      font-weight: 500;
     }
     [data-theme="light"] .apd-category-trigger {
       color: var(--army-black);
     }
     [data-theme="light"] .apd-category-trigger:hover {
-      color: #000000;
+      color: var(--army-black);
+      font-weight: 500;
     }
     .apd-search-box.ask-mode .apd-category-trigger,
     .apd-search-box.ask-mode .apd-category-trigger:hover {
-      color: #000000;
+      color: var(--army-black);
     }
 
     .apd-chevron {
@@ -676,8 +797,8 @@
       width: auto;
       border-radius: 10px;
       border: 1.5px solid var(--army-gold);
-      background-color: var(--army-black);
-      color: var(--army-white);
+      background-color: var(--army-gray-02);
+      color: var(--army-black);
       padding: 6px 0;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
       display: none;
@@ -710,28 +831,34 @@
     .apd-category-option:hover,
     .apd-category-option:focus-visible {
       background-color: rgba(255, 204, 1, 0.15);
-      color: var(--army-gold);
+      color: var(--army-black);
+      font-weight: 750;
       outline: none;
     }
     [data-theme="light"] .apd-category-option:hover,
     [data-theme="light"] .apd-category-option:focus-visible {
       background-color: rgba(255, 204, 1, 0.18);
-      color: #b48600;
+      color: var(--army-black);
     }
     .apd-category-option[aria-selected="true"] {
-      color: var(--army-gold);
-      font-weight: 600;
+      color: var(--army-black);
+      font-weight: 750;
     }
     [data-theme="light"] .apd-category-option[aria-selected="true"] {
-      color: #c99700;
+      color: var(--army-black);
+      font-weight: 750;
     }
     .apd-check {
       color: var(--army-gold);
       font-weight: 700;
       font-size: 0.95rem;
+      -webkit-text-stroke: 1px var(--army-black, #000000);
+      paint-order: stroke fill;
     }
     [data-theme="light"] .apd-check {
       color: #eab308;
+      -webkit-text-stroke: 1px var(--army-black, #000000);
+      paint-order: stroke fill;
     }
 
     /* Action Buttons (Search + A.S.K) */
@@ -756,6 +883,7 @@
     }
     .apd-btn-search:hover {
       background-color: rgba(255, 204, 1, 0.14);
+      font-weight: 750;
     }
     [data-theme="light"] .apd-btn-search {
       background-color: transparent;
@@ -872,133 +1000,1008 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 6.25rem 1.5rem 4.5rem;
+      padding: 0;
     }
 
-    /* Strategic Documents Dialog Modal */
-    .sd-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-    .sd-backdrop.open {
-      display: flex;
-    }
-    .sd-dialog {
-      width: min(1060px, 100%);
-      max-height: 85vh;
+    .hero-section {
+      width: 100%;
       display: flex;
       flex-direction: column;
-      border-radius: 12px;
-      border: 1.5px solid var(--army-gold);
-      background-color: var(--army-black);
-      color: var(--army-white);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
-      overflow: hidden;
-    }
-    [data-theme="light"] .sd-dialog {
-      background-color: var(--army-white);
-      color: var(--army-black);
-    }
-    .sd-header {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1rem 1.35rem;
-      border-bottom: 1px solid var(--army-field-01);
+      padding: 5.5rem 1.5rem 3.5rem;
     }
-    .sd-title-group h2 {
-      font-size: 1.2rem;
-      font-weight: 750;
-      letter-spacing: 0.03em;
-      color: var(--army-gold);
+
+    /* ==================== FEATURE HIGHLIGHTS SECTION ==================== */
+    .highlights-section {
+      width: 100%;
+      padding: 2.75rem 1.5rem 4rem;
     }
-    [data-theme="light"] .sd-title-group h2 {
-      color: var(--army-black);
+
+    .highlights-grid {
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .sd-title-group p {
-      font-size: 0.82rem;
-      color: var(--theme-muted);
-      margin-top: 2px;
-    }
-    .sd-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      border: 1.5px solid var(--army-field-01);
+
+    .highlight-card {
+      appearance: none;
+      border: 0;
       background: transparent;
       color: inherit;
-      font-size: 1.25rem;
-      line-height: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1.5rem 2.25rem;
+      gap: 0.65rem;
+      transition: background-color 160ms ease;
+    }
+
+    .highlight-card + .highlight-card {
+      border-left: 1px solid var(--theme-border);
+    }
+
+    .highlight-card:hover {
+      background-color: rgba(255, 204, 1, 0.06);
+    }
+
+    .highlight-icon {
+      width: 44px;
+      height: 44px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      color: var(--theme-accent);
+      margin-bottom: 0.25rem;
+      transition: transform 160ms ease, color 160ms ease;
     }
-    .sd-close:hover {
-      border-color: var(--army-gold);
-      background: var(--army-gold);
-      color: var(--army-black);
+
+    .highlight-card:hover .highlight-icon {
+      transform: translateY(-2px);
     }
-    .sd-table-wrap {
-      overflow: auto;
-      padding: 1rem 1.35rem 1.35rem;
+
+    [data-theme="light"] .highlight-icon {
+      color: var(--army-gold);
     }
-    .sd-table {
+
+    [data-theme="light"] .highlight-icon svg {
+      filter:
+        drop-shadow( 1px  0   0 var(--army-black))
+        drop-shadow(-1px  0   0 var(--army-black))
+        drop-shadow( 0    1px 0 var(--army-black))
+        drop-shadow( 0   -1px 0 var(--army-black));
+    }
+
+    [data-theme="light"] .highlight-card:hover .highlight-icon {
+      color: var(--army-gold);
+    }
+
+    .highlight-icon svg {
+      width: 36px;
+      height: 36px;
+      display: block;
+    }
+
+    .highlight-title {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: 1.3rem;
+      font-weight: 750;
+      line-height: 1.25;
+      color: var(--theme-text);
+    }
+
+    .highlight-desc {
+      font-size: 0.9rem;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--theme-muted);
+      max-width: 30ch;
+    }
+
+    /* ==================== HIP-POCKET PUBS SHOWCASE SECTION ==================== */
+    .hip-pocket-section {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
+      border-top: 1px solid var(--theme-border);
+      padding: 3.5rem 1.5rem 5rem;
+      scroll-margin-top: 96px;
     }
-    .sd-table th,
-    .sd-table td {
-      border: 1px solid #404040;
-      padding: 0.58rem 0.72rem;
-      text-align: left;
-      vertical-align: top;
+
+    .hip-pocket-inner {
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
     }
-    [data-theme="light"] .sd-table th,
-    [data-theme="light"] .sd-table td {
-      border-color: #c5c5c7;
+
+    .hip-pocket-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--theme-border);
     }
-    .sd-table thead th {
-      background-color: #161414;
+
+    .hip-pocket-heading small {
+      display: block;
       color: var(--army-gold);
       font-size: 0.78rem;
       font-weight: 750;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      position: sticky;
-      top: 0;
+      margin-bottom: 0.25rem;
     }
-    [data-theme="light"] .sd-table thead th {
-      background-color: #ececee;
+
+    [data-theme="light"] .hip-pocket-heading small {
       color: var(--army-black);
     }
-    .sd-table tbody tr:nth-child(even) {
-      background-color: rgba(255, 255, 255, 0.03);
+
+    .hip-pocket-heading h2 {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 750;
+      line-height: 1.15;
+      color: var(--theme-text);
     }
-    [data-theme="light"] .sd-table tbody tr:nth-child(even) {
-      background-color: #f6f6f7;
+
+    .hip-pocket-heading p {
+      margin-top: 0.35rem;
+      color: var(--theme-muted);
+      font-size: 0.92rem;
     }
-    .sd-doc-btn {
-      border: 0;
+
+    .hp-view-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.24);
+      padding: 0.35rem;
+      border-radius: 12px;
+      border: 1px solid var(--theme-border);
+    }
+
+    [data-theme="light"] .hp-view-switcher {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .hp-view-btn {
+      border: 1.5px solid transparent;
+      border-radius: 8px;
       background: transparent;
-      color: var(--army-gold);
-      text-align: left;
-      text-decoration: underline;
+      color: var(--theme-text);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .hp-view-btn:hover {
+      background-color: rgba(255, 204, 1, 0.14);
+      border-color: rgba(255, 204, 1, 0.45);
+    }
+
+    .hp-view-btn.active {
+      background-color: var(--army-gold);
+      color: var(--army-black);
+      border-color: var(--army-gold);
+      font-weight: 750;
+    }
+
+    .hp-stage {
+      width: 100%;
+    }
+
+    /* Shared Structured Content Helpers Inside Views */
+    .hp-compare-chart {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .hp-compare-chart th,
+    .hp-compare-chart td {
+      width: 50%;
+      padding: 0.85rem 1rem;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .hp-compare-chart thead th {
+      text-align: center;
+      font-weight: 750;
+      color: var(--army-gold);
+      border-bottom: 1px solid rgba(191, 187, 166, 0.45);
+    }
+
+    .hp-compare-col-sub {
+      display: block;
+      font-weight: 400;
+      font-size: 0.86em;
+      opacity: 0.92;
+    }
+
+    .hp-compare-chart th + th,
+    .hp-compare-chart td + td {
+      border-left: 1px solid rgba(191, 187, 166, 0.45);
+    }
+
+    .hp-compare-chart tbody tr + tr td {
+      border-top: 1px solid rgba(191, 187, 166, 0.35);
+    }
+
+    .hp-bento-face--back .hp-compare-chart {
+      font-size: 0.77rem;
+      line-height: 1.35;
+    }
+
+    .hp-bento-face--back .hp-compare-chart th,
+    .hp-bento-face--back .hp-compare-chart td {
+      padding: 0.48rem 0.5rem;
+    }
+
+    [data-theme="dark"] .hp-bento-card .hp-compare-chart thead th {
+      color: var(--army-black);
+      border-bottom-color: rgba(34, 31, 32, 0.35);
+    }
+
+    [data-theme="dark"] .hp-bento-card .hp-compare-chart th + th,
+    [data-theme="dark"] .hp-bento-card .hp-compare-chart td + td {
+      border-left-color: rgba(34, 31, 32, 0.35);
+    }
+
+    [data-theme="dark"] .hp-bento-card .hp-compare-chart tbody tr + tr td {
+      border-top-color: rgba(34, 31, 32, 0.25);
+    }
+
+    .hp-reader-panel .hp-compare-chart thead th,
+    .hp-folder-body .hp-compare-chart thead th {
+      color: var(--army-black);
+      border-bottom-color: rgba(34, 31, 32, 0.35);
+    }
+
+    .hp-reader-panel .hp-compare-chart th + th,
+    .hp-reader-panel .hp-compare-chart td + td,
+    .hp-folder-body .hp-compare-chart th + th,
+    .hp-folder-body .hp-compare-chart td + td {
+      border-left-color: rgba(34, 31, 32, 0.28);
+    }
+
+    .hp-reader-panel .hp-compare-chart tbody tr + tr td,
+    .hp-folder-body .hp-compare-chart tbody tr + tr td {
+      border-top-color: rgba(34, 31, 32, 0.22);
+    }
+
+    .hp-data-table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .hp-data-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+    }
+
+    .hp-data-table th,
+    .hp-data-table td {
+      padding: 0.9rem 0.95rem;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .hp-data-table thead th {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: 0.96rem;
+      font-weight: 750;
+    }
+
+    .hp-pub-code {
+      display: block;
+      font-weight: 750;
+      font-size: 0.98rem;
+    }
+
+    .hp-pub-name {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .hp-examples-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    /* ---------- VIEW 1: BENTO VIEW (3D FLIP CARDS) ---------- */
+    .hp-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: minmax(390px, auto) minmax(350px, auto);
+      gap: 1.25rem;
+    }
+
+    .hp-bento-card {
+      position: relative;
+      perspective: 1400px;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
       padding: 0;
+      min-height: 350px;
+      user-select: none;
     }
-    [data-theme="light"] .sd-doc-btn {
-      color: #0b5ed7;
+
+    .hp-bento-card--doctrinal {
+      grid-column: span 2;
+      min-height: 390px;
     }
-    .sd-doc-btn:hover {
-      opacity: 0.85;
+
+    .hp-bento-card--admin {
+      grid-column: 3;
+      grid-row: span 2;
+      min-height: 760px;
+    }
+
+    .hp-bento-card--acronyms {
+      grid-column: 1;
+    }
+
+    .hp-bento-card--dadd {
+      grid-column: 2;
+    }
+
+    .hp-bento-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      transform-style: preserve-3d;
+      transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hp-bento-card.flipped .hp-bento-inner {
+      transform: rotateY(180deg);
+    }
+
+    .hp-bento-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      background-color: var(--hp-bento-card);
+      color: var(--hp-bento-text);
+      border: 3px solid transparent;
+      padding: 1.25rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .hp-bento-face--front {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.65rem;
+    }
+
+    .hp-bento-card:hover .hp-bento-face--front {
+      border-color: rgba(255, 204, 1, 0.65);
+    }
+
+    .hp-bento-face--back {
+      transform: rotateY(180deg);
+      border-color: var(--army-gold);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+      justify-content: flex-start;
+      gap: 0.65rem;
+      overflow-y: auto;
+    }
+
+    .hp-bento-title {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: 1.3rem;
+      font-weight: 750;
+      line-height: 1.25;
+      color: var(--hp-bento-title);
+      text-align: center;
+    }
+
+    .hp-bento-face--back .hp-bento-title {
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hp-bento-hint {
+      font-size: 0.78rem;
+      opacity: 0.7;
+      text-align: center;
+    }
+
+    .hp-bento-flip-back {
+      margin-top: auto;
+      padding-top: 0.4rem;
+      font-size: 0.74rem;
+      opacity: 0.68;
+      text-align: center;
+    }
+
+    .hp-bento-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .hp-bento-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+      line-height: 1.34;
+    }
+
+    .hp-bento-table th,
+    .hp-bento-table td {
+      padding: 0.48rem 0.4rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .hp-bento-table thead th {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-weight: 750;
+      font-size: 0.78rem;
+      color: var(--hp-bento-title);
+      border-bottom: 1.5px solid rgba(34, 31, 32, 0.45);
+    }
+
+    [data-theme="light"] .hp-bento-table thead th {
+      border-bottom-color: rgba(191, 187, 166, 0.45);
+    }
+
+    .hp-bento-table tbody tr + tr td {
+      border-top: 1px solid rgba(34, 31, 32, 0.14);
+    }
+
+    [data-theme="light"] .hp-bento-table tbody tr + tr td {
+      border-top-color: rgba(191, 187, 166, 0.22);
+    }
+
+    .hp-bento-table tbody tr:nth-child(odd) {
+      background-color: rgba(34, 31, 32, 0.055);
+    }
+
+    [data-theme="light"] .hp-bento-table tbody tr:nth-child(odd) {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .hp-bento-table .hp-pub-code {
+      font-size: 0.8rem;
+    }
+
+    .hp-bento-table .hp-pub-name {
+      font-size: 0.68rem;
+    }
+
+    .hp-bento-cta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1rem;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .hp-bento-cta p {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      max-width: 30ch;
+    }
+
+    .hp-bento-cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      border: 2px solid var(--army-gold);
+      background-color: var(--army-black);
+      color: var(--army-gold);
+      font-size: 0.88rem;
+      font-weight: 750;
+      transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+    }
+
+    .hp-bento-cta-link:hover {
+      background-color: var(--army-gold);
+      color: var(--army-black);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="light"] .hp-bento-cta-link {
+      background-color: var(--army-gold);
+      color: var(--army-black);
+      border-color: var(--army-gold);
+    }
+
+    [data-theme="light"] .hp-bento-cta-link:hover {
+      filter: brightness(1.06);
+    }
+
+    .hp-pill-panel .hp-bento-cta,
+    .hp-reader-panel .hp-bento-cta,
+    .hp-rolodex-body .hp-bento-cta,
+    .hp-folder-pad .hp-bento-cta {
+      padding: 2.25rem 1.25rem;
+      gap: 1.25rem;
+    }
+
+    .hp-pill-panel .hp-bento-cta p,
+    .hp-reader-panel .hp-bento-cta p,
+    .hp-rolodex-body .hp-bento-cta p,
+    .hp-folder-pad .hp-bento-cta p {
+      font-size: 1rem;
+      max-width: 46ch;
+    }
+
+    [data-theme="light"] .hp-reader-panel .hp-bento-cta-link,
+    [data-theme="light"] .hp-folder-body .hp-bento-cta-link {
+      border-color: var(--army-black);
+    }
+
+    /* ---------- VIEW 2: PILL VIEW ---------- */
+    .hp-pill-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .hp-pill-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .hp-pill-btn {
+      appearance: none;
+      min-width: 210px;
+      padding: 0.7rem 1.35rem;
+      border-radius: 999px;
+      border: 3px solid transparent;
+      background-color: var(--hp-pill-bg);
+      color: var(--army-gold);
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.25;
+      text-align: center;
+      transition: transform 140ms ease, border-color 140ms ease, font-weight 140ms ease;
+    }
+
+    .hp-pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 204, 1, 0.5);
+    }
+
+    .hp-pill-btn.active {
+      border-color: var(--army-gold);
+      font-weight: 750;
+    }
+
+    .hp-pill-panel {
+      background-color: var(--hp-pill-bg);
+      color: var(--army-white);
+      border: 3px solid var(--army-gold);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+    }
+
+    .hp-pill-panel .hp-data-table th {
+      color: var(--army-gold);
+      border-bottom: 1px solid rgba(191, 187, 166, 0.3);
+    }
+
+    .hp-pill-panel .hp-data-table tbody tr + tr td {
+      border-top: 1px solid rgba(191, 187, 166, 0.2);
+    }
+
+    /* ---------- VIEW 3: READER VIEW ---------- */
+    .hp-reader-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .hp-reader-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .hp-reader-tab {
+      appearance: none;
+      border: 3px solid transparent;
+      border-radius: 12px;
+      min-height: 76px;
+      padding: 0.85rem 1.1rem;
+      color: var(--army-black);
+      font-size: 0.98rem;
+      font-weight: 500;
+      line-height: 1.25;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+
+    .hp-reader-tab:nth-child(odd) {
+      background-color: var(--army-field-02);
+    }
+
+    .hp-reader-tab:nth-child(even) {
+      background-color: var(--army-gray-02);
+    }
+
+    [data-theme="light"] .hp-reader-tab:nth-child(even) {
+      background-color: var(--army-white);
+    }
+
+    .hp-reader-tab:hover {
+      border-color: rgba(255, 204, 1, 0.6);
+    }
+
+    .hp-reader-tab.active {
+      border-color: var(--army-gold);
+      font-weight: 750;
+    }
+
+    .hp-reader-panel {
+      background-color: var(--army-gray-02);
+      color: var(--army-black);
+      border: 3px solid var(--army-gold);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 430px;
+    }
+
+    [data-theme="light"] .hp-reader-panel {
+      background-color: var(--army-white);
+    }
+
+    .hp-reader-panel .hp-data-table th {
+      color: var(--army-black);
+      border-bottom: 1.5px solid var(--army-field-01);
+    }
+
+    .hp-reader-panel .hp-data-table tbody tr + tr td {
+      border-top: 1px solid rgba(114, 115, 101, 0.35);
+    }
+
+    /* ---------- VIEW 4: ROLODEX VIEW (VERTICAL CAROUSEL + WHEEL SCROLL) ---------- */
+    .hp-rolodex-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .hp-rolodex-deck {
+      position: relative;
+      width: min(940px, 100%);
+      height: 580px;
+      outline: none;
+    }
+
+    .hp-rolodex-card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52px;
+      height: 476px;
+      border-radius: 16px;
+      border: 2px solid var(--army-field-01);
+      background-color: #2f2e2e;
+      color: var(--army-white);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    [data-theme="light"] .hp-rolodex-card {
+      background-color: #464546;
+      color: var(--army-white);
+    }
+
+    .hp-rolodex-card[data-pos="prev"] {
+      z-index: 6;
+      transform: translateY(-48px) scale(0.94);
+      opacity: 0.88;
+      cursor: pointer;
+    }
+
+    .hp-rolodex-card[data-pos="next"] {
+      z-index: 6;
+      transform: translateY(48px) scale(0.94);
+      opacity: 0.88;
+      cursor: pointer;
+    }
+
+    .hp-rolodex-card[data-pos="back"] {
+      z-index: 1;
+      transform: translateY(0) scale(0.86);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hp-rolodex-card[data-pos="prev"]:hover,
+    .hp-rolodex-card[data-pos="next"]:hover {
+      border-color: var(--army-gold);
+      opacity: 1;
+    }
+
+    .hp-rolodex-card[data-pos="active"] {
+      z-index: 10;
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      background-color: #4c4b4c;
+      border: 3px solid var(--army-gold);
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.42), 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] .hp-rolodex-card[data-pos="active"] {
+      background-color: #2E2D22;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25), 0 12px 26px rgba(0, 0, 0, 0.2);
+    }
+
+    .hp-rolodex-head {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 750;
+      color: var(--army-gray-02);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-rolodex-head {
+      color: var(--army-gold);
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(255, 204, 1, 0.35);
+    }
+
+    .hp-rolodex-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-rolodex-body {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .hp-rolodex-foot {
+      flex-shrink: 0;
+      text-align: center;
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: 1.02rem;
+      font-weight: 750;
+      color: var(--army-gray-02);
+      padding-top: 0.35rem;
+      display: none;
+    }
+
+    .hp-rolodex-card[data-pos="next"] .hp-rolodex-foot {
+      display: block;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-data-table th {
+      color: var(--army-gold);
+      border-bottom: 1px solid rgba(191, 187, 166, 0.35);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-data-table td {
+      padding: 0.45rem 0.65rem;
+      font-size: 0.8rem;
+      line-height: 1.32;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-data-table .hp-pub-code {
+      font-size: 0.88rem;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-data-table .hp-pub-name {
+      font-size: 0.74rem;
+    }
+
+    .hp-rolodex-card[data-pos="active"] .hp-data-table tbody tr + tr td {
+      border-top: 1px solid rgba(191, 187, 166, 0.2);
+    }
+
+    .hp-rolodex-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .hp-rolodex-nav-btn {
+      border: 1.5px solid var(--theme-border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--theme-text);
+      padding: 0.45rem 1rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .hp-rolodex-nav-btn:hover {
+      border-color: var(--army-gold);
+      background-color: rgba(255, 204, 1, 0.14);
+    }
+
+    .hp-rolodex-dots {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hp-rolodex-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--theme-border);
+      transition: transform 140ms ease, background-color 140ms ease;
+    }
+
+    .hp-rolodex-dot.active {
+      background: var(--army-gold);
+      transform: scale(1.25);
+    }
+
+    .hp-rolodex-scroll-hint {
+      font-size: 0.8rem;
+      color: var(--theme-muted);
+    }
+
+    /* ---------- VIEW 5: FOLDER VIEW ---------- */
+    .hp-folder-wrap {
+      width: 100%;
+    }
+
+    .hp-folder-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: end;
+      padding-right: 12%;
+    }
+
+    .hp-folder-tab {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 2px solid transparent;
+      border-bottom: 0;
+      border-radius: 14px 14px 0 0;
+      min-height: 54px;
+      padding: 0.65rem 0.85rem;
+      color: var(--army-black);
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.2;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: filter 140ms ease;
+    }
+
+    .hp-folder-tab:nth-child(odd) {
+      background-color: var(--hp-folder-tab-a);
+    }
+
+    .hp-folder-tab:nth-child(even) {
+      background-color: var(--hp-folder-tab-b);
+    }
+
+    .hp-folder-tab + .hp-folder-tab {
+      margin-left: -6px;
+    }
+
+    .hp-folder-tab:hover:not(.active) {
+      filter: brightness(1.03);
+    }
+
+    .hp-folder-tab.active {
+      z-index: 4;
+      border: 3px solid var(--army-gold);
+      border-bottom: 0;
+      font-weight: 750;
+      padding-bottom: calc(0.65rem + 4px);
+      margin-bottom: -3px;
+    }
+
+    .hp-folder-body {
+      position: relative;
+      z-index: 3;
+      background-color: var(--hp-folder-bg);
+      color: var(--army-black);
+      border: 3px solid var(--army-gold);
+      border-radius: 0 14px 14px 14px;
+      overflow: hidden;
+    }
+
+    .hp-folder-body--tab-not-first {
+      border-top-left-radius: 14px;
+    }
+
+    .hp-folder-wrap:has(.hp-folder-tab:nth-child(odd).active) .hp-folder-body {
+      background-color: var(--hp-folder-tab-a);
+    }
+
+    .hp-folder-wrap:has(.hp-folder-tab:nth-child(even).active) .hp-folder-body {
+      background-color: var(--hp-folder-tab-b);
+    }
+
+    .hp-folder-vtable {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+    }
+
+    .hp-folder-vtable th,
+    .hp-folder-vtable td {
+      padding: 1.1rem 1.15rem;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .hp-folder-vtable thead th {
+      font-family: 'G.I.', 'GI-Upright', Arial, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 750;
+      padding-top: 1.75rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1.5px solid rgba(34, 31, 32, 0.35);
+    }
+
+    .hp-folder-vtable tbody tr + tr td {
+      border-top: 1px solid rgba(34, 31, 32, 0.16);
+    }
+
+    .hp-folder-pad {
+      padding: 1.75rem;
     }
 
     /* Footer */
@@ -1046,7 +2049,7 @@
       margin: 0;
       padding-left: 1.5rem;
       font-weight: 700;
-      color: var(--army-white);
+      color: #ffffff;
       font-size: 0.875rem;
     }
     .contact-row {
@@ -1059,7 +2062,7 @@
       width: 16px;
       height: 16px;
       flex-shrink: 0;
-      color: var(--army-white);
+      color: #d4d4d4;
       margin-top: 2px;
     }
     .contact-row.center svg { margin-top: 0; }
@@ -1094,7 +2097,7 @@
       flex-direction: column;
       gap: 0.375rem;
       text-align: right;
-      color: var(--army-white);
+      color: #e5e5e5;
     }
     .policy-list a:hover { text-decoration: underline; }
 
@@ -1120,7 +2123,7 @@
 
     .toast {
       position: fixed;
-      z-index: 95;
+      z-index: 60;
       right: 1rem;
       bottom: 1rem;
       padding: 0.7rem 0.95rem;
@@ -1136,12 +2139,15 @@
 
     @media (max-width: 1180px) {
       .nav-btn {
-        padding: 0.38rem 0.55rem;
-        font-size: 0.84rem;
+        padding: 0.34rem 0.52rem;
+        font-size: 0.82rem;
+      }
+      .nav-home-btn {
+        padding: 0.34rem 0.48rem;
       }
       .compact-search-wrap.visible {
-        max-width: 320px;
-        min-width: 170px;
+        max-width: 280px;
+        min-width: 165px;
       }
     }
 
@@ -1160,31 +2166,73 @@
       }
       .topbar-right.open { display: flex; }
       .nav-list { flex-direction: column; align-items: stretch; }
-      .nav-btn { text-align: left; width: 100%; justify-content: space-between; }
-
-      /* Stack cascading menus cleanly inside the mobile drawer */
-      .nav-submenu,
-      .nav-submenu .nav-submenu,
-      .nav-submenu .nav-submenu.flip-left {
-        position: static;
+      .nav-btn { text-align: left; justify-content: flex-start; width: 100%; }
+      .nav-home-btn {
+        justify-content: flex-start;
         width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        margin: 4px 0 6px 12px;
-        padding: 4px 0;
-        border-radius: 0;
-        border-width: 0 0 0 2px;
-        box-shadow: none;
+        padding: 0.45rem 0.78rem;
       }
-      .nav-submenu .nav-submenu::before { display: none; }
-      .nav-menu-item.sub-open > .nav-menu-link .nav-sub-arrow {
-        transform: rotate(90deg);
+      .nav-home-label {
+        display: inline;
       }
-
+      .nav-nest-drawer {
+        padding: 0 12px 12px;
+      }
+      .nav-nest-panel {
+        width: 100% !important;
+        margin-left: 0 !important;
+      }
+      .nav-nest-subgrid {
+        grid-template-columns: 1fr;
+        padding: 0.75rem 1rem 0.85rem 1.25rem;
+      }
       .compact-search-wrap.visible {
         max-width: 100%;
         width: 100%;
       }
+
+      .hero-section { padding: 3.5rem 1rem 2.5rem; }
+      .highlights-section { padding: 2rem 1rem 2.75rem; }
+      .highlights-grid { grid-template-columns: 1fr; }
+      .highlight-card { padding: 1.75rem 1rem; }
+      .highlight-card + .highlight-card {
+        border-left: 0;
+        border-top: 1px solid var(--theme-border);
+      }
+
+      .hip-pocket-section { padding: 2.5rem 1rem 3.5rem; }
+      .hp-bento-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .hp-bento-card,
+      .hp-bento-card--doctrinal,
+      .hp-bento-card--admin,
+      .hp-bento-card--acronyms,
+      .hp-bento-card--dadd {
+        grid-column: auto;
+        grid-row: auto;
+        min-height: 360px;
+      }
+      .hp-bento-card--doctrinal,
+      .hp-bento-card--admin {
+        min-height: 440px;
+      }
+
+      .hp-reader-layout { grid-template-columns: 1fr; }
+      .hp-reader-tab { min-height: 54px; }
+
+      .hp-rolodex-deck { height: 540px; }
+      .hp-rolodex-card { height: 430px; top: 55px; padding: 0.9rem 1rem; }
+      .hp-rolodex-card[data-pos="active"] .hp-rolodex-body { overflow-y: auto; }
+
+      .hp-folder-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-right: 0;
+        gap: 0.25rem;
+      }
+      .hp-folder-tab + .hp-folder-tab { margin-left: 0; }
+      .hp-folder-body { border-radius: 0 0 14px 14px; }
 
       .apd-hero-logo { margin-bottom: 1.5rem; }
       .apd-hero-acronym { font-size: 54px; padding-right: 16px; }
@@ -1249,34 +2297,24 @@
 
       <div class="topbar-right" id="topbar-right">
         <nav aria-label="Primary">
-          <ul class="nav-list" id="primary-nav-list">
-            <li class="nav-item">
-              <button class="nav-btn" type="button" data-group-jump="Forms" aria-haspopup="true" aria-expanded="false">
-                <span>Forms</span>
-                <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+          <ul class="nav-list">
+            <li><button class="nav-btn" type="button" data-nav-group="Forms" aria-expanded="false" aria-controls="nav-nest-drawer">Forms</button></li>
+            <li><button class="nav-btn" type="button" data-nav-group="Publications" aria-expanded="false" aria-controls="nav-nest-drawer">Publications</button></li>
+            <li><button class="nav-btn" type="button" data-nav-group="Strategic Documents" aria-expanded="false" aria-controls="nav-nest-drawer">Strategic Documents</button></li>
+            <li><button class="nav-btn" type="button" data-nav-group="Resources" aria-expanded="false" aria-controls="nav-nest-drawer">Resources</button></li>
+            <li>
+              <button
+                class="nav-home-btn"
+                id="nav-home-btn"
+                type="button"
+                aria-label="Home — Back to top"
+                title="Back to top of homepage"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10.5L12 3l9 7.5"></path>
+                  <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
                 </svg>
-              </button>
-            </li>
-            <li class="nav-item">
-              <button class="nav-btn" type="button" data-group-jump="Publications" aria-haspopup="true" aria-expanded="false">
-                <span>Publications</span>
-                <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </button>
-            </li>
-            <li class="nav-item">
-              <button class="nav-btn" type="button" data-group-jump="Strategic Documents">
-                <span>Strategic Documents</span>
-              </button>
-            </li>
-            <li class="nav-item">
-              <button class="nav-btn" type="button" data-group-jump="Resources" aria-haspopup="true" aria-expanded="false">
-                <span>Resources</span>
-                <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                </svg>
+                <span class="nav-home-label">Home</span>
               </button>
             </li>
           </ul>
@@ -1293,165 +2331,206 @@
         </button>
       </div>
     </div>
+
+    <!-- Nested Accordion Dropdown Drawer (Forms Left -> Home Right) -->
+    <div class="nav-nest-drawer" id="nav-nest-drawer" aria-hidden="true">
+      <div class="nav-nest-panel" id="nav-nest-panel" role="region" aria-label="Navigation Menu"></div>
+    </div>
   </header>
 
   <!-- ==================== MAIN CONTENT AREA ==================== -->
   <main>
-    <!-- Centered APD Lockup Above Search Bar -->
-    <div class="apd-hero-logo" id="apd-hero-logo" aria-label="APD Army Publishing Directorate">
-      <span class="apd-hero-acronym">
-        <span class="apd-hero-a">A</span><span id="apd-hero-acronym-rest">PD</span>
-      </span>
-      <div class="apd-hero-words">
-        <div class="apd-hero-words-top" id="apd-hero-line-1">Army</div>
-        <div id="apd-hero-line-2">Publishing</div>
-        <div id="apd-hero-line-3">Directorate</div>
+    <section class="hero-section">
+      <!-- Centered APD Lockup Above Search Bar -->
+      <div class="apd-hero-logo" id="apd-hero-logo" aria-label="APD Army Publishing Directorate">
+        <span class="apd-hero-acronym">
+          <span class="apd-hero-a">A</span><span id="apd-hero-acronym-rest">PD</span>
+        </span>
+        <div class="apd-hero-words">
+          <div class="apd-hero-words-top" id="apd-hero-line-1">Army</div>
+          <div id="apd-hero-line-2">Publishing</div>
+          <div id="apd-hero-line-3">Directorate</div>
+        </div>
       </div>
-    </div>
 
-    <!-- Primary Search Slot -->
-    <div id="main-search-slot" class="main-search-slot">
-      <div class="apd-search-module" id="apd-search-module">
-        <!-- Full-Bar Odometer Roller -->
-        <div class="apd-bar-roller" id="apd-bar-roller">
-          <div class="apd-bar-strip" id="apd-bar-strip">
-            <!-- Slot 1: Standard Search Bar -->
-            <div class="apd-bar-slot" id="slot-standard">
-              <form class="apd-search-box" id="apd-search-form-standard" role="search">
-                <span class="apd-lead-icon" aria-hidden="true">
-                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-                  </svg>
-                </span>
+      <!-- Primary Search Slot -->
+      <div id="main-search-slot" class="main-search-slot">
+        <div class="apd-search-module" id="apd-search-module">
+          <!-- Full-Bar Odometer Roller -->
+          <div class="apd-bar-roller" id="apd-bar-roller">
+            <div class="apd-bar-strip" id="apd-bar-strip">
+              <!-- Slot 1: Standard Search Bar -->
+              <div class="apd-bar-slot" id="slot-standard">
+                <form class="apd-search-box" id="apd-search-form-standard" role="search">
+                  <span class="apd-lead-icon" aria-hidden="true">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <circle cx="11" cy="11" r="7"></circle>
+                      <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                    </svg>
+                  </span>
 
-                <label class="sr-only" for="apd-search-input-standard">Search by Title, Number, or Keyword...</label>
-                <input
-                  type="text"
-                  id="apd-search-input-standard"
-                  class="apd-search-input"
-                  placeholder="Search by Title, Number, or Keyword ..."
-                  autocomplete="off"
-                />
+                  <label class="sr-only" for="apd-search-input-standard">Search by Title, Number, or Keyword...</label>
+                  <input
+                    type="text"
+                    id="apd-search-input-standard"
+                    class="apd-search-input"
+                    placeholder="Search by Title, Number, or Keyword ..."
+                    autocomplete="off"
+                  />
 
-                <span class="apd-search-divider" aria-hidden="true"></span>
+                  <span class="apd-search-divider" aria-hidden="true"></span>
 
-                <button
-                  type="button"
-                  class="apd-category-trigger"
-                  id="apd-category-trigger-standard"
-                  aria-haspopup="listbox"
-                  aria-expanded="false"
-                >
-                  <span class="apd-category-label">All Categories</span>
-                  <svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                  </svg>
-                </button>
-              </form>
+                  <button
+                    type="button"
+                    class="apd-category-trigger"
+                    id="apd-category-trigger-standard"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span class="apd-category-label">All Categories</span>
+                    <svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </button>
+                </form>
+              </div>
+
+              <!-- Slot 2: ASK AI Search Bar -->
+              <div class="apd-bar-slot" id="slot-ask">
+                <form class="apd-search-box ask-mode" id="apd-search-form-ask" role="search">
+                  <span class="apd-lead-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"></path>
+                    </svg>
+                  </span>
+
+                  <label class="sr-only" for="apd-search-input-ask">Ask a question about documentation...</label>
+                  <input
+                    type="text"
+                    id="apd-search-input-ask"
+                    class="apd-search-input"
+                    placeholder="Ask a question about documentation ..."
+                    autocomplete="off"
+                  />
+
+                  <span class="apd-search-divider" aria-hidden="true"></span>
+
+                  <button
+                    type="button"
+                    class="apd-category-trigger"
+                    id="apd-category-trigger-ask"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span class="apd-category-label">All Categories</span>
+                    <svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </button>
+                </form>
+              </div>
             </div>
+          </div>
 
-            <!-- Slot 2: ASK AI Search Bar -->
-            <div class="apd-bar-slot" id="slot-ask">
-              <form class="apd-search-box ask-mode" id="apd-search-form-ask" role="search">
-                <span class="apd-lead-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" fill="currentColor">
-                    <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"></path>
-                  </svg>
-                </span>
+          <!-- Shared Category Dropdown Menu -->
+          <div
+            class="apd-category-menu"
+            id="apd-category-menu"
+            role="listbox"
+          >
+            <button type="button" class="apd-category-option" role="option" data-category="All Categories" aria-selected="true">
+              <span>All Categories</span>
+              <span class="apd-check" aria-hidden="true">&#10003;</span>
+            </button>
+            <button type="button" class="apd-category-option" role="option" data-category="Forms" aria-selected="false">
+              <span>Forms</span>
+              <span class="apd-check" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="apd-category-option" role="option" data-category="Publications" aria-selected="false">
+              <span>Publications</span>
+              <span class="apd-check" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="apd-category-option" role="option" data-category="Strategic Documents" aria-selected="false">
+              <span>Strategic Documents</span>
+              <span class="apd-check" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="apd-category-option" role="option" data-category="Resources" aria-selected="false">
+              <span>Resources</span>
+              <span class="apd-check" aria-hidden="true"></span>
+            </button>
+          </div>
 
-                <label class="sr-only" for="apd-search-input-ask">Ask a question about documentation...</label>
-                <input
-                  type="text"
-                  id="apd-search-input-ask"
-                  class="apd-search-input"
-                  placeholder="Ask a question about documentation ..."
-                  autocomplete="off"
-                />
+          <div class="apd-search-actions">
+            <button type="button" class="apd-btn-search" id="apd-btn-search">Search</button>
+            <button type="button" class="apd-btn-ask" id="apd-btn-ask" aria-pressed="false">
+              <span>A.S.K</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                <span class="apd-search-divider" aria-hidden="true"></span>
+    <!-- 3-Column Section Underneath Search Bar -->
+    <section class="highlights-section" aria-label="Featured Resources">
+      <div class="highlights-grid">
+        <button type="button" class="highlight-card" data-highlight="New Features">
+          <span class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
+              <path d="M12 2.5L14.6 9.4L21.5 12L14.6 14.6L12 21.5L9.4 14.6L2.5 12L9.4 9.4L12 2.5Z"/>
+            </svg>
+          </span>
+          <h2 class="highlight-title">New Features</h2>
+          <p class="highlight-desc">Explore recent updates, A.S.K AI search tools, and platform improvements.</p>
+        </button>
 
-                <button
-                  type="button"
-                  class="apd-category-trigger"
-                  id="apd-category-trigger-ask"
-                  aria-haspopup="listbox"
-                  aria-expanded="false"
-                >
-                  <span class="apd-category-label">All Categories</span>
-                  <svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-                  </svg>
-                </button>
-              </form>
-            </div>
+        <button type="button" class="highlight-card" data-highlight="Hip-Pocket Pubs">
+          <span class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="6" width="19" height="12" rx="1.5"/>
+              <line x1="6.5" y1="10.5" x2="17.5" y2="10.5"/>
+              <line x1="6.5" y1="13.5" x2="13.5" y2="13.5"/>
+            </svg>
+          </span>
+          <h2 class="highlight-title">Hip-Pocket Pubs</h2>
+          <p class="highlight-desc">Quick-reference guides and pocket-sized doctrinal summaries for field use.</p>
+        </button>
+
+        <button type="button" class="highlight-card" data-highlight="F.A.Q.s">
+          <span class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.75 8.5a3.5 3.5 0 0 1 6.65 1.45c0 2.15-3.4 2.85-3.4 5.05"/>
+              <circle cx="12" cy="18.75" r="0.9" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <h2 class="highlight-title">F.A.Q.s</h2>
+          <p class="highlight-desc">Find answers to common questions on publications, forms, and APD services.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== HIP-POCKET PUBS VIEWS ==================== -->
+    <section class="hip-pocket-section" id="hip-pocket-section" aria-label="Hip-Pocket Publications Reference">
+      <div class="hip-pocket-inner">
+        <div class="hip-pocket-header">
+          <div class="hip-pocket-heading">
+            <small>Quick-Reference Field Guide</small>
+            <h2>Hip-Pocket Pubs</h2>
+            <p>Switch layouts below to preview how Army publications, forms, and acronyms appear across each view.</p>
+          </div>
+
+          <div class="hp-view-switcher" role="tablist" aria-label="Hip-Pocket Pubs View Layouts">
+            <button type="button" class="hp-view-btn active" role="tab" aria-selected="true" data-hp-view="bento">Bento View</button>
+            <button type="button" class="hp-view-btn" role="tab" aria-selected="false" data-hp-view="pill">Pill View</button>
+            <button type="button" class="hp-view-btn" role="tab" aria-selected="false" data-hp-view="reader">Reader View</button>
+            <button type="button" class="hp-view-btn" role="tab" aria-selected="false" data-hp-view="rolodex">Rolodex View</button>
+            <button type="button" class="hp-view-btn" role="tab" aria-selected="false" data-hp-view="folder">Folder View</button>
           </div>
         </div>
 
-        <!-- Shared Category Dropdown Menu -->
-        <div
-          class="apd-category-menu"
-          id="apd-category-menu"
-          role="listbox"
-        >
-          <button type="button" class="apd-category-option" role="option" data-category="All Categories" aria-selected="true">
-            <span>All Categories</span>
-            <span class="apd-check" aria-hidden="true">&#10003;</span>
-          </button>
-          <button type="button" class="apd-category-option" role="option" data-category="Forms" aria-selected="false">
-            <span>Forms</span>
-            <span class="apd-check" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="apd-category-option" role="option" data-category="Publications" aria-selected="false">
-            <span>Publications</span>
-            <span class="apd-check" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="apd-category-option" role="option" data-category="Strategic Documents" aria-selected="false">
-            <span>Strategic Documents</span>
-            <span class="apd-check" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="apd-category-option" role="option" data-category="Resources" aria-selected="false">
-            <span>Resources</span>
-            <span class="apd-check" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <div class="apd-search-actions">
-          <button type="button" class="apd-btn-search" id="apd-btn-search">Search</button>
-          <button type="button" class="apd-btn-ask" id="apd-btn-ask" aria-pressed="false">
-            <span>A.S.K</span>
-          </button>
-        </div>
+        <div class="hp-stage" id="hp-view-stage"></div>
       </div>
-    </div>
+    </section>
   </main>
-
-  <!-- Strategic Documents Modal -->
-  <div class="sd-backdrop" id="sd-backdrop" role="dialog" aria-modal="true" aria-labelledby="sd-modal-title">
-    <div class="sd-dialog">
-      <div class="sd-header">
-        <div class="sd-title-group">
-          <h2 id="sd-modal-title">STRATEGIC DOCUMENTS</h2>
-          <p>There are 12 records.</p>
-        </div>
-        <button type="button" class="sd-close" id="sd-close" aria-label="Close Strategic Documents">&times;</button>
-      </div>
-      <div class="sd-table-wrap">
-        <table class="sd-table">
-          <thead>
-            <tr>
-              <th>NUMBER</th>
-              <th>STATUS</th>
-              <th>DATE</th>
-              <th>TITLE</th>
-              <th>PROPONENT</th>
-            </tr>
-          </thead>
-          <tbody id="sd-table-body"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
 
   <!-- 5. Footer -->
   <footer class="hp1-footer">
@@ -1460,7 +2539,7 @@
       <div class="footer-col-seals">
         <div class="seal-row">
           <img src="../assets/Army_Seal.png" alt="Official Seal" class="seal-badge">
-          <p style="margin: 0; color: var(--army-white); line-height: 1.35;">
+          <p style="margin: 0; color: #e5e5e5; line-height: 1.35;">
             An official website of the Department of the Army
           </p>
         </div>
@@ -1549,6 +2628,7 @@
       const searchModule = $('#apd-search-module');
       const mainSlot = $('#main-search-slot');
       const compactSlot = $('#compact-search-slot');
+      const topbar = $('.topbar');
       const barRoller = $('#apd-bar-roller');
       const barStrip = $('#apd-bar-strip');
       const slotStandard = $('#slot-standard');
@@ -1565,204 +2645,24 @@
       const inputStandard = $('#apd-search-input-standard');
       const inputAsk = $('#apd-search-input-ask');
 
+      const navButtons = [...document.querySelectorAll('.nav-btn[data-nav-group]')];
+      const homeBtn = $('#nav-home-btn');
+      const navNestDrawer = $('#nav-nest-drawer');
+      const navNestPanel = $('#nav-nest-panel');
+
       const searchBtn = $('#apd-btn-search');
       const askBtn = $('#apd-btn-ask');
       const triggers = [...document.querySelectorAll('.apd-category-trigger')];
       const categoryLabels = [...document.querySelectorAll('.apd-category-label')];
       const categoryMenu = $('#apd-category-menu');
       const categoryOptions = [...document.querySelectorAll('.apd-category-option')];
-      const topNavButtons = [...document.querySelectorAll('.nav-btn')];
-      const primaryNavList = $('#primary-nav-list');
-
-      const sdBackdrop = $('#sd-backdrop');
-      const sdClose = $('#sd-close');
-      const sdTableBody = $('#sd-table-body');
-
-      // ==================== MULTI-LEVEL CASCADING NAV DATA ====================
-      const NAV_MENU_DATA = {
-        Forms: [
-          {
-            label: 'DA Forms/Labels/Posters',
-            children: [
-              { label: 'DA Forms 1-999' },
-              { label: 'DA Forms 1000-1999' },
-              { label: 'DA Forms 2000-2999' },
-              { label: 'DA Forms 3000-3999' },
-              { label: 'DA Forms 4000-4999' },
-              { label: 'DA Forms 5000-5999' },
-              { label: 'DA Forms 6000-6999' },
-              { label: 'DA Forms 7000-7999' },
-              { label: 'DA Forms 8000-8999' },
-              { label: 'DA Labels' },
-              { label: 'DA Poster' }
-            ]
-          },
-          {
-            label: 'Other Governmental Agency Forms',
-            children: [
-              { label: 'Department of Defense (DD)' },
-              { label: 'Standard (SF)/Optional (OF)' },
-              { label: 'Defense Health Agency (CAC required)' },
-              { label: 'Department of Veterans Affairs' },
-              { label: 'Office of Government Ethics (OGE)' },
-              { label: 'Office of Personnel Management (OPM)' },
-              { label: 'Government Publishing Office (GPO)' },
-              { label: 'Department of State' }
-            ]
-          },
-          {
-            label: 'Forms Management',
-            children: [
-              { label: 'Forms Management Mission' }
-            ]
-          },
-          {
-            label: 'HQDA Forms',
-            children: [
-              { label: 'HQDA Form 11' },
-              { label: 'HQDA Form 43 (Only Works If Downloaded)' },
-              { label: 'HQDA Form 917' }
-            ]
-          }
-        ],
-        Publications: [
-          {
-            label: 'Administrative',
-            children: [
-              { label: 'Administrative Series Collection' },
-              { label: 'AL - Army ALARACT Messages' },
-              { label: 'Army Dir - Army Directives' },
-              { label: 'AR - Army Regulations' },
-              { label: 'AGO - Army General Orders (Active)' },
-              { label: 'AGO - Army General Orders (Inactive)' },
-              { label: 'DA Memo - Memorandums' },
-              { label: 'HQDA Policy Notices' },
-              { label: 'PAM - DA Pamphlets' },
-              { label: 'Principal Officials’ Guidance' },
-              { label: 'Proponent Policy Memorandum' },
-              { label: 'DoA/EA – SecArmy Delegation of Authority and Executive Agent Memos (CACRequired)' }
-            ]
-          },
-          {
-            label: 'Technical & Equipment',
-            children: [
-              { label: 'EM - Electronic Media' },
-              { label: 'FT - Firing Tables' },
-              { label: 'LO - Lubrication Orders' },
-              { label: 'MWO - Modification Work Orders' },
-              { label: 'SB - Supply Bulletins' },
-              { label: 'SC - Supply Catalogs' },
-              { label: 'TB - Technical Bulletins' },
-              { label: 'TM - Technical Manuals (Range 1-8)' },
-              { label: 'TM - Technical Manuals (Range 9)' },
-              { label: 'TM - Technical Manuals (Range 10)' },
-              { label: 'TM - Technical Manuals (Range 11-4)' },
-              { label: 'TM - Technical Manuals (Range 11-5)' },
-              { label: 'TM - Technical Manuals (Range 11-6 &7)' },
-              { label: 'TM - Technical Manuals (Range >=14)' }
-            ]
-          },
-          {
-            label: 'Training and Doctrine',
-            children: [
-              { label: 'ADP - Army Doctrine Publications' },
-              { label: 'ADRP - Army Doctrine References Publications' },
-              { label: 'ATP - Army Techniques Publications' },
-              { label: 'ATTP - Army Tactics, Techniques, and Procedures' },
-              { label: 'CTA - Common Tables of Allowance' },
-              { label: 'FM - Field Manuals' },
-              { label: 'GTA - Graphic Training Aides' },
-              { label: 'JTA - Joint Tables of Allowance' },
-              { label: 'PB - Professional Bulletins' },
-              { label: 'STP - Soldier Training Publications' },
-              { label: 'TC - Training Circulars' },
-              { label: 'ADN - Army Doctrine Notes' }
-            ]
-          },
-          {
-            label: 'Engineering',
-            children: [
-              { label: 'TM - Technical Manuals' },
-              { label: 'TB - Technical Bulletins' }
-            ]
-          },
-          {
-            label: 'Medical',
-            children: [
-              { label: 'TM - Technical Manuals' },
-              { label: 'TB - Technical Bulletins' },
-              { label: 'SB - Supply Bulletins' },
-              { label: 'SC - Supply Catalogs' }
-            ]
-          },
-          {
-            label: 'Miscellaneous',
-            children: [
-              { label: 'MCM - Manuals for Courts-Martial' }
-            ]
-          }
-        ],
-        Resources: [
-          {
-            label: 'APD Reports',
-            children: [
-              { label: 'Army Publishing Index Custom Report (CAC required)' },
-              { label: 'New Publications' },
-              { label: 'New Forms' },
-              { label: 'Top 50 Web Views' }
-            ]
-          },
-          {
-            label: 'APD Publishing Guidance',
-            children: [
-              { label: 'Publishing Resources (CAC required)' },
-              { label: 'Form Resources (CAC required)' },
-              { label: 'PC/PCO/FMO/EPCO Directory (CAC required)' }
-            ]
-          },
-          {
-            label: 'FAQs',
-            children: [
-              { label: 'Frequently Asked Questions' }
-            ]
-          },
-          {
-            label: 'External Links',
-            children: [
-              { label: 'Links' }
-            ]
-          },
-          {
-            label: 'Printing and Ordering',
-            children: [
-              { label: 'Printing Services' },
-              { label: 'Ordering Services' }
-            ]
-          }
-        ]
-      };
-
-      const STRATEGIC_DOCUMENTS = [
-        { number: 'SD 01 CSA PAPER-01', status: 'ACTIVE', date: '03/16/2021', title: 'ARMY MULTI-DOMAIN TRANSFORMATION, READY TO WIN IN COMPETITION AND CONFLICT', proponent: 'CSA' },
-        { number: 'SD 02 CSA PAPER-02', status: 'ACTIVE', date: '03/01/2021', title: 'THE ARMY IN MILITARY COMPETITION', proponent: 'CSA' },
-        { number: 'SD 03 CSA PAPER-03', status: 'ACTIVE', date: '01/19/2021', title: 'UNITED STATES ARMY - REGAINING ARCTIC DOMINANCE', proponent: 'CSA' },
-        { number: 'SD 04 STRATEGY NOTE 2021-01', status: 'ACTIVE', date: '03/01/2021', title: 'ARMY BIOLOGICAL DEFENSE STRATEGY', proponent: 'G-3/5/7' },
-        { number: 'SD 08 STRATEGY NOTE 2021-02', status: 'ACTIVE', date: '02/01/2022', title: 'ARMY MODERNIZATION STRATEGY: INVESTING IN THE FUTURE', proponent: 'CSA' },
-        { number: 'SD 10 STRATEGY NOTE 2022-02', status: 'ACTIVE', date: '02/08/2022', title: 'SECARMY MESSAGE TO THE FORCE FEBRUARY 2022', proponent: 'SA' },
-        { number: 'SD 11 STRATEGY NOTE 2025', status: 'ACTIVE', date: '03/06/2025', title: 'ARMY UNIFIED NETWORK PLAN 2.0', proponent: 'G-6' },
-        { number: 'SD 12 STRATEGY NOTE 2022-04', status: 'ACTIVE', date: '04/01/2022', title: 'INSTITUTIONAL STRATEGY', proponent: 'G-3/5/7' },
-        { number: 'SD 13 AIMS 2023', status: 'ACTIVE', date: '11/29/2023', title: 'THE ARMY INTELLIGENCE MODERNIZATION STRATEGY', proponent: 'G-2' },
-        { number: 'SD 14 ATAS 2024', status: 'ACTIVE', date: '01/31/2024', title: 'ARMY TALENT ASSESSMENT STRATEGY', proponent: 'G-1' },
-        { number: 'SD 15 WHINSEC 2024-2035', status: 'ACTIVE', date: '06/17/2024', title: 'FORGING RELATIONSHIPS & STRENGTHENING DEMOCRACIES - A STRATEGY FOR THE WESTERN HEMISPHERE INSTITUTE FOR SECURITY COOPERATION, 2024–2035', proponent: 'G-3/5/7' },
-        { number: 'SD 16 ABS 2026', status: 'ACTIVE', date: '09/01/2026', title: 'ARMY BIODEFENSE STRATEGY 2026', proponent: 'G-3/5/7' }
-      ];
 
       let selectedCategory = 'All Categories';
       let askActive = false;
       let isDocked = false;
       let activeTrigger = null;
-      let openRootItem = null;
-      let hoverIntentTimer = null;
+      let openNavGroup = null;
+      let hoverTimer = null;
       let toastTimer;
 
       const notify = msg => {
@@ -1774,329 +2674,447 @@
         toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
       };
 
-      const setActiveTopNav = activeBtn => {
-        topNavButtons.forEach(btn => {
-          const isMatch = btn === activeBtn;
-          btn.classList.toggle('active', isMatch);
-          if (isMatch) {
-            btn.setAttribute('aria-current', 'true');
-          } else {
-            btn.removeAttribute('aria-current');
+      /* ==================== NAV NESTED ACCORDION SYSTEM (IDEA 3) ==================== */
+
+      const navIcons = {
+        forms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>',
+        agency: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M9 21v-6h6v6"/></svg>',
+        gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>',
+        star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+        wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+        compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+        medical: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>',
+        layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+        shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+        help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+        printer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>'
+      };
+
+      const navNestedMenus = {
+        Forms: [
+          {
+            title: 'DA Forms/Labels/Posters',
+            icon: 'forms',
+            items: [
+              'DA Forms 1-999',
+              'DA Forms 1000-1999',
+              'DA Forms 2000-2999',
+              'DA Forms 3000-3999',
+              'DA Forms 4000-4999',
+              'DA Forms 5000-5999',
+              'DA Forms 6000-6999',
+              'DA Forms 7000-7999',
+              'DA Forms 8000-8999',
+              'DA Labels',
+              'DA Poster'
+            ]
+          },
+          {
+            title: 'Other Governmental Agency Forms',
+            icon: 'agency',
+            items: [
+              'Department of Defense (DD)',
+              'Standard (SF)/Optional (OF)',
+              'Defense Health Agency (CAC required)',
+              'Department of Veterans Affairs',
+              'Office of Government Ethics (OGE)',
+              'Office of Personnel Management (OPM)',
+              'Government Publishing Office (GPO)',
+              'Department of State'
+            ]
+          },
+          {
+            title: 'Forms Management',
+            icon: 'gear',
+            singleCol: true,
+            items: ['Forms Management Mission']
+          },
+          {
+            title: 'HQDA Forms',
+            icon: 'star',
+            singleCol: true,
+            items: [
+              'HQDA Form 11',
+              'HQDA Form 43 (Only Works If Downloaded)',
+              'HQDA Form 917'
+            ]
           }
+        ],
+        Publications: [
+          {
+            title: 'Administrative',
+            icon: 'book',
+            items: [
+              'Administrative Series Collection',
+              'AL - Army ALARACT Messages',
+              'Army Dir - Army Directives',
+              'AR - Army Regulations',
+              'AGO - Army General Orders (Active)',
+              'AGO - Army General Orders (Inactive)',
+              'DA Memo - Memorandums',
+              'HQDA Policy Notices',
+              'PAM - DA Pamphlets',
+              'Principal Officials’ Guidance',
+              'Proponent Policy Memorandum',
+              'DoA/EA – SecArmy Delegation of Authority and Executive Agent Memos (CACRequired)'
+            ]
+          },
+          {
+            title: 'Technical & Equipment',
+            icon: 'wrench',
+            items: [
+              'EM - Electronic Media',
+              'FT - Firing Tables',
+              'LO - Lubrication Orders',
+              'MWO - Modification Work Orders',
+              'SB - Supply Bulletins',
+              'SC - Supply Catalogs',
+              'TB - Technical Bulletins',
+              'TM - Technical Manuals (Range 1-8)',
+              'TM - Technical Manuals (Range 9)',
+              'TM - Technical Manuals (Range 10)',
+              'TM - Technical Manuals (Range 11-4)',
+              'TM - Technical Manuals (Range 11-5)',
+              'TM - Technical Manuals (Range 11-6 &7)',
+              'TM - Technical Manuals (Range >=14)'
+            ]
+          },
+          {
+            title: 'Training and Doctrine',
+            icon: 'compass',
+            items: [
+              'ADP - Army Doctrine Publications',
+              'ADRP - Army Doctrine References Publications',
+              'ATP - Army Techniques Publications',
+              'ATTP - Army Tactics, Techniques, and Procedures',
+              'CTA - Common Tables of Allowance',
+              'FM - Field Manuals',
+              'GTA - Graphic Training Aides',
+              'JTA - Joint Tables of Allowance',
+              'PB - Professional Bulletins',
+              'STP - Soldier Training Publications',
+              'TC - Training Circulars',
+              'ADN - Army Doctrine Notes'
+            ]
+          },
+          {
+            title: 'Engineering',
+            icon: 'gear',
+            singleCol: true,
+            items: [
+              'TM - Technical Manuals',
+              'TB - Technical Bulletins'
+            ]
+          },
+          {
+            title: 'Medical',
+            icon: 'medical',
+            items: [
+              'TM - Technical Manuals',
+              'TB - Technical Bulletins',
+              'SB - Supply Bulletins',
+              'SC - Supply Catalogs'
+            ]
+          },
+          {
+            title: 'Miscellaneous',
+            icon: 'layers',
+            singleCol: true,
+            items: ['MCM - Manuals for Courts-Martial']
+          }
+        ],
+        'Strategic Documents': [
+          {
+            title: 'CSA Papers & Modernization (4)',
+            icon: 'star',
+            singleCol: true,
+            items: [
+              { label: 'SD 01 CSA PAPER-01', meta: 'ARMY MULTI-DOMAIN TRANSFORMATION, READY TO WIN IN COMPETITION AND CONFLICT • ACTIVE • 03/16/2021 • CSA' },
+              { label: 'SD 02 CSA PAPER-02', meta: 'THE ARMY IN MILITARY COMPETITION • ACTIVE • 03/01/2021 • CSA' },
+              { label: 'SD 03 CSA PAPER-03', meta: 'UNITED STATES ARMY - REGAINING ARCTIC DOMINANCE • ACTIVE • 01/19/2021 • CSA' },
+              { label: 'SD 08 STRATEGY NOTE 2021-02', meta: 'ARMY MODERNIZATION STRATEGY: INVESTING IN THE FUTURE • ACTIVE • 02/01/2022 • CSA' }
+            ]
+          },
+          {
+            title: 'G-3/5/7 Defense & Institutional Strategies (4)',
+            icon: 'shield',
+            singleCol: true,
+            items: [
+              { label: 'SD 04 STRATEGY NOTE 2021-01', meta: 'ARMY BIOLOGICAL DEFENSE STRATEGY • ACTIVE • 03/01/2021 • G-3/5/7' },
+              { label: 'SD 12 STRATEGY NOTE 2022-04', meta: 'INSTITUTIONAL STRATEGY • ACTIVE • 04/01/2022 • G-3/5/7' },
+              { label: 'SD 15 WHINSEC 2024-2035', meta: 'FORGING RELATIONSHIPS & STRENGTHENING DEMOCRACIES, 2024–2035 • ACTIVE • 06/17/2024 • G-3/5/7' },
+              { label: 'SD 16 ABS 2026', meta: 'ARMY BIODEFENSE STRATEGY 2026 • ACTIVE • 09/01/2026 • G-3/5/7' }
+            ]
+          },
+          {
+            title: 'Secretariat & Staff Strategies (4)',
+            icon: 'compass',
+            singleCol: true,
+            items: [
+              { label: 'SD 10 STRATEGY NOTE 2022-02', meta: 'SECARMY MESSAGE TO THE FORCE FEBRUARY 2022 • ACTIVE • 02/08/2022 • SA' },
+              { label: 'SD 11 STRATEGY NOTE 2025', meta: 'ARMY UNIFIED NETWORK PLAN 2.0 • ACTIVE • 03/06/2025 • G-6' },
+              { label: 'SD 13 AIMS 2023', meta: 'THE ARMY INTELLIGENCE MODERNIZATION STRATEGY • ACTIVE • 11/29/2023 • G-2' },
+              { label: 'SD 14 ATAS 2024', meta: 'ARMY TALENT ASSESSMENT STRATEGY • ACTIVE • 01/31/2024 • G-1' }
+            ]
+          }
+        ],
+        Resources: [
+          {
+            title: 'APD Reports',
+            icon: 'chart',
+            items: [
+              'Army Publishing Index Custom Report (CAC required)',
+              'New Publications',
+              'New Forms',
+              'Top 50 Web Views'
+            ]
+          },
+          {
+            title: 'APD Publishing Guidance',
+            icon: 'book',
+            items: [
+              'Publishing Resources (CAC required)',
+              'Form Resources (CAC required)',
+              'PC/PCO/FMO/EPCO Directory (CAC required)'
+            ]
+          },
+          {
+            title: 'FAQs',
+            icon: 'help',
+            singleCol: true,
+            items: ['Frequently Asked Questions']
+          },
+          {
+            title: 'External Links',
+            icon: 'link',
+            singleCol: true,
+            items: ['Links']
+          },
+          {
+            title: 'Printing and Ordering',
+            icon: 'printer',
+            items: [
+              'Printing Services',
+              'Ordering Services'
+            ]
+          }
+        ]
+      };
+
+      const positionNavNest = () => {
+        if (!navNestPanel || !navNestDrawer) return;
+
+        if (window.innerWidth <= 860) {
+          navNestPanel.style.marginLeft = '';
+          navNestPanel.style.width = '';
+          return;
+        }
+
+        const formsBtn = navButtons.find(b => b.dataset.navGroup === 'Forms');
+        if (!formsBtn || !homeBtn) return;
+
+        const drawerRect = navNestDrawer.getBoundingClientRect();
+        const formsRect = formsBtn.getBoundingClientRect();
+        const homeRect = homeBtn.getBoundingClientRect();
+
+        const leftOffset = Math.max(0, formsRect.left - drawerRect.left);
+        const panelWidth = Math.max(320, homeRect.right - formsRect.left);
+
+        navNestPanel.style.marginLeft = `${leftOffset}px`;
+        navNestPanel.style.width = `${panelWidth}px`;
+      };
+
+      const renderNavNestPanel = groupName => {
+        if (!navNestPanel) return;
+        const sections = navNestedMenus[groupName] || [];
+
+        navNestPanel.setAttribute('aria-label', `${groupName} Navigation Menu`);
+        navNestPanel.innerHTML = `
+          <ul class="nav-nest-list">
+            ${sections.map((sec, idx) => `
+              <li class="nav-nest-item" data-nest-idx="${idx}">
+                <button type="button" class="nav-nest-trigger" aria-expanded="false">
+                  <span class="nav-nest-icon" aria-hidden="true">${navIcons[sec.icon] || navIcons.forms}</span>
+                  <span class="nav-nest-label">${sec.title}</span>
+                  <span class="nav-nest-caret" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"></path>
+                    </svg>
+                  </span>
+                </button>
+                <div class="nav-nest-subwrap">
+                  <div class="nav-nest-subinner">
+                    <div class="nav-nest-subgrid ${sec.singleCol ? 'single-col' : ''}">
+                      ${sec.items.map(item => {
+                        const label = typeof item === 'string' ? item : item.label;
+                        const meta = typeof item === 'string' ? '' : item.meta;
+                        return `
+                          <button type="button" class="nav-nest-sublink" data-nest-leaf="${label}">
+                            <span>${label}</span>
+                            ${meta ? `<span class="nav-nest-sd-meta">${meta}</span>` : ''}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>
+              </li>
+            `).join('')}
+          </ul>
+        `;
+
+        const nestItems = [...navNestPanel.querySelectorAll('.nav-nest-item')];
+
+        const setOpenSubRow = targetItem => {
+          nestItems.forEach(item => {
+            const match = item === targetItem;
+            item.classList.toggle('is-open', match);
+            item.querySelector('.nav-nest-trigger')?.setAttribute('aria-expanded', String(match));
+          });
+        };
+
+        nestItems.forEach(item => {
+          const trigger = item.querySelector('.nav-nest-trigger');
+
+          item.addEventListener('pointerenter', e => {
+            if (e.pointerType === 'touch') return;
+            clearTimeout(hoverTimer);
+            hoverTimer = setTimeout(() => setOpenSubRow(item), 65);
+          });
+
+          trigger?.addEventListener('click', () => {
+            clearTimeout(hoverTimer);
+            const alreadyOpen = item.classList.contains('is-open');
+            setOpenSubRow(alreadyOpen ? null : item);
+          });
+        });
+
+        navNestPanel.querySelector('.nav-nest-list')?.addEventListener('pointerleave', () => {
+          clearTimeout(hoverTimer);
+        });
+
+        navNestPanel.querySelectorAll('[data-nav-step]').forEach(arrowBtn => {
+          arrowBtn.addEventListener('click', () => {
+            const step = Number(arrowBtn.dataset.navStep || 1);
+            const idx = navGroupOrder.indexOf(openNavGroup);
+            const nextIdx = (idx + step + navGroupOrder.length) % navGroupOrder.length;
+            openNavNest(navGroupOrder[nextIdx], true);
+          });
+        });
+
+        navNestPanel.querySelectorAll('[data-nest-leaf]').forEach(leafBtn => {
+          leafBtn.addEventListener('click', () => {
+            const label = leafBtn.dataset.nestLeaf;
+            setCategory(groupName);
+            closeNavNest();
+            $('#topbar-right')?.classList.remove('open');
+            $('#menu-toggle')?.setAttribute('aria-expanded', 'false');
+            notify(`${groupName}: ${label}`);
+          });
         });
       };
+
+      const closeNavNest = () => {
+        clearTimeout(hoverTimer);
+        clearTimeout(navOpenTimer);
+        clearTimeout(navCloseTimer);
+        if (!openNavGroup) return;
+        openNavGroup = null;
+        navNestDrawer?.classList.remove('open');
+        navNestDrawer?.setAttribute('aria-hidden', 'true');
+        navButtons.forEach(btn => {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      };
+
+      const openNavNest = (groupName, forceSwitch = false) => {
+        if (!navNestDrawer || !navNestPanel) return;
+
+        if (!forceSwitch && openNavGroup === groupName) {
+          closeNavNest();
+          return;
+        }
+
+        openNavGroup = groupName;
+        closeDropdown();
+        renderNavNestPanel(groupName);
+
+        navButtons.forEach(btn => {
+          const isMatch = btn.dataset.navGroup === groupName;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-expanded', String(isMatch));
+        });
+
+        navNestDrawer.classList.add('open');
+        navNestDrawer.setAttribute('aria-hidden', 'false');
+        navNestPanel.scrollTop = 0;
+
+        requestAnimationFrame(positionNavNest);
+      };
+
+      let navOpenTimer = null;
+      let navCloseTimer = null;
+      let hoveredOpenAt = 0;
+
+      const scheduleNavClose = () => {
+        clearTimeout(navCloseTimer);
+        navCloseTimer = setTimeout(() => {
+          closeNavNest();
+        }, 160);
+      };
+
+      navButtons.forEach(btn => {
+        const group = btn.dataset.navGroup;
+        if (!group) return;
+
+        btn.addEventListener('pointerenter', e => {
+          if (e.pointerType === 'touch') return;
+          clearTimeout(navCloseTimer);
+          clearTimeout(navOpenTimer);
+          const delay = openNavGroup ? 0 : 70;
+          navOpenTimer = setTimeout(() => {
+            if (openNavGroup !== group) {
+              hoveredOpenAt = performance.now();
+              openNavNest(group, true);
+            }
+          }, delay);
+        });
+
+        btn.addEventListener('pointerleave', e => {
+          if (e.pointerType === 'touch') return;
+          clearTimeout(navOpenTimer);
+          scheduleNavClose();
+        });
+
+        btn.addEventListener('click', () => {
+          clearTimeout(navOpenTimer);
+          clearTimeout(navCloseTimer);
+          if (openNavGroup === group && performance.now() - hoveredOpenAt < 450) {
+            return;
+          }
+          openNavNest(group);
+        });
+      });
+
+      navNestPanel?.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'touch') return;
+        clearTimeout(navCloseTimer);
+      });
+
+      navNestPanel?.addEventListener('pointerleave', e => {
+        if (e.pointerType === 'touch') return;
+        scheduleNavClose();
+      });
 
       const closeDropdown = () => {
         categoryMenu?.classList.remove('open');
         triggers.forEach(tr => tr.setAttribute('aria-expanded', 'false'));
         activeTrigger = null;
       };
-
-      // ==================== STRATEGIC DOCUMENTS TABLE MODAL ====================
-      if (sdTableBody) {
-        STRATEGIC_DOCUMENTS.forEach(doc => {
-          const tr = document.createElement('tr');
-          const tdNum = document.createElement('td');
-          const docBtn = document.createElement('button');
-          docBtn.type = 'button';
-          docBtn.className = 'sd-doc-btn';
-          docBtn.textContent = doc.number;
-          docBtn.addEventListener('click', () => notify(`Selected: ${doc.number}`));
-          tdNum.appendChild(docBtn);
-
-          const tdStatus = document.createElement('td');
-          tdStatus.textContent = doc.status;
-
-          const tdDate = document.createElement('td');
-          tdDate.textContent = doc.date;
-
-          const tdTitle = document.createElement('td');
-          tdTitle.textContent = doc.title;
-
-          const tdProp = document.createElement('td');
-          tdProp.textContent = doc.proponent;
-
-          tr.append(tdNum, tdStatus, tdDate, tdTitle, tdProp);
-          sdTableBody.appendChild(tr);
-        });
-      }
-
-      const openStrategicModal = () => {
-        sdBackdrop?.classList.add('open');
-        sdClose?.focus({ preventScroll: true });
-      };
-
-      const closeStrategicModal = () => {
-        sdBackdrop?.classList.remove('open');
-      };
-
-      sdClose?.addEventListener('click', closeStrategicModal);
-      sdBackdrop?.addEventListener('click', e => {
-        if (e.target === sdBackdrop) closeStrategicModal();
-      });
-
-      // ==================== CASCADING NAV MENU ENGINE ====================
-      const closeSubmenusInside = container => {
-        if (!container) return;
-        container.querySelectorAll('.nav-submenu.open').forEach(sub => {
-          sub.classList.remove('open', 'flip-left', 'align-right');
-          sub.style.top = '';
-        });
-        container.querySelectorAll('.nav-menu-item.sub-open').forEach(mi => {
-          mi.classList.remove('sub-open');
-          mi.querySelector(':scope > .nav-menu-link')?.setAttribute('aria-expanded', 'false');
-        });
-      };
-
-      const closeAllNavMenus = () => {
-        clearTimeout(hoverIntentTimer);
-        document.querySelectorAll('.nav-item').forEach(item => {
-          item.querySelector(':scope > .nav-btn[aria-haspopup="true"]')?.setAttribute('aria-expanded', 'false');
-          closeSubmenusInside(item);
-        });
-        openRootItem = null;
-      };
-
-      const positionSubmenu = (submenu, depth) => {
-        if (!submenu) return;
-        submenu.classList.remove('flip-left', 'align-right');
-        submenu.style.top = '';
-        if (window.innerWidth <= 860) return;
-
-        const pad = 12;
-        const rect = submenu.getBoundingClientRect();
-
-        if (depth === 1) {
-          if (rect.right > window.innerWidth - pad) {
-            submenu.classList.add('align-right');
-          }
-        } else {
-          if (rect.right > window.innerWidth - pad) {
-            submenu.classList.add('flip-left');
-          }
-          // Shift upward if a tall submenu extends past the bottom of the viewport
-          const updatedRect = submenu.getBoundingClientRect();
-          if (updatedRect.bottom > window.innerHeight - pad) {
-            const overflow = updatedRect.bottom - (window.innerHeight - pad);
-            const maxShift = Math.max(0, updatedRect.top - 100);
-            const shift = Math.min(overflow, maxShift);
-            if (shift > 0) {
-              submenu.style.top = `${-7 - shift}px`;
-            }
-          }
-        }
-      };
-
-      const openMenuItemBranch = (menuItem, depth) => {
-        const parentList = menuItem.parentElement;
-        if (parentList) {
-          [...parentList.children].forEach(sibling => {
-            if (sibling !== menuItem && sibling.classList.contains('nav-menu-item')) {
-              sibling.classList.remove('sub-open');
-              sibling.querySelector(':scope > .nav-menu-link')?.setAttribute('aria-expanded', 'false');
-              closeSubmenusInside(sibling);
-            }
-          });
-        }
-
-        const childSubmenu = menuItem.querySelector(':scope > .nav-submenu');
-        if (!childSubmenu) return;
-
-        menuItem.classList.add('sub-open');
-        menuItem.querySelector(':scope > .nav-menu-link')?.setAttribute('aria-expanded', 'true');
-        childSubmenu.classList.add('open');
-        positionSubmenu(childSubmenu, depth + 1);
-      };
-
-      const buildSubmenu = (items, depth, trail) => {
-        const ul = document.createElement('ul');
-        ul.className = 'nav-submenu';
-        ul.setAttribute('role', 'menu');
-        ul.dataset.depth = String(depth);
-
-        items.forEach(item => {
-          const li = document.createElement('li');
-          li.className = 'nav-menu-item';
-          li.setAttribute('role', 'none');
-
-          const hasChildren = Array.isArray(item.children) && item.children.length > 0;
-          const nextTrail = [...trail, item.label];
-
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'nav-menu-link';
-          btn.setAttribute('role', 'menuitem');
-          btn.textContent = item.label;
-
-          if (hasChildren) {
-            btn.setAttribute('aria-haspopup', 'true');
-            btn.setAttribute('aria-expanded', 'false');
-            btn.insertAdjacentHTML(
-              'beforeend',
-              '<svg class="nav-sub-arrow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>'
-            );
-          }
-
-          li.appendChild(btn);
-
-          if (hasChildren) {
-            const childMenu = buildSubmenu(item.children, depth + 1, nextTrail);
-            li.appendChild(childMenu);
-          }
-
-          // Hover behavior on desktop (>860px): opens sub-level to the right with smooth diagonal intent
-          li.addEventListener('mouseenter', () => {
-            if (window.innerWidth <= 860) return;
-            clearTimeout(hoverIntentTimer);
-
-            const siblingHasOpen = [...ul.children].some(
-              sib => sib !== li && sib.classList.contains('sub-open')
-            );
-
-            if (hasChildren) {
-              if (siblingHasOpen) {
-                hoverIntentTimer = setTimeout(() => openMenuItemBranch(li, depth), 95);
-              } else {
-                openMenuItemBranch(li, depth);
-              }
-            } else if (siblingHasOpen) {
-              hoverIntentTimer = setTimeout(() => {
-                [...ul.children].forEach(sib => {
-                  sib.classList.remove('sub-open');
-                  sib.querySelector(':scope > .nav-menu-link')?.setAttribute('aria-expanded', 'false');
-                  closeSubmenusInside(sib);
-                });
-              }, 95);
-            }
-          });
-
-          // Click behavior: expand submenu if it has children, or select leaf item
-          btn.addEventListener('click', e => {
-            e.stopPropagation();
-            clearTimeout(hoverIntentTimer);
-
-            if (hasChildren) {
-              if (window.innerWidth <= 860 && li.classList.contains('sub-open')) {
-                li.classList.remove('sub-open');
-                btn.setAttribute('aria-expanded', 'false');
-                closeSubmenusInside(li);
-              } else {
-                openMenuItemBranch(li, depth);
-              }
-            } else {
-              const rootGroup = nextTrail[0];
-              const rootBtn = primaryNavList?.querySelector(`.nav-btn[data-group-jump="${rootGroup}"]`);
-              setActiveTopNav(rootBtn);
-              setCategory(rootGroup);
-              notify(nextTrail.join(' > '));
-              closeAllNavMenus();
-              $('#topbar-right')?.classList.remove('open');
-              $('#menu-toggle')?.setAttribute('aria-expanded', 'false');
-            }
-          });
-
-          // Keyboard navigation inside cascading menu
-          btn.addEventListener('keydown', e => {
-            const siblings = [...ul.querySelectorAll(':scope > .nav-menu-item > .nav-menu-link')];
-            const idx = siblings.indexOf(btn);
-
-            if (e.key === 'ArrowDown') {
-              e.preventDefault();
-              siblings[(idx + 1) % siblings.length]?.focus();
-            } else if (e.key === 'ArrowUp') {
-              e.preventDefault();
-              siblings[(idx - 1 + siblings.length) % siblings.length]?.focus();
-            } else if (e.key === 'ArrowRight' && hasChildren) {
-              e.preventDefault();
-              openMenuItemBranch(li, depth);
-              li.querySelector(':scope > .nav-submenu > .nav-menu-item > .nav-menu-link')?.focus();
-            } else if (e.key === 'ArrowLeft') {
-              e.preventDefault();
-              if (depth > 1) {
-                const parentItem = ul.closest('.nav-menu-item');
-                if (parentItem) {
-                  parentItem.classList.remove('sub-open');
-                  closeSubmenusInside(parentItem);
-                  const parentBtn = parentItem.querySelector(':scope > .nav-menu-link');
-                  parentBtn?.setAttribute('aria-expanded', 'false');
-                  parentBtn?.focus();
-                }
-              } else {
-                const rootNavItem = ul.closest('.nav-item');
-                const rootBtn = rootNavItem?.querySelector(':scope > .nav-btn');
-                closeAllNavMenus();
-                rootBtn?.focus();
-              }
-            } else if (e.key === 'Escape') {
-              e.preventDefault();
-              const rootNavItem = ul.closest('.nav-item');
-              const rootBtn = rootNavItem?.querySelector(':scope > .nav-btn');
-              closeAllNavMenus();
-              rootBtn?.focus();
-            }
-          });
-
-          ul.appendChild(li);
-        });
-
-        return ul;
-      };
-
-      // Initialize cascading menus for each top-level nav button
-      document.querySelectorAll('#primary-nav-list > .nav-item').forEach(navItem => {
-        const navBtn = navItem.querySelector(':scope > .nav-btn');
-        const group = navBtn?.dataset.groupJump;
-        const items = NAV_MENU_DATA[group];
-
-        if (navBtn && items?.length) {
-          const level1Menu = buildSubmenu(items, 1, [group]);
-          navItem.appendChild(level1Menu);
-
-          navBtn.addEventListener('click', e => {
-            e.stopPropagation();
-            closeDropdown();
-            closeStrategicModal();
-
-            const wasOpen = openRootItem === navItem && level1Menu.classList.contains('open');
-            closeAllNavMenus();
-
-            if (!wasOpen) {
-              openRootItem = navItem;
-              setActiveTopNav(navBtn);
-              setCategory(group);
-              navBtn.setAttribute('aria-expanded', 'true');
-              level1Menu.classList.add('open');
-              positionSubmenu(level1Menu, 1);
-            }
-          });
-
-          navBtn.addEventListener('keydown', e => {
-            if (e.key === 'ArrowDown') {
-              e.preventDefault();
-              closeDropdown();
-              closeStrategicModal();
-              closeAllNavMenus();
-              openRootItem = navItem;
-              setActiveTopNav(navBtn);
-              navBtn.setAttribute('aria-expanded', 'true');
-              level1Menu.classList.add('open');
-              positionSubmenu(level1Menu, 1);
-              level1Menu.querySelector(':scope > .nav-menu-item > .nav-menu-link')?.focus();
-            }
-          });
-        } else if (navBtn && group === 'Strategic Documents') {
-          navBtn.addEventListener('click', e => {
-            e.stopPropagation();
-            closeDropdown();
-            closeAllNavMenus();
-            setActiveTopNav(navBtn);
-            setCategory('Strategic Documents');
-            openStrategicModal();
-            $('#topbar-right')?.classList.remove('open');
-            $('#menu-toggle')?.setAttribute('aria-expanded', 'false');
-          });
-        }
-      });
 
       const positionDropdownForTrigger = trigger => {
         if (!categoryMenu || !searchModule || !trigger) return;
@@ -2200,7 +3218,6 @@
       const dockSearchToNav = dock => {
         if (!searchModule || !mainSlot || !compactSlot || dock === isDocked) return;
 
-        // Preserve focus & cursor if the user is typing while scrolling
         const activeEl = document.activeElement;
         const preserveFocus = searchModule.contains(activeEl);
         const selStart = preserveFocus && 'selectionStart' in activeEl ? activeEl.selectionStart : null;
@@ -2210,11 +3227,13 @@
         closeDropdown();
 
         if (dock) {
+          mainSlot.style.minHeight = `${mainSlot.offsetHeight}px`;
           compactSlot.appendChild(searchModule);
           compactSlot.classList.add('visible');
           compactSlot.setAttribute('aria-hidden', 'false');
         } else {
           mainSlot.appendChild(searchModule);
+          mainSlot.style.minHeight = '';
           compactSlot.classList.remove('visible');
           compactSlot.setAttribute('aria-hidden', 'true');
         }
@@ -2225,20 +3244,24 @@
             activeEl.setSelectionRange(selStart, selEnd);
           }
         }
+
+        requestAnimationFrame(positionNavNest);
       };
 
       const updateScrollDock = () => {
-        // Don't dock inside the collapsed mobile drawer at <= 860px
         if (window.innerWidth <= 860) {
           dockSearchToNav(false);
           return;
         }
 
-        // Hysteresis avoids flicker near the threshold
-        const y = window.scrollY;
-        if (!isDocked && y > 100) {
+        if (!mainSlot || !topbar) return;
+
+        const headerBottom = topbar.getBoundingClientRect().bottom;
+        const slotBottom = mainSlot.getBoundingClientRect().bottom;
+
+        if (!isDocked && slotBottom <= headerBottom) {
           dockSearchToNav(true);
-        } else if (isDocked && y < 60) {
+        } else if (isDocked && slotBottom > headerBottom + 16) {
           dockSearchToNav(false);
         }
       };
@@ -2246,9 +3269,9 @@
       triggers.forEach(trigger => {
         trigger.addEventListener('click', e => {
           e.stopPropagation();
-          closeAllNavMenus();
           const alreadyOpen = activeTrigger === trigger && categoryMenu?.classList.contains('open');
           closeDropdown();
+          closeNavNest();
           if (!alreadyOpen && categoryMenu) {
             positionDropdownForTrigger(trigger);
             categoryMenu.classList.add('open');
@@ -2271,16 +3294,19 @@
         if (!categoryMenu?.contains(e.target) && !triggers.some(tr => tr.contains(e.target))) {
           closeDropdown();
         }
-        if (!primaryNavList?.contains(e.target)) {
-          closeAllNavMenus();
+        if (openNavGroup && topbar && !topbar.contains(e.target)) {
+          closeNavNest();
         }
       });
 
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
           closeDropdown();
-          closeAllNavMenus();
-          closeStrategicModal();
+          if (openNavGroup) {
+            const returnBtn = navButtons.find(b => b.dataset.navGroup === openNavGroup);
+            closeNavNest();
+            returnBtn?.focus();
+          }
         }
       });
 
@@ -2327,9 +3353,31 @@
       $('#brand-reset')?.addEventListener('click', () => {
         if (inputStandard) inputStandard.value = '';
         if (inputAsk) inputAsk.value = '';
-        setActiveTopNav(null);
-        closeAllNavMenus();
-        closeStrategicModal();
+        closeNavNest();
+        setCategory('All Categories');
+      });
+
+      homeBtn?.addEventListener('click', () => {
+        closeNavNest();
+        closeDropdown();
+        $('#topbar-right')?.classList.remove('open');
+        $('#menu-toggle')?.setAttribute('aria-expanded', 'false');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        notify('Returned to top');
+      });
+
+      document.querySelectorAll('.highlight-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const label = card.dataset.highlight;
+          if (label === 'Hip-Pocket Pubs') {
+            const hpSection = document.getElementById('hip-pocket-section');
+            if (hpSection) {
+              hpSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            return;
+          }
+          if (label) notify(`Opening ${label}`);
+        });
       });
 
       document.querySelectorAll('[data-util]').forEach(link => {
@@ -2342,20 +3390,642 @@
       $('#menu-toggle')?.addEventListener('click', e => {
         const open = $('#topbar-right').classList.toggle('open');
         e.currentTarget.setAttribute('aria-expanded', String(open));
-        if (!open) closeAllNavMenus();
+        if (!open) closeNavNest();
       });
 
       window.addEventListener('scroll', updateScrollDock, { passive: true });
       window.addEventListener('resize', () => {
         updateScrollDock();
+        positionNavNest();
         if (activeTrigger && categoryMenu?.classList.contains('open')) {
           positionDropdownForTrigger(activeTrigger);
         }
-        document.querySelectorAll('.nav-submenu.open').forEach(sub => {
-          positionSubmenu(sub, Number(sub.dataset.depth || 1));
-        });
       }, { passive: true });
+      compactSlot?.addEventListener('transitionend', positionNavNest);
       updateScrollDock();
+
+      /* ==================== HIP-POCKET PUBS MULTI-VIEW SYSTEM ==================== */
+      const hpTopics = {
+        admin: {
+          id: 'admin',
+          title: 'Administrative Publications',
+          columns: ['Publication', 'Core Purpose & Function', 'Usability', 'Common Examples'],
+          rows: [
+            {
+              code: 'AR',
+              name: '(Army Regulation)',
+              purpose: 'Establishes mandatory policies, command structures, and legal rules across the force.',
+              usability: '<strong>All Ranks</strong><br>(Heavy emphasis on Leaders &amp; HR staff)',
+              examples: ['AR 600-20 (Command Policy)', 'AR 670-1 (Uniform Appearance)']
+            },
+            {
+              code: 'DA PAM',
+              name: '(Department of the Army Pamphlet)',
+              purpose: 'Provides highly detailed, practical "how-to" step-by-step procedures to execute an Army Regulation.',
+              usability: '<strong>NCOs &amp; Officers</strong><br>(Executing daily unit metrics/reports)',
+              examples: ['DA PAM 623-3 (Evaluation Reporting System Procedures)']
+            },
+            {
+              code: 'AGO',
+              name: '(Army General Orders)',
+              purpose: 'Formally announces high-level executive actions, unit awards, activations, or major organizational changes.',
+              usability: '<strong>Commanders &amp; Strategic Leaders</strong><br>(LTC to GEN)',
+              examples: ['Unit lineage updates and official organizational restructuring']
+            },
+            {
+              code: 'ALARACT',
+              name: '(All Army Activities)',
+              purpose: 'Broadcasts urgent, time-sensitive policy updates globally to the entire force immediately.',
+              usability: '<strong>Commanders, 1SGs, &amp; S1/G1 Personnel</strong>',
+              examples: ['Immediate, temporary uniform or administrative changes']
+            }
+          ]
+        },
+        'da-dd': {
+          id: 'da-dd',
+          title: 'DA vs DD Forms',
+          subtitle: 'What’s the difference?',
+          daTitle: 'DA Forms',
+          daSub: '(Department of the Army)',
+          ddTitle: 'DD Forms',
+          ddSub: '(Department of Defense)',
+          rows: [
+            {
+              label: 'Acronym',
+              da: '<strong>DA Forms</strong><span class="hp-compare-col-sub">(Department of the Army)</span>',
+              dd: '<strong>DD Forms</strong><span class="hp-compare-col-sub">(Department of Defense)</span>'
+            },
+            {
+              label: 'Core Purpose & Function',
+              da: 'Standardizes workflows, actions, requests, and record-keeping exclusively for <em>Army</em> use.',
+              dd: 'Standardizes data systems and functions across <strong>all</strong> military branches for <strong>joint</strong> interoperability.'
+            },
+            {
+              label: 'Usability',
+              da: '<strong>All Ranks</strong> (Driven by NCOs and Officers for personnel actions)',
+              dd: '<strong>All Military Branches</strong> (Personnel, contractors, and veterans)'
+            },
+            {
+              label: 'Common Examples',
+              da: 'DA Form 31 (Leave Request)<br>DA Form 4856 (Developmental Counseling)',
+              dd: 'DD Form 214 (Discharge Certificate)<br>DD Form 2977 (Deliberate Risk Assessment)'
+            }
+          ]
+        },
+        doctrinal: {
+          id: 'doctrinal',
+          title: 'Doctrinal & Training Publications',
+          columns: ['Publication', 'Core Purpose & Function', 'Usability', 'Common Examples'],
+          rows: [
+            {
+              code: 'ADP',
+              name: '(Army Doctrine Publication)',
+              purpose: 'Details the bedrock, fundamental principles and core operational philosophy.',
+              usability: '<strong>Senior NCOs &amp; Officers</strong><br>(SFC to GEN)',
+              examples: ['ADP 6-22 (Army Leadership)', 'ADP 3-0 (Operations)']
+            },
+            {
+              code: 'FM',
+              name: '(Field Manual)',
+              purpose: 'Focuses on core tactical principles, strategies, and operational frameworks used by units to fight.',
+              usability: '<strong>Field-Grade Officers &amp; Platoon Sergeants</strong>',
+              examples: ['FM 3-21.8 (Infantry Platoon/Squad)', 'FM 3-0 (Operations)']
+            },
+            {
+              code: 'ATP',
+              name: '(Army Techniques Publication)',
+              purpose: 'Provide hyper-specific techniques, checklists, and low-level task execution instructions.',
+              usability: '<strong>Junior Officers &amp; Squad/Platoon NCOs</strong>',
+              examples: ['Small-unit tactical maneuvers and checklists']
+            },
+            {
+              code: 'TC',
+              name: '(Training Circular)',
+              purpose: 'Details standardized individual and collective training methods and qualification tables.',
+              usability: '<strong>Squad Leaders, Platoon Sergeants, &amp; Range Staff</strong>',
+              examples: ['TC 3-22.9 (Rifle and Carbine Marksmanship)']
+            },
+            {
+              code: 'STP',
+              name: '(Soldier Training Publication)',
+              purpose: 'Outlines individual Military Occupational Specialty (MOS) proficiency standards.',
+              usability: '<strong>Junior Enlisted</strong><br>(PVT to SPC)',
+              examples: ['Soldier’s Manual of Common Tasks (SMCT)']
+            },
+            {
+              code: 'TM',
+              name: '(Technical Manual)',
+              purpose: 'Exhaustive operation, operator maintenance, troubleshooting, and parts guides for equipment.',
+              usability: '<strong>Gear Operators &amp; Maintenance Technicians</strong>',
+              examples: ['TM 9-1005-319-10 (Operator’s Manual for M4 Carbine)']
+            }
+          ]
+        },
+        acronyms: {
+          id: 'acronyms',
+          title: 'Acronym Soup: Army Edition',
+          columns: ['Acronym', 'Core Purpose & Function', 'Usability', 'Common Examples'],
+          rows: [
+            {
+              code: 'APD',
+              name: '(Army Publishing Directorate)',
+              purpose: 'Central Army agency responsible for managing, publishing, and distributing official publications and forms.',
+              usability: '<strong>All Ranks &amp; DoD Civilians</strong><br>(Force-wide official reference source)',
+              examples: ['armypubs.army.mil', 'A.S.K Documentation Search']
+            },
+            {
+              code: 'HQDA',
+              name: '(Headquarters, Department of the Army)',
+              purpose: 'Senior executive headquarters establishing Army-wide policy, directives, and publication proponents.',
+              usability: '<strong>Staff Agencies &amp; Proponents</strong><br>(Pentagon &amp; ACOM policy authors)',
+              examples: ['HQDA EXORDs', 'HQDA G-1 / G-3/5/7 Policy Memos']
+            },
+            {
+              code: 'DA / DD',
+              name: '(Dept. of the Army / Dept. of Defense)',
+              purpose: 'Distinguishes Army-specific publications and forms (DA) from joint, multi-branch standards (DD).',
+              usability: '<strong>All Ranks &amp; Joint Personnel</strong><br>(Daily administrative &amp; joint ops)',
+              examples: ['DA Form 4856 (Counseling)', 'DD Form 214 (Discharge)']
+            },
+            {
+              code: 'SMCT',
+              name: '(Soldier’s Manual of Common Tasks)',
+              purpose: 'Standardizes core warrior tasks, battle drills, and MOS skill-level proficiency requirements.',
+              usability: '<strong>Junior Enlisted &amp; NCOs</strong><br>(Skill Level 1–4 training)',
+              examples: ['STP 21-1-SMCT (Skill Level 1)', 'STP 21-24-SMCT']
+            }
+          ]
+        }
+      };
+
+      const hpOrder = ['admin', 'da-dd', 'doctrinal', 'acronyms'];
+      const hpStage = $('#hp-view-stage');
+      const hpViewButtons = [...document.querySelectorAll('.hp-view-btn')];
+
+      let currentView = 'bento';
+      const bentoFlipped = {
+        doctrinal: false,
+        admin: false,
+        acronyms: false,
+        'da-dd': false
+      };
+      const viewTopicState = {
+        pill: 'admin',
+        reader: 'admin',
+        rolodex: 'admin',
+        folder: 'admin'
+      };
+      let rolodexWheelLockUntil = 0;
+
+      const renderStandardTable = (topic, extraClass = '') => {
+        return `
+          <div class="hp-data-table-scroll">
+            <table class="hp-data-table ${extraClass}">
+              <thead>
+                <tr>
+                  ${topic.columns.map(col => `<th>${col}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${topic.rows.map(row => `
+                  <tr>
+                    <td>
+                      <span class="hp-pub-code">${row.code}</span>
+                      <span class="hp-pub-name">${row.name}</span>
+                    </td>
+                    <td>${row.purpose}</td>
+                    <td>${row.usability}</td>
+                    <td>
+                      <ul class="hp-examples-list">
+                        ${row.examples.map(ex => `<li>${ex}</li>`).join('')}
+                      </ul>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      };
+
+      const renderCompareChart = topic => {
+        const rows = topic.rows.slice(1);
+        return `
+          <div class="hp-data-table-scroll">
+            <table class="hp-compare-chart">
+              <thead>
+                <tr>
+                  <th>${topic.daTitle}:<span class="hp-compare-col-sub">${topic.daSub.replace(/[()]/g, '')}</span></th>
+                  <th>${topic.ddTitle}:<span class="hp-compare-col-sub">${topic.ddSub.replace(/[()]/g, '')}</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `
+                  <tr>
+                    <td>${r.da}</td>
+                    <td>${r.dd}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      };
+
+      const renderAcronymCta = () => {
+        return `
+          <div class="hp-bento-cta">
+            <p>Lost in Army abbreviations and military acronyms? Browse the complete official Abbreviations, Brevity Codes, and Acronyms directory on APD.</p>
+            <a
+              href="https://armypubs.army.mil/ABCA/ShowAllABCAIndex.aspx"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hp-bento-cta-link"
+            >
+              Open Official APD ABCA Index &rarr;
+            </a>
+          </div>
+        `;
+      };
+
+      const renderTopicContent = topicId => {
+        const topic = hpTopics[topicId];
+        if (!topic) return '';
+        if (topicId === 'acronyms') return renderAcronymCta();
+        return topicId === 'da-dd' ? renderCompareChart(topic) : renderStandardTable(topic);
+      };
+
+      const renderBentoCardBack = topicId => {
+        const topic = hpTopics[topicId];
+        if (!topic) return '';
+
+        if (topicId === 'acronyms') {
+          return renderAcronymCta();
+        }
+
+        if (topicId === 'da-dd') {
+          return `<div class="hp-bento-table-wrap">${renderCompareChart(topic)}</div>`;
+        }
+
+        return `
+          <div class="hp-bento-table-wrap">
+            <table class="hp-bento-table">
+              <thead>
+                <tr>
+                  ${topic.columns.map(col => `<th>${col}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${topic.rows.map(row => `
+                  <tr>
+                    <td>
+                      <span class="hp-pub-code">${row.code}</span>
+                      <span class="hp-pub-name">${row.name}</span>
+                    </td>
+                    <td>${row.purpose}</td>
+                    <td>${row.usability}</td>
+                    <td>
+                      <ul class="hp-examples-list">
+                        ${row.examples.map(ex => `<li>${ex}</li>`).join('')}
+                      </ul>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      };
+
+      const renderBentoView = () => {
+        const bentoCards = [
+          { id: 'doctrinal', cls: 'hp-bento-card--doctrinal' },
+          { id: 'admin', cls: 'hp-bento-card--admin' },
+          { id: 'acronyms', cls: 'hp-bento-card--acronyms' },
+          { id: 'da-dd', cls: 'hp-bento-card--dadd' }
+        ];
+
+        return `
+          <div class="hp-bento-grid">
+            ${bentoCards.map(item => {
+              const topic = hpTopics[item.id];
+              const isFlipped = Boolean(bentoFlipped[item.id]);
+              return `
+                <div
+                  class="hp-bento-card ${item.cls} ${isFlipped ? 'flipped' : ''}"
+                  data-bento-flip="${item.id}"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="${isFlipped}"
+                  aria-label="${topic.title}. Click to flip card."
+                >
+                  <div class="hp-bento-inner">
+                    <div class="hp-bento-face hp-bento-face--front">
+                      <div class="hp-bento-title">${topic.title}</div>
+                      <span class="hp-bento-hint">Click card to flip</span>
+                    </div>
+
+                    <div class="hp-bento-face hp-bento-face--back">
+                      <div class="hp-bento-title">${topic.title}</div>
+                      ${renderBentoCardBack(item.id)}
+                      <span class="hp-bento-flip-back">Click card to flip back</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      };
+
+      const renderPillView = () => {
+        const activeId = viewTopicState.pill;
+        return `
+          <div class="hp-pill-wrap">
+            <div class="hp-pill-nav" role="tablist" aria-label="Pill View Topics">
+              ${hpOrder.map(id => {
+                const t = hpTopics[id];
+                const isActive = id === activeId;
+                return `
+                  <button type="button" class="hp-pill-btn ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}" data-hp-topic="${id}">
+                    ${t.title}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="hp-pill-panel">
+              ${renderTopicContent(activeId)}
+            </div>
+          </div>
+        `;
+      };
+
+      const renderReaderView = () => {
+        const activeId = viewTopicState.reader;
+        return `
+          <div class="hp-reader-layout">
+            <div class="hp-reader-sidebar" role="tablist" aria-orientation="vertical" aria-label="Reader View Topics">
+              ${hpOrder.map(id => {
+                const t = hpTopics[id];
+                const isActive = id === activeId;
+                return `
+                  <button type="button" class="hp-reader-tab ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}" data-hp-topic="${id}">
+                    ${t.title}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="hp-reader-panel">
+              ${renderTopicContent(activeId)}
+            </div>
+          </div>
+        `;
+      };
+
+      const getRolodexPos = (idx, activeIdx, total) => {
+        if (idx === activeIdx) return 'active';
+        if (idx === (activeIdx - 1 + total) % total) return 'prev';
+        if (idx === (activeIdx + 1) % total) return 'next';
+        return 'back';
+      };
+
+      const updateRolodexPositions = () => {
+        const deck = hpStage?.querySelector('.hp-rolodex-deck');
+        if (!deck) return;
+        const activeIdx = hpOrder.indexOf(viewTopicState.rolodex);
+        const cards = [...deck.querySelectorAll('.hp-rolodex-card')];
+        cards.forEach(card => {
+          const idx = hpOrder.indexOf(card.dataset.rolodexId);
+          const pos = getRolodexPos(idx, activeIdx, hpOrder.length);
+          card.setAttribute('data-pos', pos);
+          card.setAttribute('aria-hidden', pos === 'back' ? 'true' : 'false');
+        });
+        hpStage.querySelectorAll('.hp-rolodex-dot').forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === activeIdx);
+        });
+      };
+
+      const stepRolodex = step => {
+        const idx = hpOrder.indexOf(viewTopicState.rolodex);
+        const nextIdx = (idx + step + hpOrder.length) % hpOrder.length;
+        viewTopicState.rolodex = hpOrder[nextIdx];
+        updateRolodexPositions();
+      };
+
+      const renderRolodexView = () => {
+        const activeIdx = hpOrder.indexOf(viewTopicState.rolodex);
+        return `
+          <div class="hp-rolodex-wrap">
+            <div class="hp-rolodex-deck" tabindex="0" aria-label="Vertical Rolodex Carousel — use mouse wheel or arrow keys to scroll">
+              ${hpOrder.map((id, idx) => {
+                const pos = getRolodexPos(idx, activeIdx, hpOrder.length);
+                return `
+                  <div
+                    class="hp-rolodex-card"
+                    data-rolodex-id="${id}"
+                    data-pos="${pos}"
+                    aria-hidden="${pos === 'back'}"
+                  >
+                    <div class="hp-rolodex-head">${hpTopics[id].title}</div>
+                    <div class="hp-rolodex-body">
+                      ${renderTopicContent(id)}
+                    </div>
+                    <div class="hp-rolodex-foot">${hpTopics[id].title}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="hp-rolodex-controls">
+              <button type="button" class="hp-rolodex-nav-btn" data-rolodex-step="-1">&uarr; Previous</button>
+              <div class="hp-rolodex-dots" aria-label="Rolodex vertical card indicator">
+                ${hpOrder.map((id, idx) => `
+                  <button
+                    type="button"
+                    class="hp-rolodex-dot ${idx === activeIdx ? 'active' : ''}"
+                    data-rolodex-jump="${id}"
+                    aria-label="Show ${hpTopics[id].title}"
+                  ></button>
+                `).join('')}
+              </div>
+              <button type="button" class="hp-rolodex-nav-btn" data-rolodex-step="1">Next &darr;</button>
+            </div>
+            <span class="hp-rolodex-scroll-hint">Scroll up or down with your mouse wheel over the deck, or click a peeking card</span>
+          </div>
+        `;
+      };
+
+      const renderFolderContent = topicId => {
+        const topic = hpTopics[topicId];
+        if (!topic) return '';
+
+        if (topicId === 'acronyms') {
+          return `<div class="hp-folder-pad">${renderAcronymCta()}</div>`;
+        }
+
+        if (topicId === 'da-dd') {
+          return `<div class="hp-folder-pad">${renderCompareChart(topic)}</div>`;
+        }
+
+        return `
+          <div class="hp-data-table-scroll">
+            <table class="hp-folder-vtable">
+              <thead>
+                <tr>
+                  ${topic.columns.map(col => `<th>${col}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${topic.rows.map(row => `
+                  <tr>
+                    <td>
+                      <span class="hp-pub-code">${row.code}</span>
+                      <span class="hp-pub-name">${row.name}</span>
+                    </td>
+                    <td>${row.purpose}</td>
+                    <td>${row.usability}</td>
+                    <td>
+                      <ul class="hp-examples-list">
+                        ${row.examples.map(ex => `<li>${ex}</li>`).join('')}
+                      </ul>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      };
+
+      const renderFolderView = () => {
+        const activeId = viewTopicState.folder;
+        const isFirst = activeId === hpOrder[0];
+
+        return `
+          <div class="hp-folder-wrap">
+            <div class="hp-folder-tabs" role="tablist" aria-label="Folder View Tabs">
+              ${hpOrder.map(id => {
+                const t = hpTopics[id];
+                const isActive = id === activeId;
+                return `
+                  <button type="button" class="hp-folder-tab ${isActive ? 'active' : ''}" role="tab" aria-selected="${isActive}" data-hp-topic="${id}">
+                    ${t.title}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="hp-folder-body ${isFirst ? '' : 'hp-folder-body--tab-not-first'}">
+              ${renderFolderContent(activeId)}
+            </div>
+          </div>
+        `;
+      };
+
+      const renderHipPocketStage = () => {
+        if (!hpStage) return;
+
+        if (currentView === 'bento') hpStage.innerHTML = renderBentoView();
+        else if (currentView === 'pill') hpStage.innerHTML = renderPillView();
+        else if (currentView === 'reader') hpStage.innerHTML = renderReaderView();
+        else if (currentView === 'rolodex') hpStage.innerHTML = renderRolodexView();
+        else if (currentView === 'folder') hpStage.innerHTML = renderFolderView();
+
+        hpStage.querySelectorAll('[data-bento-flip]').forEach(card => {
+          const toggleFlip = () => {
+            const id = card.dataset.bentoFlip;
+            if (!id) return;
+            bentoFlipped[id] = !bentoFlipped[id];
+            card.classList.toggle('flipped', bentoFlipped[id]);
+            card.setAttribute('aria-pressed', String(bentoFlipped[id]));
+          };
+
+          card.addEventListener('click', toggleFlip);
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleFlip();
+            }
+          });
+        });
+
+        hpStage.querySelectorAll('.hp-bento-cta-link').forEach(link => {
+          link.addEventListener('click', e => e.stopPropagation());
+          link.addEventListener('keydown', e => e.stopPropagation());
+        });
+
+        hpStage.querySelectorAll('[data-hp-topic]').forEach(el => {
+          el.addEventListener('click', () => {
+            const topicId = el.dataset.hpTopic;
+            if (!topicId) return;
+            viewTopicState[currentView] = topicId;
+            renderHipPocketStage();
+          });
+        });
+
+        const rolodexDeck = hpStage.querySelector('.hp-rolodex-deck');
+        if (rolodexDeck) {
+          rolodexDeck.addEventListener('wheel', e => {
+            if (Math.abs(e.deltaY) < 4) return;
+            e.preventDefault();
+            const now = performance.now();
+            if (now < rolodexWheelLockUntil) return;
+            rolodexWheelLockUntil = now + 260;
+            stepRolodex(e.deltaY > 0 ? 1 : -1);
+          }, { passive: false });
+
+          rolodexDeck.addEventListener('keydown', e => {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              stepRolodex(1);
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              stepRolodex(-1);
+            }
+          });
+
+          rolodexDeck.querySelectorAll('.hp-rolodex-card').forEach(card => {
+            card.addEventListener('click', () => {
+              const pos = card.getAttribute('data-pos');
+              if (pos === 'prev') stepRolodex(-1);
+              else if (pos === 'next') stepRolodex(1);
+            });
+          });
+        }
+
+        hpStage.querySelectorAll('[data-rolodex-step]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            stepRolodex(Number(btn.dataset.rolodexStep || 1));
+          });
+        });
+
+        hpStage.querySelectorAll('[data-rolodex-jump]').forEach(dot => {
+          dot.addEventListener('click', () => {
+            const id = dot.dataset.rolodexJump;
+            if (!id) return;
+            viewTopicState.rolodex = id;
+            updateRolodexPositions();
+          });
+        });
+      };
+
+      hpViewButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const view = btn.dataset.hpView;
+          if (!view || view === currentView) return;
+          currentView = view;
+          hpViewButtons.forEach(b => {
+            const match = b === btn;
+            b.classList.toggle('active', match);
+            b.setAttribute('aria-selected', String(match));
+          });
+          renderHipPocketStage();
+        });
+      });
+
+      renderHipPocketStage();
     })();
   </script>
 
