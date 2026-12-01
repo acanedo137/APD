@@ -27,7 +27,7 @@ This archive contains interactive HTML prototypes and visual theme explorations 
 * **Theme Testing A** — Multi-theme switcher (6 Dark Themes, 3 Light Themes, Default) paired with a hoverable expanded horizontal mega-menu navigation layout. 
 * **Theme Testing B** — Multi-theme switcher paired with a hoverable compact, drill-down dropdown navigation menu. 
 > [!NOTE]
->*(Note: Only HQDA Forms is responsive).*
+>*Please note: Only HQDA Forms is responsive.*
 
 ### Document & Form Tools
 * **Multifunction Viewer** — Unified workspace combining a publication browser, Web Viewer, local PDF Reader, and an interactive HTML Form Filler (featuring a sample DA Form 5500 with JSON/CSV import, export, and print controls).
