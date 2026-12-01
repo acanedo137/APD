@@ -32,6 +32,15 @@
       --theme-muted: #a3a3a3;
       --theme-accent: #FFCC01;
 
+      /* Pill & Panel Colors */
+      --hp-pill-bg: #2E2D22;
+      --hp-pill-text: var(--army-gold);
+      --hp-pill-panel-bg: #2E2D22;
+      --hp-pill-panel-text: var(--army-white);
+      --hp-pill-item-bg: rgba(255, 255, 255, 0.04);
+      --hp-pill-item-hover: rgba(255, 204, 1, 0.08);
+      --hp-pill-item-border: rgba(191, 187, 166, 0.22);
+
       /* Banner, Search & Footer Colors */
       --hp1-banner-bg: #000000;
       --hp1-yellow: #fce373;
@@ -55,6 +64,14 @@
       --pill-bg: #e4e4e6;
       --pill-border: #a3a3a3;
       --pill-hover-bg: #ffffff;
+
+      --hp-pill-bg: var(--army-gray-02);
+      --hp-pill-text: #000000;
+      --hp-pill-panel-bg: var(--army-gray-02);
+      --hp-pill-panel-text: #000000;
+      --hp-pill-item-bg: rgba(255, 255, 255, 0.45);
+      --hp-pill-item-hover: rgba(255, 204, 1, 0.22);
+      --hp-pill-item-border: rgba(0, 0, 0, 0.16);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -65,9 +82,11 @@
       flex-direction: column;
       background-color: var(--theme-bg);
       color: var(--theme-text);
-      font-family: 'G.I.', Arial, sans-serif;      font-size: 16px;
+      font-family: 'G.I.', Arial, sans-serif;
+      font-size: 16px;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 220ms ease, color 220ms ease;
     }
 
     button, input, select { font: inherit; letter-spacing: 0; }
@@ -127,7 +146,7 @@
       color: #fef08a;
     }
 
-    /* 2. Sticky Top Bar (from APDCard) */
+    /* 2. Sticky Header & Navigation */
     .topbar {
       position: sticky;
       top: 0;
@@ -345,7 +364,7 @@
       color: var(--theme-text);
     }
 
-    /* Centered Sliding AI Search Bar (from APDCard) */
+    /* Centered Sliding AI Search Bar */
     .search-stage {
       width: 100%;
       padding: 0 0 1.25rem;
@@ -506,7 +525,7 @@
     .search-submit:hover { background-color: #d4d4d4; }
     .search-submit svg { width: 26px; height: 26px; stroke-width: 2.2; }
 
-    /* Try Asking Prompt Pills Row (from APDCard) */
+    /* Try Asking Prompt Pills Row */
     .try-asking-row {
       margin-top: 1.15rem;
       display: flex;
@@ -580,13 +599,14 @@
       border-color: var(--army-gold);
     }
 
-    /* Section 2: Toolkit */
+    /* Section 2: Suggested Pill View */
     .toolkit-section {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding-top: 12px;
+      scroll-margin-top: 108px;
     }
     .toolkit-center {
       flex: 1;
@@ -602,62 +622,152 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: 90px;
-      margin-bottom: 90px;
+      margin-top: 60px;
+      margin-bottom: 60px;
     }
     .toolkit-heading {
       color: var(--army-gold);
       font-size: 46px;
       font-weight: 600;
-      margin-bottom: 75px;
-      margin-top: 80px;
+      margin-bottom: 55px;
+      text-align: center;
+    }
+    [data-theme="light"] .toolkit-heading {
+      color: var(--army-gold);
+      text-shadow:
+        -1px -1px 0 var(--army-black),
+         1px -1px 0 var(--army-black),
+        -1px  1px 0 var(--army-black),
+         1px  1px 0 var(--army-black);
     }
 
-    .carousel-nav { width: 100%; display: flex; justify-content: space-between; margin-bottom: 12px; }
-    .arrow-btn { background: none; border: none; color: #d4d4d4; cursor: pointer; padding: 6px; }
-    .arrow-btn:hover { color: var(--army-gold); }
-    [data-theme="light"] .arrow-btn { color: var(--army-black); }
-    [data-theme="light"] .arrow-btn:hover { color: var(--army-green); }
-    .cards-row {
+    /* Pill View Styling */
+    .hp-pill-wrap {
       width: 100%;
       display: flex;
-      gap: 24px;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
+      flex-direction: column;
+      gap: 1.75rem;
     }
-    .cards-row::-webkit-scrollbar { display: none; }
-    .toolkit-card {
-      width: 275px;
-      min-height: 330px;
-      flex-shrink: 0;
-      background-color: var(--card-gray);
-      color: var(--army-black);
-      border-radius: 6px;
-      padding: 24px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+
+    .hp-pill-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
     }
-    .card-title {
-      font-size: 18px;
+
+    .hp-pill-btn {
+      appearance: none;
+      min-width: 190px;
+      padding: 0.7rem 1.35rem;
+      border-radius: 999px;
+      border: 3px solid transparent;
+      background-color: var(--hp-pill-bg);
+      color: var(--hp-pill-text);
+      font-size: 0.92rem;
       font-weight: 500;
+      line-height: 1.25;
       text-align: center;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid #737373;
+      transition: transform 140ms ease, border-color 140ms ease, font-weight 140ms ease;
     }
-    .card-list { list-style: none; display: flex; flex-direction: column; gap: 16px; font-size: 14px; font-weight: 500; }
-    .card-item { display: flex; align-items: center; justify-content: space-between; }
-    .card-link { text-decoration: underline; text-decoration-color: #404040; }
-    .card-link:hover { color: #000000; }
+
+    .hp-pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 204, 1, 0.5);
+    }
+
+    .hp-pill-btn.active {
+      border-color: var(--army-gold);
+      font-weight: 750;
+    }
+
+    .hp-pill-panel {
+      background-color: var(--hp-pill-panel-bg);
+      color: var(--hp-pill-panel-text);
+      border: 3px solid var(--army-gold);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .hp-pill-panel-title {
+      font-size: 1.2rem;
+      font-weight: 750;
+      color: var(--hp-pill-panel-text);
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(191, 187, 166, 0.35);
+      text-align: center;
+    }
+    [data-theme="dark"] .hp-pill-panel-title {
+      color: var(--army-gold);
+    }
+    [data-theme="light"] .hp-pill-panel-title {
+      border-bottom-color: rgba(0, 0, 0, 0.18);
+    }
+
+    .suggested-pill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .suggested-pill-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      background-color: var(--hp-pill-item-bg);
+      border: 1px solid var(--hp-pill-item-border);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .suggested-pill-item:hover {
+      border-color: var(--army-gold);
+      background-color: var(--hp-pill-item-hover);
+    }
+
+    .card-link {
+      color: var(--hp-pill-panel-text);
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 204, 1, 0.75);
+      text-underline-offset: 3px;
+    }
+    [data-theme="light"] .card-link {
+      text-decoration-color: rgba(0, 0, 0, 0.45);
+    }
+    .card-link:hover {
+      color: var(--army-gold);
+    }
+    [data-theme="light"] .card-link:hover {
+      color: #000000;
+      font-weight: 750;
+    }
+
+    .item-meta-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
     .pdf-badge {
       font-size: 9px;
       font-weight: 700;
       color: #b91c1c;
       border: 1px solid #b91c1c;
       background: #ffffff;
-      padding: 1px 4px;
+      padding: 1px 5px;
       border-radius: 3px;
     }
+
     .home-btn {
       margin-top: 45px;
       padding: 8px 28px;
@@ -680,45 +790,7 @@
       text-decoration: none;
     }
 
-    /* Full-Width Black Footer */
-    .site-footer {
-      width: 100%;
-      background-color: #000000;
-      padding: 28px 24px 20px;
-      font-size: 11px;
-      color: #d4d4d4;
-    }
-    .footer-inner { max-width: 1200px; margin: 0 auto; }
-    .footer-box {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-      align-items: center;
-      padding-bottom: 18px;
-      border-bottom: 1px solid #262626;
-    }
-    .footer-col { display: flex; flex-direction: column; gap: 8px; }
-    .footer-row { display: flex; align-items: flex-start; gap: 8px; }
-    .seal-circle {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: #171717; display: flex; align-items: center; justify-content: center;
-      font-size: 9px; font-weight: 700; text-align: center; flex-shrink: 0;
-    }
-    .footer-right { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .ice-logo { font-size: 30px; font-weight: 900; color: #38bdf8; line-height: 1; letter-spacing: -1px; }
-    .ice-sub { font-size: 8px; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.5px; }
-    .footer-links { list-style: none; text-align: right; display: flex; flex-direction: column; gap: 4px; }
-    .footer-links a:hover, .sub-footer a:hover { color: var(--army-gold); }
-    .sub-footer {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-      font-size: 10px;
-      color: #a3a3a3;
-    }
-    /* Footer (from APDCard) */
+    /* Footer */
     footer.hp1-footer {
       background-color: var(--army-black);
       border-top: 1px solid #404040;
@@ -832,16 +904,6 @@
     }
     .footer-bottom-inner a:hover { text-decoration: underline; }
 
-    @media (max-width: 860px) {
-      .footer-col-seals,
-      .footer-col-contact,
-      .footer-col-ice,
-      .footer-col-policy {
-        grid-column: span 12 / span 12;
-      }
-      .footer-col-ice { justify-content: flex-start; }
-      .policy-list { text-align: left; }
-    }
     .toast {
       position: fixed;
       z-index: 60;
@@ -890,6 +952,18 @@
       .oval-search.ai-active input { padding: 0 64px 0 6.75rem; }
       .search-submit { width: 54px; }
       .clear-input { right: 152px; }
+
+      .hp-pill-btn { min-width: 140px; padding: 0.6rem 1rem; font-size: 0.86rem; }
+      .hp-pill-panel { padding: 1.35rem 1rem; }
+
+      .footer-col-seals,
+      .footer-col-contact,
+      .footer-col-ice,
+      .footer-col-policy {
+        grid-column: span 12 / span 12;
+      }
+      .footer-col-ice { justify-content: flex-start; }
+      .policy-list { text-align: left; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1020,178 +1094,120 @@
       </div>
     </section>
 
-    <!-- ==================== SECTION 2: Suggested + FOOTER ==================== -->
+    <!-- ==================== SECTION 2: Suggested Pill View + FOOTER ==================== -->
     <section id="toolkit" class="toolkit-section">
       <div class="toolkit-center">
         <div class="toolkit-container">
           <h1 class="toolkit-heading">Suggested</h1>
 
-          <div class="carousel-nav">
-            <button type="button" class="arrow-btn" onclick="scrollToolkit(-324)" aria-label="Scroll left">
-              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-            </button>
-            <button type="button" class="arrow-btn" onclick="scrollToolkit(324)" aria-label="Scroll right">
-              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-          </div>
-
-          <div id="toolkitCarousel" class="cards-row">
-            <!-- Card 1 -->
-            <div class="toolkit-card">
-              <h3 class="card-title">Recently Accessed</h3>
-              <ul class="card-list">
-                <li class="card-item">
-                  <a href="#" class="card-link">AR-670-1</a>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <span class="pdf-badge">PDF</span>
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                  </div>
-                </li>
-                <li class="card-item">
-                  <a href="#" class="card-link">DA PAM XXX</a>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <span class="pdf-badge">PDF</span>
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                  </div>
-                </li>
-                <li class="card-item">
-                  <a href="#" class="card-link">DA31</a>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <span class="pdf-badge">PDF</span>
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                  </div>
-                </li>
-              </ul>
+          <div class="hp-pill-wrap">
+            <div class="hp-pill-nav" role="tablist" aria-label="Suggested Categories">
+              <button type="button" class="hp-pill-btn active" role="tab" aria-selected="true" data-suggested-tab="recent">Recently Accessed</button>
+              <button type="button" class="hp-pill-btn" role="tab" aria-selected="false" data-suggested-tab="quick">Quick Links</button>
+              <button type="button" class="hp-pill-btn" role="tab" aria-selected="false" data-suggested-tab="other">Other Stuff</button>
+              <button type="button" class="hp-pill-btn" role="tab" aria-selected="false" data-suggested-tab="saved">Saved Forms</button>
             </div>
 
-            <!-- Card 2 -->
-            <div class="toolkit-card">
-              <h3 class="card-title">Quick Links</h3>
-              <ul class="card-list">
-                <li><a href="#" class="card-item"><span class="card-link">So and so</span><span>&rarr;</span></a></li>
-                <li><a href="#" class="card-item"><span class="card-link">This and that</span><span>&rarr;</span></a></li>
-                <li><a href="#" class="card-item"><span class="card-link">Quick draws</span><span>&rarr;</span></a></li>
-              </ul>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="toolkit-card">
-              <h3 class="card-title">Other Stuff</h3>
-              <ul class="card-list">
-                <li><a href="#" class="card-item"><span class="card-link">Extra things</span><span>&rarr;</span></a></li>
-                <li><a href="#" class="card-item"><span class="card-link">More space</span><span>&rarr;</span></a></li>
-              </ul>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="toolkit-card">
-              <h3 class="card-title">Saved Forms</h3>
-              <ul class="card-list">
-                <li><a href="#" class="card-item"><span class="card-link">DA Form 4856</span><span>&rarr;</span></a></li>
-                <li><a href="#" class="card-item"><span class="card-link">DD Form 93</span><span>&rarr;</span></a></li>
-              </ul>
-            </div>
+            <div class="hp-pill-panel" id="suggested-pill-panel" role="tabpanel"></div>
           </div>
 
           <a href="#top" class="home-btn">HOME</a>
         </div>
       </div>
 
-  <!-- 5. Footer -->
-  <footer class="hp1-footer">
-    <div class="footer-main">
-      <!-- Column 1: Seals & Official Info -->
-      <div class="footer-col-seals">
-        <div class="seal-row">
-          <img src="../assets/Army_Seal.png" alt="Official Seal" class="seal-badge">
-          <p style="margin: 0; color: #e5e5e5; line-height: 1.35;">
-            An official website of the Department of the Army
-          </p>
-        </div>
+      <!-- 5. Footer -->
+      <footer class="hp1-footer">
+        <div class="footer-main">
+          <!-- Column 1: Seals & Official Info -->
+          <div class="footer-col-seals">
+            <div class="seal-row">
+              <img src="../assets/Army_Seal.png" alt="Official Seal" class="seal-badge">
+              <p style="margin: 0; color: #e5e5e5; line-height: 1.35;">
+                An official website of the Department of the Army
+              </p>
+            </div>
 
-        <div class="seal-row">
-          <img src="../assets/CIO_Seal.svg" alt="Official Seal" class="seal-badge">
-          <div style="line-height: 1.35;">
-            <p style="margin: 0; font-weight: 700; color: #ffffff;">Office of the Chief Information Officer</p>
-            <p style="margin: 0; color: #d4d4d4;">107 Army Pentagon , Washington DC 20310-0107</p>
+            <div class="seal-row">
+              <img src="../assets/CIO_Seal.svg" alt="Official Seal" class="seal-badge">
+              <div style="line-height: 1.35;">
+                <p style="margin: 0; font-weight: 700; color: #ffffff;">Office of the Chief Information Officer</p>
+                <p style="margin: 0; color: #d4d4d4;">107 Army Pentagon , Washington DC 20310-0107</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Contact Details -->
+          <div class="footer-col-contact">
+            <h3>Army Publishing Directorate</h3>
+
+            <div class="contact-row">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+                <circle cx="12" cy="11" r="2"/>
+              </svg>
+              <p>9301 Chapek Road., Bldg. 1458<br>Fort Belvoir, VA 22060</p>
+            </div>
+
+            <div class="contact-row center">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              <a href="tel:7036143727">(703) 614-3727</a>
+            </div>
+
+            <div class="contact-row center">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <a href="mailto:usarmy.pentagon.hqda-apd.mbx.customer-service@army.mil" style="word-break: break-all;">
+                usarmy.pentagon.hqda-apd.mbx.customer-service@army.mil
+              </a>
+            </div>
+          </div>
+
+          <!-- Column 3: ICE Logo -->
+          <div class="footer-col-ice">
+            <a href="https://ice.disa.mil/index.cfm?fa=card&service_provider_id=83325" class="ice-link" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/IceComment.png" alt="ICE - Interactive Customer Evaluation for Army Publishing Directorate" class="ice-logo">
+            </a>
+          </div>
+
+          <!-- Column 4: Policy Links -->
+          <div class="footer-col-policy">
+            <ul class="policy-list">
+              <li><a href="#top" data-util>Privacy and Security</a></li>
+              <li><a href="#top" data-util>Privacy Program</a></li>
+              <li><a href="#top" data-util>Accessibility/Section 508</a></li>
+              <li><a href="#top" data-util>Strategic Plan</a></li>
+              <li><a href="#top" data-util>Contact Us</a></li>
+              <li><a href="#top" data-util>Site Map</a></li>
+            </ul>
           </div>
         </div>
-      </div>
 
-      <!-- Column 2: Contact Details -->
-      <div class="footer-col-contact">
-        <h3>Army Publishing Directorate</h3>
-
-        <div class="contact-row">
-          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
-            <circle cx="12" cy="11" r="2"/>
-          </svg>
-          <p>9301 Chapek Road., Bldg. 1458<br>Fort Belvoir, VA 22060</p>
+        <!-- Bottom Utility Bar -->
+        <div class="footer-bottom">
+          <div class="footer-bottom-inner">
+            <a href="#top" data-util>CIO</a>
+            <a href="#top" data-util>EEO</a>
+            <a href="#top" data-util>FOIA</a>
+            <a href="#top" data-util>No Fear Act Data</a>
+            <a href="#top" data-util>Open Government</a>
+            <a href="#top" data-util>Plan Writing</a>
+            <a href="#top" data-util>Information Quality</a>
+            <a href="#top" data-util>External Link Disclaimer</a>
+            <a href="#top" data-util>Army.mil</a>
+            <a href="#top" data-util>USA.gov</a>
+          </div>
         </div>
-
-        <div class="contact-row center">
-          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-          </svg>
-          <a href="tel:7036143727">(703) 614-3727</a>
-        </div>
-
-        <div class="contact-row center">
-          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-            <rect width="20" height="16" x="2" y="4" rx="2"/>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-          </svg>
-          <a href="mailto:usarmy.pentagon.hqda-apd.mbx.customer-service@army.mil" style="word-break: break-all;">
-            usarmy.pentagon.hqda-apd.mbx.customer-service@army.mil
-          </a>
-        </div>
-      </div>
-
-      <!-- Column 3: ICE Logo -->
-      <div class="footer-col-ice">
-        <a href="https://ice.disa.mil/index.cfm?fa=card&service_provider_id=83325" class="ice-link" target="_blank" rel="noopener noreferrer">
-          <img src="../assets/IceComment.png" alt="ICE - Interactive Customer Evaluation for Army Publishing Directorate" class="ice-logo">
-        </a>
-      </div>
-
-      <!-- Column 4: Policy Links -->
-      <div class="footer-col-policy">
-        <ul class="policy-list">
-          <li><a href="#top" data-util>Privacy and Security</a></li>
-          <li><a href="#top" data-util>Privacy Program</a></li>
-          <li><a href="#top" data-util>Accessibility/Section 508</a></li>
-          <li><a href="#top" data-util>Strategic Plan</a></li>
-          <li><a href="#top" data-util>Contact Us</a></li>
-          <li><a href="#top" data-util>Site Map</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Bottom Utility Bar -->
-    <div class="footer-bottom">
-      <div class="footer-bottom-inner">
-        <a href="#top" data-util>CIO</a>
-        <a href="#top" data-util>EEO</a>
-        <a href="#top" data-util>FOIA</a>
-        <a href="#top" data-util>No Fear Act Data</a>
-        <a href="#top" data-util>Open Government</a>
-        <a href="#top" data-util>Plan Writing</a>
-        <a href="#top" data-util>Information Quality</a>
-        <a href="#top" data-util>External Link Disclaimer</a>
-        <a href="#top" data-util>Army.mil</a>
-        <a href="#top" data-util>USA.gov</a>
-      </div>
-    </div>
-  </footer>
+      </footer>
+    </section>
+  </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    function scrollToolkit(offset) {
-      document.getElementById('toolkitCarousel').scrollBy({ left: offset, behavior: 'smooth' });
-    }
-
     (() => {
       const $ = s => document.querySelector(s);
       const heroForm = $('#hero-search');
@@ -1213,6 +1229,91 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
       };
+
+      /* Suggested Pill View Data & Rendering */
+      const suggestedData = {
+        recent: {
+          title: 'Recently Accessed',
+          items: [
+            { label: 'AR-670-1', href: '#', isPdf: true },
+            { label: 'DA PAM XXX', href: '#', isPdf: true },
+            { label: 'DA31', href: '#', isPdf: true }
+          ]
+        },
+        quick: {
+          title: 'Quick Links',
+          items: [
+            { label: 'So and so', href: '#', isPdf: false },
+            { label: 'This and that', href: '#', isPdf: false },
+            { label: 'Quick draws', href: '#', isPdf: false }
+          ]
+        },
+        other: {
+          title: 'Other Stuff',
+          items: [
+            { label: 'Extra things', href: '#', isPdf: false },
+            { label: 'More space', href: '#', isPdf: false }
+          ]
+        },
+        saved: {
+          title: 'Saved Forms',
+          items: [
+            { label: 'DA Form 4856', href: '#', isPdf: false },
+            { label: 'DD Form 93', href: '#', isPdf: false }
+          ]
+        }
+      };
+
+      const suggestedTabs = [...document.querySelectorAll('[data-suggested-tab]')];
+      const suggestedPanel = $('#suggested-pill-panel');
+
+      const renderSuggestedPanel = tabKey => {
+        const group = suggestedData[tabKey] || suggestedData.recent;
+        if (!suggestedPanel) return;
+
+        suggestedPanel.innerHTML = `
+          <h2 class="hp-pill-panel-title">${group.title}</h2>
+          <ul class="suggested-pill-list">
+            ${group.items.map(item => `
+              <li class="suggested-pill-item">
+                <a href="${item.href}" class="card-link">${item.label}</a>
+                ${item.isPdf ? `
+                  <div class="item-meta-group">
+                    <span class="pdf-badge">PDF</span>
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                    </svg>
+                  </div>
+                ` : `
+                  <span aria-hidden="true">&rarr;</span>
+                `}
+              </li>
+            `).join('')}
+          </ul>
+        `;
+
+        suggestedPanel.querySelectorAll('.card-link').forEach(link => {
+          link.addEventListener('click', e => {
+            e.preventDefault();
+            notify(`Opening ${e.currentTarget.textContent.trim()}`);
+          });
+        });
+      };
+
+      suggestedTabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tabKey = btn.dataset.suggestedTab;
+          if (!tabKey) return;
+          suggestedTabs.forEach(t => {
+            const match = t === btn;
+            t.classList.toggle('active', match);
+            t.setAttribute('aria-selected', String(match));
+          });
+          renderSuggestedPanel(tabKey);
+        });
+      });
+
+      renderSuggestedPanel('recent');
 
       const syncClearButton = () => {
         clearInputBtn?.classList.toggle('show', (heroInput?.value.trim().length || 0) > 0);
