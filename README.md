@@ -5,8 +5,8 @@ This archive contains interactive HTML prototypes and visual theme explorations 
 > [!TIP]
 > It is recommended that these files be opened in a regular, non-government environment for the best experience.
 
-> [!important]
->## ⚠️ Important: How to Open These Files
+## ⚠️ Important: How to Open These Files
+> [!IMPORTANT]
 >**Do not open the HTML files directly from inside the `.zip` preview window. Do NOT rearrange files and folders.** If you do, images, >logos, and seals will appear broken.
 
 1. **Extract the entire `.zip` file** to a folder on your computer (e.g., Right-click the `.zip` file > **Extract All...**).
@@ -24,8 +24,10 @@ This archive contains interactive HTML prototypes and visual theme explorations 
 * **APD Concept D** — Portal concept featuring *New Features*, *F.A.Q.s*, and an interactive *Hip-Pocket Pubs* layout switcher (Bento, Pill, Reader, Rolodex, and Folder views). Previews nested menu functionality.
 
 ### Theme & Navigation Explorations (`Theme Testing A–B`)
-* **Theme Testing A** — Multi-theme switcher (6 Dark Themes, 3 Light Themes, Default) paired with a hoverable expanded horizontal mega-menu navigation layout. *(Note: Only HQDA Forms is responsive).*
-* **Theme Testing B** — Multi-theme switcher paired with a hoverable compact, drill-down dropdown navigation menu. *(Note: Only HQDA Forms is responsive).*
+* **Theme Testing A** — Multi-theme switcher (6 Dark Themes, 3 Light Themes, Default) paired with a hoverable expanded horizontal mega-menu navigation layout. 
+* **Theme Testing B** — Multi-theme switcher paired with a hoverable compact, drill-down dropdown navigation menu. 
+> [!NOTE]
+>*(Note: Only HQDA Forms is responsive).*
 
 ### Document & Form Tools
 * **Multifunction Viewer** — Unified workspace combining a publication browser, Web Viewer, local PDF Reader, and an interactive HTML Form Filler (featuring a sample DA Form 5500 with JSON/CSV import, export, and print controls).
@@ -39,4 +41,5 @@ This archive contains interactive HTML prototypes and visual theme explorations 
 * **Offline Capable:** All prototypes run locally in the browser without requiring a web server or internet connection.
 >[!WARNING]
 >* **Simulated Data:** Search results, AI search prompts, and form fields (such as DA Form 5500) are for demonstration purposes only—please use fictional data when testing form inputs.
-* **Asset Dependencies:** Ensure the `assets/` folder remains intact in its original directory path so seals, icons, and theme toggle graphics load properly.
+>[!IMPORTANT]
+>* **Asset Dependencies:** Ensure the `assets/` folder remains intact in its original directory path so seals, icons, and theme toggle graphics load properly.
