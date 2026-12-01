@@ -7,7 +7,7 @@ This archive contains interactive HTML prototypes and visual theme explorations 
 
 ## ⚠️ Important: How to Open These Files
 > [!IMPORTANT]
->**Do not open the HTML files directly from inside the `.zip` preview window. Do NOT rearrange files and folders.** If you do, images, >logos, and seals will appear broken.
+>**Do not open the HTML files directly from inside the `.zip` preview window. Do NOT rearrange files and folders.** If you do, images, logos, and seals will appear broken.
 
 1. **Extract the entire `.zip` file** to a folder on your computer (e.g., Right-click the `.zip` file > **Extract All...**).
 2. Keep the extracted folders in their original structure (do not move the HTML files out of their subfolders, as they rely on relative paths to the `assets/` folder).
