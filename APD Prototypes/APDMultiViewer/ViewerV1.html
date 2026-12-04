@@ -23,6 +23,32 @@
     .slide-left-shrink {
       animation: slideLeftShrink 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
+    /* Collapsible Category Accordions from APDCard */
+    .pill-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .pill-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+    .pill-accordion summary::after {
+      content: "▴"; /* Points UP when open */
+      font-size: 0.85rem;
+    }
+
+    .pill-accordion:not([open]) summary::after {
+      content: "▾"; /* Points DOWN when closed/nested */
+    }
+
+    /* Dashed border for CAC-restricted pills */
+    .series-pill[data-access="CAC"] {
+      border-style: dashed;
+    }
   </style>
 </head>
 <body id="app-body" class="h-screen overflow-hidden flex flex-col bg-[#1b1b1b] text-neutral-100 antialiased transition-colors duration-200">
@@ -75,7 +101,7 @@
     <!-- LEFT CONTAINER (Pinned Pane with Internal Scroll)                   -->
     <!-- =================================================================== -->
     <aside id="left-container"
-      class="w-full lg:w-[350px] xl:w-[380px] h-full shrink-0 bg-[#2a2a2a] border border-neutral-700/90 rounded-lg shadow-lg flex flex-col overflow-hidden transition-colors duration-200">
+      class="w-full lg:w-[330px] xl:w-[350px] h-full shrink-0 bg-[#565557] border border-[#727365] rounded-lg shadow-lg flex flex-col overflow-hidden transition-colors duration-200">
 
       <!-- Left Tabs Bar (Only shown in Web Viewer mode; never shown in Search Results mode) -->
       <div id="left-tabs-bar" class="hidden shrink-0 grid-cols-2 bg-[#1f1f1f] border-b border-neutral-700 text-xs font-semibold">
@@ -90,98 +116,160 @@
       </div>
 
       <!-- Left Body Wrapper (Scrolls inside Left Container) -->
-      <div id="left-body" class="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
+      <div id="left-body" class="flex-1 min-h-0 overflow-y-auto">
 
-        <!-- 1A. SEARCH MODE (or Web Viewer Filter Tab): Filter Panel -->
-        <div id="left-search-filter" class="space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 id="filter-heading" class="text-xs font-bold uppercase tracking-wider text-neutral-300">Filter</h2>
-            <button id="reset-filters-btn" type="button"
-              class="px-3 py-1 text-xs font-medium bg-[#1f1f1f] hover:bg-neutral-700 text-neutral-100 border border-neutral-600 rounded transition">
-              Reset
+        <!-- 1A. SEARCH MODE (or Web Viewer Filter Tab): APDCard Filter Sidebar -->
+        <div id="left-search-filter" class="flex flex-col">
+          <!-- Stacked Filter Controls at Top of Left Sidebar -->
+          <div id="sidebar-filter-box" class="grid gap-2.5 p-3.5 border-b border-[#727365]">
+            <label class="grid gap-1 text-[11px] font-bold uppercase tracking-wider text-[#D5D5D7] filter-field-label">
+              Filter
+              <input id="filter-query" type="search" placeholder="Number or Title"
+                class="w-full h-[38px] bg-white text-[#221F20] placeholder-neutral-400 text-sm font-normal px-2.5 rounded border border-[#BFBBA6] focus:outline-none focus:ring-2 focus:ring-[#FFCC01]" />
+            </label>
+
+            <div class="grid grid-cols-2 gap-2">
+              <label class="grid gap-1 text-[11px] font-bold uppercase tracking-wider text-[#D5D5D7] filter-field-label">
+                Category
+                <select id="filter-category"
+                  class="w-full h-[38px] bg-white text-[#221F20] text-sm font-normal px-2 rounded border border-[#BFBBA6] focus:outline-none focus:ring-2 focus:ring-[#FFCC01]">
+                  <option value="All">All</option>
+                  <option value="Administrative">Administrative</option>
+                  <option value="Doctrine &amp; Training">Doctrine &amp; Training</option>
+                  <option value="Technical">Technical</option>
+                  <option value="Forms">Forms</option>
+                  <option value="Strategic &amp; Resources">Strategic Documents</option>
+                </select>
+              </label>
+
+              <label class="grid gap-1 text-[11px] font-bold uppercase tracking-wider text-[#D5D5D7] filter-field-label">
+                Access
+                <select id="filter-access"
+                  class="w-full h-[38px] bg-white text-[#221F20] text-sm font-normal px-2 rounded border border-[#BFBBA6] focus:outline-none focus:ring-2 focus:ring-[#FFCC01]">
+                  <option value="All">All</option>
+                  <option value="Public">Public</option>
+                  <option value="CAC">CAC</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between min-h-[30px] text-[13px] pt-0.5">
+              <span id="sidebar-record-count"><strong class="text-[#FFCC01]">0</strong> items</span>
+              <button id="reset-filters-btn" type="button"
+                class="h-[30px] px-2.5 text-xs font-bold bg-[#221F20] text-white border border-[#BFBBA6] hover:border-[#FFCC01] hover:text-[#FFCC01] transition">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Series & Category Header Row with "All" Pill -->
+          <div id="series-header-bar" class="px-3.5 py-2.5 border-b border-[#727365] flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider">Series &amp; Category</span>
+            <button id="pill-all" type="button" data-pill="" aria-pressed="true"
+              class="series-pill px-2.5 py-0.5 text-xs font-bold rounded-full border border-[#BFBBA6] bg-[#BFBBA6] text-[#221F20] transition">
+              All
             </button>
           </div>
 
-          <div>
-            <label for="filter-query" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">
-              Number or Title
-            </label>
-            <input id="filter-query" type="text" placeholder="Number or Title"
-              class="w-full bg-white text-neutral-900 placeholder-neutral-400 text-sm px-3 py-2 rounded border border-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="filter-category" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">
-                Category
-              </label>
-              <select id="filter-category"
-                class="w-full bg-white text-neutral-900 text-sm px-2.5 py-2 rounded border border-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
-                <option value="All">All</option>
-                <option value="Administrative">Administrative</option>
-                <option value="Doctrine & Training">Doctrine & Training</option>
-                <option value="Technical">Technical</option>
-                <option value="Forms">Forms</option>
-              </select>
-            </div>
-            <div>
-              <label for="filter-access" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">
-                Access
-              </label>
-              <select id="filter-access"
-                class="w-full bg-white text-neutral-900 text-sm px-2.5 py-2 rounded border border-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
-                <option value="All">All</option>
-                <option value="Public">Public</option>
-                <option value="CAC">CAC</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-neutral-700/80 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Series & Category</span>
-              <button id="pill-all" type="button" data-series="All"
-                class="series-pill px-2.5 py-0.5 text-xs rounded-full bg-neutral-400 text-neutral-950 font-semibold">
-                All
-              </button>
+          <!-- Collapsible Category Accordions -->
+          <div class="divide-y divide-[#727365]/40">
+            <!-- Group 1: Administrative -->
+            <div class="p-3.5">
+              <details class="pill-accordion">
+                <summary class="text-[11px] font-bold uppercase tracking-wider text-[#BFBBA6] accordion-summary">
+                  <span>Administrative</span>
+                </summary>
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <button class="series-pill" type="button" data-pill="AR" aria-pressed="false">AR</button>
+                  <button class="series-pill" type="button" data-pill="DA PAM" aria-pressed="false">DA PAM</button>
+                  <button class="series-pill" type="button" data-pill="ARMY DIR" aria-pressed="false">Army Dir</button>
+                  <button class="series-pill" type="button" data-pill="ALARACT" aria-pressed="false">ALARACT</button>
+                  <button class="series-pill" type="button" data-pill="AGO" aria-pressed="false">AGO</button>
+                  <button class="series-pill" type="button" data-pill="DA MEMO" aria-pressed="false">DA Memo</button>
+                  <button class="series-pill" type="button" data-pill="HQDA POLICY" aria-pressed="false">HQDA Policy</button>
+                  <button class="series-pill" type="button" data-pill="DOA/EA" data-access="CAC" aria-pressed="false">DoA / EA (CAC)</button>
+                </div>
+              </details>
             </div>
 
-            <div class="space-y-1.5">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Administrative</div>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-series="AR" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">AR</button>
-                <button type="button" data-series="DA PAM" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">DA PAM</button>
-                <button type="button" data-series="ARMY DIR" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">Army Dir</button>
-                <button type="button" data-series="ALARACT" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">ALARACT</button>
-                <button type="button" data-series="AGO" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">AGO</button>
-              </div>
+            <!-- Group 2: Doctrine & Training -->
+            <div class="p-3.5">
+              <details class="pill-accordion">
+                <summary class="text-[11px] font-bold uppercase tracking-wider text-[#BFBBA6] accordion-summary">
+                  <span>Doctrine &amp; Training</span>
+                </summary>
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <button class="series-pill" type="button" data-pill="ADP" aria-pressed="false">ADP</button>
+                  <button class="series-pill" type="button" data-pill="ATP" aria-pressed="false">ATP</button>
+                  <button class="series-pill" type="button" data-pill="FM" aria-pressed="false">FM</button>
+                  <button class="series-pill" type="button" data-pill="TC" aria-pressed="false">TC</button>
+                  <button class="series-pill" type="button" data-pill="STP" aria-pressed="false">STP</button>
+                  <button class="series-pill" type="button" data-pill="CTA" aria-pressed="false">CTA</button>
+                  <button class="series-pill" type="button" data-pill="GTA" aria-pressed="false">GTA</button>
+                  <button class="series-pill" type="button" data-pill="PB" aria-pressed="false">PB</button>
+                  <button class="series-pill" type="button" data-pill="MCM" aria-pressed="false">MCM</button>
+                </div>
+              </details>
             </div>
 
-            <div class="space-y-1.5">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Doctrine & Training</div>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-series="ADP" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">ADP</button>
-                <button type="button" data-series="ATP" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">ATP</button>
-                <button type="button" data-series="FM" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">FM</button>
-                <button type="button" data-series="TC" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">TC</button>
-              </div>
+            <!-- Group 3: Technical -->
+            <div class="p-3.5">
+              <details class="pill-accordion">
+                <summary class="text-[11px] font-bold uppercase tracking-wider text-[#BFBBA6] accordion-summary">
+                  <span>Technical</span>
+                </summary>
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <button class="series-pill" type="button" data-pill="TM" aria-pressed="false">TM</button>
+                  <button class="series-pill" type="button" data-pill="TB" aria-pressed="false">TB</button>
+                  <button class="series-pill" type="button" data-pill="SB" aria-pressed="false">SB</button>
+                  <button class="series-pill" type="button" data-pill="SC" aria-pressed="false">SC</button>
+                  <button class="series-pill" type="button" data-pill="MWO" aria-pressed="false">MWO</button>
+                  <button class="series-pill" type="button" data-pill="LO" aria-pressed="false">LO</button>
+                  <button class="series-pill" type="button" data-pill="FT" aria-pressed="false">FT</button>
+                  <button class="series-pill" type="button" data-pill="EM" aria-pressed="false">EM</button>
+                </div>
+              </details>
             </div>
 
-            <div class="space-y-1.5">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Forms</div>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-series="DA FORM" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">DA Forms</button>
-                <button type="button" data-series="DD FORM" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">DD Forms</button>
-                <button type="button" data-series="SF" class="series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100">SF / OF</button>
-              </div>
+            <!-- Group 4: Forms -->
+            <div class="p-3.5">
+              <details class="pill-accordion">
+                <summary class="text-[11px] font-bold uppercase tracking-wider text-[#BFBBA6] accordion-summary">
+                  <span>Forms</span>
+                </summary>
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <button class="series-pill" type="button" data-pill="DA FORM" aria-pressed="false">DA Forms</button>
+                  <button class="series-pill" type="button" data-pill="DD FORM" aria-pressed="false">DD Forms</button>
+                  <button class="series-pill" type="button" data-pill="SF" aria-pressed="false">SF / OF</button>
+                  <button class="series-pill" type="button" data-pill="HQDA FORM" aria-pressed="false">HQDA Forms</button>
+                  <button class="series-pill" type="button" data-pill="DA LABEL" aria-pressed="false">DA Labels</button>
+                  <button class="series-pill" type="button" data-pill="DA POSTER" aria-pressed="false">DA Posters</button>
+                </div>
+              </details>
+            </div>
+
+            <!-- Group 5: Strategic & Resources -->
+            <div class="p-3.5">
+              <details class="pill-accordion">
+                <summary class="text-[11px] font-bold uppercase tracking-wider text-[#BFBBA6] accordion-summary">
+                  <span>Strategic &amp; Resources</span>
+                </summary>
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <button class="series-pill" type="button" data-pill="STRATEGIC" aria-pressed="false">Strategic Docs</button>
+                  <button class="series-pill" type="button" data-pill="ENGINEERING" aria-pressed="false">Engineering</button>
+                  <button class="series-pill" type="button" data-pill="MEDICAL" aria-pressed="false">Medical</button>
+                  <button class="series-pill" type="button" data-pill="ABCA" aria-pressed="false">ABCA</button>
+                  <button class="series-pill" type="button" data-pill="INDEX" data-access="CAC" aria-pressed="false">Publishing Index (CAC)</button>
+                </div>
+              </details>
             </div>
           </div>
         </div>
 
         <!-- 1B. CONDENSED RESULTS LIST (Shown when Results tab is selected in Web Viewer) -->
-        <div id="left-condensed-results" class="hidden space-y-2">
+        <div id="left-condensed-results" class="hidden p-4 space-y-2">
           <div class="flex items-center justify-between pb-1">
-            <span class="text-xs font-semibold text-neutral-400">Matching Publications</span>
+            <span class="text-xs font-semibold opacity-80">Matching Publications</span>
             <button id="back-to-search-btn" type="button" class="text-xs text-amber-400 hover:underline">
               Full Search Table →
             </button>
@@ -190,10 +278,10 @@
         </div>
 
         <!-- 1C. CONTENTS INDEX -->
-        <div id="left-contents-index" class="hidden space-y-3">
+        <div id="left-contents-index" class="hidden p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h2 id="contents-doc-title" class="text-sm font-bold text-amber-400 truncate">Document Contents</h2>
-            <span id="contents-doc-meta" class="text-[11px] text-neutral-400 font-mono"></span>
+            <span id="contents-doc-meta" class="text-[11px] opacity-75 font-mono"></span>
           </div>
           <input id="contents-search-input" type="search" placeholder="Filter contents..."
             class="w-full bg-[#1c1c1c] text-neutral-100 placeholder-neutral-500 text-xs px-3 py-2 rounded border border-neutral-700 focus:outline-none focus:ring-2 focus:ring-amber-400" />
@@ -201,16 +289,16 @@
         </div>
 
         <!-- 1D. FORM FILLER LEFT: Search Forms / New Form -->
-        <div id="left-form-search" class="hidden space-y-4">
+        <div id="left-form-search" class="hidden p-4 space-y-4">
           <div>
             <h2 class="text-base font-bold">Open or start a form</h2>
-            <p class="text-xs text-neutral-400 mt-1">
+            <p class="text-xs opacity-80 mt-1">
               Search a template to start a blank submission, or click New form.
             </p>
           </div>
 
           <div class="space-y-2">
-            <label for="form-template-search" class="block text-xs font-semibold text-neutral-400">
+            <label for="form-template-search" class="block text-xs font-semibold opacity-80">
               Search forms
             </label>
             <div class="flex gap-2">
@@ -228,7 +316,7 @@
         </div>
 
         <!-- 1E. FORM FILLER LEFT: Index of Fields -->
-        <div id="left-form-fields-index" class="hidden space-y-3">
+        <div id="left-form-fields-index" class="hidden p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Index of Fields</div>
@@ -464,12 +552,72 @@
         updated: 'Oct 2026',
         access: 'Public',
         category: 'Administrative',
-        series: 'DA PAM',
+        series: 'DA PAM INDEX',
         hasWeb: true,
         hasPdf: true,
         contents: [
           { id: 'pam-1', title: 'Section 1 — Publication Index', page: 1, body: 'Master reference index of active Army publications and proponent agencies.' },
           { id: 'pam-2', title: 'Section 2 — Blank Forms Index', page: 2, body: 'Lists active DA, DD, and SF forms along with publication dates and retention schedules.' }
+        ]
+      },
+      {
+        id: 'army-dir-2026-07',
+        number: 'ARMY DIR 2026-07',
+        subLabel: 'Army Directive',
+        title: 'Parenthood, Pregnancy, and Postpartum Policy Directive',
+        updated: 'Aug 2026',
+        access: 'Public',
+        category: 'Administrative',
+        series: 'ARMY DIR HQDA POLICY',
+        hasWeb: false,
+        hasPdf: true,
+        contents: [
+          { id: 'ad-1', title: '1. Policy Overview', page: 1, body: 'Establishes updated operational deferment and parental leave guidance.' }
+        ]
+      },
+      {
+        id: 'alaract-084-2026',
+        number: 'ALARACT 084/2026',
+        subLabel: 'ALARACT',
+        title: 'Operational Readiness Reporting Procedures',
+        updated: 'Nov 2026',
+        access: 'CAC',
+        category: 'Administrative',
+        series: 'ALARACT',
+        hasWeb: false,
+        hasPdf: true,
+        contents: [
+          { id: 'al-1', title: '1. Purpose & Reporting Timeline', page: 1, body: 'Updates readiness reporting timelines and data validation requirements for unit commanders.' }
+        ]
+      },
+      {
+        id: 'ago-2026-04',
+        number: 'AGO 2026-04',
+        subLabel: 'General Order',
+        title: 'Assignment of General Court-Martial Convening Authority',
+        updated: 'May 2026',
+        access: 'Public',
+        category: 'Administrative',
+        series: 'AGO DA MEMO',
+        hasWeb: false,
+        hasPdf: true,
+        contents: [
+          { id: 'ago-1', title: '1. Authority Designation', page: 1, body: 'Designates convening authority across subordinate commands.' }
+        ]
+      },
+      {
+        id: 'doa-ea-memo-12',
+        number: 'DOA/EA MEMO 12',
+        subLabel: 'Delegation Memo',
+        title: 'Delegation of Authority — Enterprise Cloud Operations',
+        updated: 'Jun 2026',
+        access: 'CAC',
+        category: 'Administrative',
+        series: 'DOA/EA',
+        hasWeb: false,
+        hasPdf: true,
+        contents: [
+          { id: 'doa-1', title: '1. Scope of Delegation', page: 1, body: 'Defines cloud governance and authorization boundaries.' }
         ]
       },
       {
@@ -488,18 +636,153 @@
         ]
       },
       {
-        id: 'alaract-084-2026',
-        number: 'ALARACT 084/2026',
-        subLabel: 'ALARACT',
-        title: 'Operational Readiness Reporting Procedures',
-        updated: 'Nov 2026',
-        access: 'CAC',
-        category: 'Administrative',
-        series: 'ALARACT',
+        id: 'atp-3-21-8',
+        number: 'ATP 3-21.8',
+        subLabel: 'Techniques',
+        title: 'Infantry Platoon and Squad',
+        updated: 'Oct 2026',
+        access: 'Public',
+        category: 'Doctrine & Training',
+        series: 'ATP',
+        hasWeb: true,
+        hasPdf: true,
+        contents: [
+          { id: 'atp-1', title: 'Chapter 1 — Organization & Employment', page: 1, body: 'Covers tactical fundamentals for infantry platoons and squads.' }
+        ]
+      },
+      {
+        id: 'fm-7-0',
+        number: 'FM 7-0',
+        subLabel: 'Field Manual',
+        title: 'Training',
+        updated: 'Mar 2025',
+        access: 'Public',
+        category: 'Doctrine & Training',
+        series: 'FM STP CTA GTA PB',
+        hasWeb: true,
+        hasPdf: true,
+        contents: [
+          { id: 'fm-1', title: 'Chapter 1 — Fundamentals of Army Training', page: 1, body: 'Establishes unit training management principles.' }
+        ]
+      },
+      {
+        id: 'tc-3-22-9',
+        number: 'TC 3-22.9',
+        subLabel: 'Training Circular',
+        title: 'Rifle and Carbine',
+        updated: 'Jul 2025',
+        access: 'Public',
+        category: 'Doctrine & Training',
+        series: 'TC',
+        hasWeb: true,
+        hasPdf: true,
+        contents: [
+          { id: 'tc-1', title: 'Chapter 1 — Marksmanship Fundamentals', page: 1, body: 'Provides employment and qualification standards for the M4/M16 series.' }
+        ]
+      },
+      {
+        id: 'mcm-2024',
+        number: 'MCM 2024',
+        subLabel: 'Courts-Martial',
+        title: 'Manual for Courts-Martial United States',
+        updated: 'Aug 2024',
+        access: 'Public',
+        category: 'Doctrine & Training',
+        series: 'MCM',
         hasWeb: false,
         hasPdf: true,
         contents: [
-          { id: 'al-1', title: '1. Purpose & Reporting Timeline', page: 1, body: 'Updates readiness reporting timelines and data validation requirements for unit commanders.' }
+          { id: 'mcm-1', title: 'Part I — Preamble', page: 1, body: 'Sets forth military justice rules and procedures.' }
+        ]
+      },
+      {
+        id: 'tm-9-2350-261-10',
+        number: 'TM 9-2350-261-10',
+        subLabel: 'Technical Manual',
+        title: 'Operator Manual for Armored Vehicle Systems',
+        updated: 'Apr 2025',
+        access: 'CAC',
+        category: 'Technical',
+        series: 'TM LO MWO FT EM',
+        hasWeb: false,
+        hasPdf: true,
+        contents: [
+          { id: 'tm-1', title: 'Chapter 1 — General Information & Equipment Data', page: 1, body: 'Operator controls, indicators, and preventive maintenance checks.' }
+        ]
+      },
+      {
+        id: 'tb-med-507',
+        number: 'TB MED 507',
+        subLabel: 'Technical Bulletin',
+        title: 'Heat Stress Control and Heat Casualty Management',
+        updated: 'Feb 2025',
+        access: 'Public',
+        category: 'Technical',
+        series: 'TB SB SC MEDICAL ENGINEERING',
+        hasWeb: true,
+        hasPdf: true,
+        contents: [
+          { id: 'tb-1', title: 'Section I — Prevention & Acclimatization', page: 1, body: 'Guidance for leaders and medical personnel on preventing heat illness.' }
+        ]
+      },
+      {
+        id: 'da-form-31',
+        number: 'DA FORM 31',
+        subLabel: 'DA Form',
+        title: 'Request and Authority for Leave',
+        updated: 'Aug 2025',
+        access: 'Public',
+        category: 'Forms',
+        series: 'DA FORM DA LABEL DA POSTER',
+        hasWeb: false,
+        hasPdf: true,
+        contents: [
+          { id: 'f31-1', title: 'Form Instructions', page: 1, body: 'Used to request and authorize ordinary, emergency, or convalescent leave.' }
+        ]
+      },
+      {
+        id: 'da-form-4856',
+        number: 'DA FORM 4856',
+        subLabel: 'DA Form',
+        title: 'Developmental Counseling Form',
+        updated: 'May 2025',
+        access: 'Public',
+        category: 'Forms',
+        series: 'DA FORM',
+        hasWeb: false,
+        hasPdf: true,
+        contents: [
+          { id: 'f4856-1', title: 'Counseling Record', page: 1, body: 'Standardized form for documenting leader-subordinate counseling sessions.' }
+        ]
+      },
+      {
+        id: 'dd-form-214',
+        number: 'DD FORM 214',
+        subLabel: 'DD Form',
+        title: 'Certificate of Release or Discharge from Active Duty',
+        updated: 'Nov 2024',
+        access: 'Public',
+        category: 'Forms',
+        series: 'DD FORM SF HQDA FORM',
+        hasWeb: false,
+        hasPdf: true,
+        contents: [
+          { id: 'dd214-1', title: 'Separation Record', page: 1, body: 'Official record of active military service and separation status.' }
+        ]
+      },
+      {
+        id: 'army-strategy',
+        number: 'ARMY STRATEGY',
+        subLabel: 'Strategic Document',
+        title: 'The Army Strategy',
+        updated: 'Oct 2023',
+        access: 'Public',
+        category: 'Strategic & Resources',
+        series: 'STRATEGIC ABCA INDEX',
+        hasWeb: false,
+        hasPdf: true,
+        contents: [
+          { id: 'strat-1', title: 'Strategic Objectives', page: 1, body: 'Outlines modernization, readiness, and force posture priorities.' }
         ]
       }
     ];
@@ -542,10 +825,14 @@
       theme: localStorage.getItem('portal_theme') || 'dark',
       mode: 'search',
       selectedDocId: 'ar-670-1',
-      // In Web Viewer mode: 'contents' | 'results' | 'filter'
       viewerLeftView: 'contents',
       animateTabsNext: false,
-      filters: { query: '', category: 'All', access: 'All', series: 'All' },
+      filters: {
+        query: '',
+        category: 'All',
+        access: 'All',
+        seriesSet: new Set() // Multi-select series pills matching APDCard
+      },
       pdfDoc: null,
       pdfTotalPages: 1,
       selectedFormId: null,
@@ -599,6 +886,30 @@
       }, 320);
     }
 
+    function updatePillStyles() {
+      const isLight = state.theme === 'light';
+      document.querySelectorAll('.series-pill').forEach(pill => {
+        const val = pill.dataset.pill;
+        const isActive = val === ''
+          ? state.filters.seriesSet.size === 0
+          : state.filters.seriesSet.has(val);
+
+        pill.setAttribute('aria-pressed', String(isActive));
+
+        const baseSize = val === ''
+          ? 'px-2.5 py-0.5 text-xs font-bold rounded-full border transition'
+          : 'px-2.5 py-1 text-xs font-bold rounded-full border transition whitespace-nowrap';
+
+        if (isActive) {
+          pill.className = `series-pill ${baseSize} border-[#BFBBA6] bg-[#BFBBA6] text-[#221F20]`;
+        } else {
+          pill.className = isLight
+  ? `series-pill ${baseSize} border-stone-400 bg-white text-neutral-900 hover:border-amber-600 hover:text-amber-800`
+  : `series-pill ${baseSize} border-neutral-600 bg-[#222222] text-white hover:border-[#FFCC01] hover:text-[#FFCC01]`;
+        }
+      });
+    }
+
     function applyTheme() {
       const isLight = state.theme === 'light';
       document.getElementById('theme-icon').textContent = isLight ? '🌙' : '☀';
@@ -613,8 +924,28 @@
         : 'shrink-0 bg-[#141414] border-b border-neutral-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 transition-colors duration-200';
 
       document.getElementById('left-container').className = isLight
-        ? 'w-full lg:w-[350px] xl:w-[380px] h-full shrink-0 bg-stone-100 border border-stone-300 rounded-lg shadow-sm flex flex-col overflow-hidden transition-colors duration-200'
-        : 'w-full lg:w-[350px] xl:w-[380px] h-full shrink-0 bg-[#2a2a2a] border border-neutral-700/90 rounded-lg shadow-lg flex flex-col overflow-hidden transition-colors duration-200';
+        ? 'w-full lg:w-[330px] xl:w-[350px] h-full shrink-0 bg-stone-100 border border-stone-300 rounded-lg shadow-sm flex flex-col overflow-hidden transition-colors duration-200'
+        : 'w-full lg:w-[330px] xl:w-[350px] h-full shrink-0 bg-[#2a2a2a] border border-neutral-700/90 rounded-lg shadow-lg flex flex-col overflow-hidden transition-colors duration-200';
+
+      document.getElementById('sidebar-filter-box').className = isLight
+        ? 'grid gap-2.5 p-3.5 border-b border-stone-300 bg-stone-100'
+        : 'grid gap-2.5 p-3.5 border-b border-neutral-700/80 bg-[#2a2a2a]';
+
+      document.getElementById('series-header-bar').className = isLight
+        ? 'px-3.5 py-2.5 border-b border-stone-300 flex items-center justify-between gap-2 text-neutral-900'
+        : 'px-3.5 py-2.5 border-b border-[#727365] flex items-center justify-between gap-2 text-white';
+
+      document.querySelectorAll('.filter-field-label').forEach(lbl => {
+        lbl.className = isLight
+          ? 'grid gap-1 text-[11px] font-bold uppercase tracking-wider text-stone-700 filter-field-label'
+          : 'grid gap-1 text-[11px] font-bold uppercase tracking-wider text-[#D5D5D7] filter-field-label';
+      });
+
+      document.querySelectorAll('.accordion-summary').forEach(sum => {
+        sum.className = isLight
+          ? 'text-[11px] font-bold uppercase tracking-wider text-stone-600 accordion-summary'
+          : 'text-[11px] font-bold uppercase tracking-wider text-[#BFBBA6] accordion-summary';
+      });
 
       document.getElementById('left-ai-ask-bar').className = isLight
         ? 'shrink-0 bg-stone-200/90 border-t border-stone-300 px-3 py-2.5 flex items-center gap-2 transition-colors duration-200'
@@ -644,6 +975,7 @@
         ? 'max-w-4xl mx-auto bg-amber-50/40 border border-stone-300 rounded-md shadow-xs p-6 sm:p-8 space-y-6'
         : 'max-w-4xl mx-auto bg-[#1f1f1f] border border-neutral-700 rounded-md shadow-sm p-6 sm:p-8 space-y-6';
 
+      updatePillStyles();
       renderLayout();
     }
 
@@ -663,7 +995,7 @@
       });
 
       const labels = {
-        search: 'Mode: Search Results',
+        search: 'Mode: Browse',
         viewer: 'Mode: Web Viewer',
         pdf: 'Mode: PDF Reader',
         form: 'Mode: Form Filler'
@@ -703,6 +1035,10 @@
 
       const filteredDocs = getFilteredDocs();
       document.getElementById('condensed-count').textContent = filteredDocs.length;
+
+      const countColor = state.theme === 'light' ? 'text-amber-700' : 'text-[#FFCC01]';
+      document.getElementById('sidebar-record-count').innerHTML =
+        `<strong class="${countColor}">${filteredDocs.length}</strong> item${filteredDocs.length === 1 ? '' : 's'}`;
 
       if (state.mode === 'search') {
         leftSearchFilter.classList.remove('hidden');
@@ -776,14 +1112,24 @@
       }
     }
 
+    function docMatchesPill(doc, pillCode) {
+      if (!pillCode) return true;
+      const series = ` ${doc.series || ''} `.toUpperCase();
+      const number = (doc.number || '').toUpperCase();
+      const code = pillCode.toUpperCase();
+      return series.includes(` ${code} `) || number.startsWith(code);
+    }
+
     function getFilteredDocs() {
       return DOCUMENTS.filter(doc => {
         const q = state.filters.query.trim().toLowerCase();
-        const matchQuery = !q || doc.number.toLowerCase().includes(q) || doc.title.toLowerCase().includes(q);
+        const haystack = `${doc.number} ${doc.title} ${doc.subLabel} ${doc.series}`.toLowerCase();
+        const matchQuery = !q || haystack.includes(q);
         const matchCat = state.filters.category === 'All' || doc.category === state.filters.category;
         const matchAcc = state.filters.access === 'All' || doc.access === state.filters.access;
-        const matchSer = state.filters.series === 'All' || doc.series === state.filters.series;
-        return matchQuery && matchCat && matchAcc && matchSer;
+        const matchPills = state.filters.seriesSet.size === 0 ||
+          [...state.filters.seriesSet].some(code => docMatchesPill(doc, code));
+        return matchQuery && matchCat && matchAcc && matchPills;
       });
     }
 
@@ -857,7 +1203,7 @@
             : 'border-neutral-600/50 hover:border-amber-400/70'
         }`;
         btn.innerHTML = `
-          <div class="font-bold text-xs text-amber-500">${doc.number}</div>
+          <div class="font-bold text-xs text-amber-400">${doc.number}</div>
           <div class="text-xs line-clamp-2 mt-0.5">${doc.title}</div>
         `;
         btn.addEventListener('click', () => openResultInWebViewer(doc.id, btn, false));
@@ -1033,7 +1379,7 @@
           btn.type = 'button';
           btn.className = 'w-full text-left p-3 rounded border border-neutral-600/60 hover:border-amber-400 transition';
           btn.innerHTML = `
-            <div class="text-xs font-bold text-amber-500">${tpl.code}</div>
+            <div class="text-xs font-bold text-amber-400">${tpl.code}</div>
             <div class="text-xs opacity-85 mt-0.5 line-clamp-1">${tpl.title}</div>
           `;
           btn.addEventListener('click', () => openFormTemplate(tpl.id, {}));
@@ -1074,7 +1420,7 @@
         jumpBtn.className = 'w-full text-left px-2.5 py-2 rounded hover:bg-amber-400/15 flex items-center justify-between gap-2 transition';
         jumpBtn.innerHTML = `
           <span class="truncate">${idx + 1}. ${field.label}</span>
-          <span class="text-[10px] text-amber-500 font-mono">JUMP</span>
+          <span class="text-[10px] text-amber-400 font-mono">JUMP</span>
         `;
         jumpBtn.addEventListener('click', () => {
           const targetWrap = document.getElementById(`wrap-${field.id}`);
@@ -1159,29 +1505,42 @@
     });
     document.getElementById('filter-category').addEventListener('change', e => {
       state.filters.category = e.target.value;
+      state.filters.seriesSet.clear();
+      updatePillStyles();
       renderLayout();
     });
     document.getElementById('filter-access').addEventListener('change', e => {
       state.filters.access = e.target.value;
       renderLayout();
     });
+
+    // Multi-Select Series & Category Pills (APDCard behavior)
     document.querySelectorAll('.series-pill').forEach(pill => {
       pill.addEventListener('click', () => {
-        state.filters.series = pill.dataset.series;
-        document.querySelectorAll('.series-pill').forEach(p => {
-          p.className = p.dataset.series === state.filters.series
-            ? 'series-pill px-2.5 py-1 text-xs rounded-full bg-amber-400 text-neutral-950 font-semibold'
-            : 'series-pill px-2.5 py-1 text-xs rounded-full bg-neutral-700 hover:bg-neutral-600 text-neutral-100';
-        });
+        const val = pill.dataset.pill;
+        if (val === '') {
+          state.filters.seriesSet.clear();
+        } else if (state.filters.seriesSet.has(val)) {
+          state.filters.seriesSet.delete(val);
+        } else {
+          state.filters.seriesSet.add(val);
+          state.filters.category = 'All';
+          document.getElementById('filter-category').value = 'All';
+        }
+        updatePillStyles();
         renderLayout();
       });
     });
 
     document.getElementById('reset-filters-btn').addEventListener('click', () => {
-      state.filters = { query: '', category: 'All', access: 'All', series: 'All' };
+      state.filters.query = '';
+      state.filters.category = 'All';
+      state.filters.access = 'All';
+      state.filters.seriesSet.clear();
       document.getElementById('filter-query').value = '';
       document.getElementById('filter-category').value = 'All';
       document.getElementById('filter-access').value = 'All';
+      updatePillStyles();
       renderLayout();
     });
 
