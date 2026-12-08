@@ -44,7 +44,7 @@
       --army-highlight-green: #2DAA27;
       --army-highlight-red: #CF0000;
 
-      /* Dynamic Theme Defaults (Dark Mode) */
+      /* Dynamic Theme Defaults (Dark Mode = #221F20) */
       --theme-bg: #221F20;
       --theme-text: #FFFFFF;
       --theme-surface: #1c1a19;
@@ -63,11 +63,21 @@
       --max: 1360px;
     }
 
-    /* Light Theme Overrides (Gray 2 = #D5D5D7) */
-    [data-theme="light"] {
+    /* Mid Theme Overrides (Gray 02 = #D5D5D7) */
+    [data-theme="mid"] {
       --theme-bg: var(--army-gray-02);
       --theme-text: #000000;
       --theme-surface: #e4e4e6;
+      --theme-border: #727365;
+      --theme-muted: #565557;
+      --theme-accent: #2F372F;
+    }
+
+    /* Light Theme Overrides (White = #FFFFFF) */
+    [data-theme="light"] {
+      --theme-bg: var(--army-white);
+      --theme-text: #000000;
+      --theme-surface: #f4f4f5;
       --theme-border: #727365;
       --theme-muted: #565557;
       --theme-accent: #2F372F;
@@ -304,6 +314,7 @@
       right: -10px;
     }
 
+    [data-theme="mid"] .nav-submenu,
     [data-theme="light"] .nav-submenu {
       background-color: var(--army-white);
       color: var(--army-black);
@@ -337,6 +348,9 @@
       color: var(--army-gold);
       outline: none;
     }
+    [data-theme="mid"] .nav-menu-link:hover,
+    [data-theme="mid"] .nav-menu-link:focus-visible,
+    [data-theme="mid"] .nav-menu-item.sub-open > .nav-menu-link,
     [data-theme="light"] .nav-menu-link:hover,
     [data-theme="light"] .nav-menu-link:focus-visible,
     [data-theme="light"] .nav-menu-item.sub-open > .nav-menu-link {
@@ -387,32 +401,64 @@
       font-weight: 750;
     }
 
-    .theme-toggle {
+    /* 3-Mode Theme Stepper ( -  [icon]  + ) */
+    .theme-stepper {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.25rem;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
+      gap: 0.35rem;
       flex-shrink: 0;
+      user-select: none;
     }
-    .theme-toggle:hover { background: transparent; }
-
-    #theme-icon {
+    .theme-step-btn {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--army-white);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      line-height: 1;
+      padding: 0;
+      transition: color 140ms ease, background-color 140ms ease, opacity 140ms ease, transform 100ms ease;
     }
-    #theme-icon img {
-      height: 35px;
-      width: auto;
+    .theme-step-btn:hover:not(:disabled) {
+      color: var(--army-gold);
+      background-color: rgba(255, 204, 1, 0.14);
+    }
+    .theme-step-btn:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+    .theme-step-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+    .theme-step-btn svg {
+      width: 16px;
+      height: 16px;
       display: block;
     }
-    #theme-icon .icon-hover { display: none; }
-    .theme-toggle:hover #theme-icon .icon-default { display: none; }
-    .theme-toggle:hover #theme-icon .icon-hover { display: block; }
+    .theme-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.2rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 140ms ease;
+    }
+    .theme-icon-btn:hover {
+      transform: scale(1.06);
+    }
+    .theme-icon-btn img {
+      height: 34px;
+      width: 34px;
+      object-fit: contain;
+      display: block;
+    }
 
     /* ==================== APD LOGO LOCKUP (THIN / LIGHT STYLE) ==================== */
     .apd-hero-logo {
@@ -461,10 +507,14 @@
       font-weight: 400;
       font-style: normal;
     }
+    [data-theme="mid"] .apd-hero-acronym,
+    [data-theme="mid"] .apd-hero-words,
     [data-theme="light"] .apd-hero-acronym,
     [data-theme="light"] .apd-hero-words {
       color: var(--army-black);
     }
+    [data-theme="mid"] .apd-hero-a,
+    [data-theme="mid"] .apd-hero-words-top,
     [data-theme="light"] .apd-hero-a,
     [data-theme="light"] .apd-hero-words-top {
       color: var(--army-gold);
@@ -540,10 +590,15 @@
       gap: 10px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
-    [data-theme="light"] .apd-search-box {
+    [data-theme="mid"] .apd-search-box {
       background-color: var(--army-white);
       color: var(--army-black);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    [data-theme="light"] .apd-search-box {
+      background-color: var(--army-white);
+      color: var(--army-black);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
     }
 
     /* ASK Mode Bar Styling */
@@ -554,11 +609,12 @@
       color: #000000;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
     }
+    [data-theme="mid"] .apd-search-box.ask-mode,
     [data-theme="light"] .apd-search-box.ask-mode {
       background-color: var(--army-gold);
       color: #000000;
       border-color: #000000;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
 
     /* Left Lead Icon */
@@ -571,6 +627,7 @@
       align-items: center;
       justify-content: center;
     }
+    [data-theme="mid"] .apd-lead-icon,
     [data-theme="light"] .apd-lead-icon {
       color: #8c8c8c;
     }
@@ -599,9 +656,11 @@
     .apd-search-input:focus {
       outline: none;
     }
+    [data-theme="mid"] .apd-search-input,
     [data-theme="light"] .apd-search-input {
       color: var(--army-black);
     }
+    [data-theme="mid"] .apd-search-input::placeholder,
     [data-theme="light"] .apd-search-input::placeholder {
       color: #9ca3af;
     }
@@ -619,6 +678,7 @@
       flex-shrink: 0;
       transition: height 180ms ease;
     }
+    [data-theme="mid"] .apd-search-divider,
     [data-theme="light"] .apd-search-divider {
       background-color: #404040;
     }
@@ -646,9 +706,11 @@
     .apd-category-trigger:hover {
       color: var(--army-gold);
     }
+    [data-theme="mid"] .apd-category-trigger,
     [data-theme="light"] .apd-category-trigger {
       color: var(--army-black);
     }
+    [data-theme="mid"] .apd-category-trigger:hover,
     [data-theme="light"] .apd-category-trigger:hover {
       color: #000000;
     }
@@ -686,10 +748,11 @@
     .apd-category-menu.open {
       display: block;
     }
+    [data-theme="mid"] .apd-category-menu,
     [data-theme="light"] .apd-category-menu {
       background-color: var(--army-white);
       color: var(--army-black);
-      border: 1px solid #d4d4d4;
+      border: 1px solid #c5c5c7;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
     }
 
@@ -713,6 +776,8 @@
       color: var(--army-gold);
       outline: none;
     }
+    [data-theme="mid"] .apd-category-option:hover,
+    [data-theme="mid"] .apd-category-option:focus-visible,
     [data-theme="light"] .apd-category-option:hover,
     [data-theme="light"] .apd-category-option:focus-visible {
       background-color: rgba(255, 204, 1, 0.18);
@@ -722,6 +787,7 @@
       color: var(--army-gold);
       font-weight: 600;
     }
+    [data-theme="mid"] .apd-category-option[aria-selected="true"],
     [data-theme="light"] .apd-category-option[aria-selected="true"] {
       color: #c99700;
     }
@@ -730,6 +796,7 @@
       font-weight: 700;
       font-size: 0.95rem;
     }
+    [data-theme="mid"] .apd-check,
     [data-theme="light"] .apd-check {
       color: #eab308;
     }
@@ -757,13 +824,15 @@
     .apd-btn-search:hover {
       background-color: rgba(255, 204, 1, 0.14);
     }
+    [data-theme="mid"] .apd-btn-search,
     [data-theme="light"] .apd-btn-search {
       background-color: transparent;
       color: var(--army-black);
       border-color: #404040;
     }
+    [data-theme="mid"] .apd-btn-search:hover,
     [data-theme="light"] .apd-btn-search:hover {
-      background-color: rgba(255, 204, 1, 0.14);
+      background-color: rgba(255, 204, 1, 0.18);
       border-color: var(--army-gold);
     }
 
@@ -793,6 +862,7 @@
       color: var(--army-black);
       background-color: var(--army-gold);
     }
+    [data-theme="mid"] .apd-btn-ask,
     [data-theme="light"] .apd-btn-ask {
       border-color: var(--army-black);
       text-shadow:
@@ -801,6 +871,8 @@
         -1px  1px 0 var(--army-black),
          1px  1px 0 var(--army-black);
     }
+    [data-theme="mid"] .apd-btn-ask:hover,
+    [data-theme="mid"] .apd-btn-ask.ask-active,
     [data-theme="light"] .apd-btn-ask:hover,
     [data-theme="light"] .apd-btn-ask.ask-active {
       background-color: var(--army-gold);
@@ -901,6 +973,7 @@
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
       overflow: hidden;
     }
+    [data-theme="mid"] .sd-dialog,
     [data-theme="light"] .sd-dialog {
       background-color: var(--army-white);
       color: var(--army-black);
@@ -919,6 +992,7 @@
       letter-spacing: 0.03em;
       color: var(--army-gold);
     }
+    [data-theme="mid"] .sd-title-group h2,
     [data-theme="light"] .sd-title-group h2 {
       color: var(--army-black);
     }
@@ -961,6 +1035,8 @@
       text-align: left;
       vertical-align: top;
     }
+    [data-theme="mid"] .sd-table th,
+    [data-theme="mid"] .sd-table td,
     [data-theme="light"] .sd-table th,
     [data-theme="light"] .sd-table td {
       border-color: #c5c5c7;
@@ -975,6 +1051,7 @@
       position: sticky;
       top: 0;
     }
+    [data-theme="mid"] .sd-table thead th,
     [data-theme="light"] .sd-table thead th {
       background-color: #ececee;
       color: var(--army-black);
@@ -982,6 +1059,7 @@
     .sd-table tbody tr:nth-child(even) {
       background-color: rgba(255, 255, 255, 0.03);
     }
+    [data-theme="mid"] .sd-table tbody tr:nth-child(even),
     [data-theme="light"] .sd-table tbody tr:nth-child(even) {
       background-color: #f6f6f7;
     }
@@ -994,6 +1072,7 @@
       font-weight: 600;
       padding: 0;
     }
+    [data-theme="mid"] .sd-doc-btn,
     [data-theme="light"] .sd-doc-btn {
       color: #0b5ed7;
     }
@@ -1181,6 +1260,11 @@
         transform: rotate(90deg);
       }
 
+      .theme-stepper {
+        align-self: flex-start;
+        padding: 0.25rem 0;
+      }
+
       .compact-search-wrap.visible {
         max-width: 100%;
         width: 100%;
@@ -1285,12 +1369,43 @@
         <!-- Docked Search Container (Revealed ONLY on Scroll) -->
         <div class="compact-search-wrap" id="compact-search-slot" aria-hidden="true"></div>
 
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle light/dark theme">
-          <span id="theme-icon" aria-hidden="true">
-            <img src="../assets/DarkOff.png" alt="" class="icon-default">
-            <img src="../assets/DarkOn.png" alt="" class="icon-hover">
-          </span>
-        </button>
+        <!-- 3-Mode Theme Stepper: [ - ]  [ icon ]  [ + ] -->
+        <div class="theme-stepper" role="group" aria-label="Theme brightness">
+          <button
+            type="button"
+            class="theme-step-btn"
+            id="theme-darker"
+            aria-label="Darker theme"
+            title="Darker theme"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="theme-icon-btn"
+            id="theme-cycle"
+            aria-label="Theme: Dark. Click to cycle theme."
+            title="Theme: Dark (click to cycle)"
+          >
+            <img id="theme-icon-img" src="../assets/Dark.png" alt="">
+          </button>
+
+          <button
+            type="button"
+            class="theme-step-btn"
+            id="theme-lighter"
+            aria-label="Lighter theme"
+            title="Lighter theme"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -2361,38 +2476,61 @@
 
   <script>
     (function () {
-      const toggleBtn = document.getElementById('theme-toggle');
-      const themeIcon = document.getElementById('theme-icon');
+      const THEMES = {
+        dark:  { label: 'Dark',  icon: '../assets/Dark.png' },
+        mid:   { label: 'Mid',   icon: '../assets/Mid.png' },
+        light: { label: 'Light', icon: '../assets/Light.png' }
+      };
+      const ORDER = ['dark', 'mid', 'light'];
+
       const root = document.documentElement;
+      const darkerBtn = document.getElementById('theme-darker');
+      const lighterBtn = document.getElementById('theme-lighter');
+      const cycleBtn = document.getElementById('theme-cycle');
+      const iconImg = document.getElementById('theme-icon-img');
 
       function applyTheme(theme) {
-        if (theme === 'light') {
-          root.setAttribute('data-theme', 'light');
-          if (themeIcon) {
-            themeIcon.innerHTML =
-              '<img src="../assets/LightOn.png" alt="" class="icon-default">' +
-              '<img src="../assets/LightOff.png" alt="" class="icon-hover">';
-          }
-          toggleBtn?.setAttribute('aria-label', 'Switch to dark theme');
-        } else {
-          root.setAttribute('data-theme', 'dark');
-          if (themeIcon) {
-            themeIcon.innerHTML =
-              '<img src="../assets/DarkOn.png" alt="" class="icon-default">' +
-              '<img src="../assets/DarkOff.png" alt="" class="icon-hover">';
-          }
-          toggleBtn?.setAttribute('aria-label', 'Switch to light theme');
+        const validTheme = ORDER.includes(theme) ? theme : 'dark';
+        const idx = ORDER.indexOf(validTheme);
+        const cfg = THEMES[validTheme];
+
+        root.setAttribute('data-theme', validTheme);
+        localStorage.setItem('apd-theme', validTheme);
+
+        if (iconImg) {
+          iconImg.src = cfg.icon;
+        }
+        if (cycleBtn) {
+          cycleBtn.setAttribute('aria-label', `Theme: ${cfg.label}. Click to cycle theme.`);
+          cycleBtn.title = `Theme: ${cfg.label} (click to cycle)`;
+        }
+        if (darkerBtn) {
+          darkerBtn.disabled = idx === 0;
+        }
+        if (lighterBtn) {
+          lighterBtn.disabled = idx === ORDER.length - 1;
         }
       }
 
       const savedTheme = localStorage.getItem('apd-theme') || 'dark';
       applyTheme(savedTheme);
 
-      toggleBtn?.addEventListener('click', () => {
-        const currentTheme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-        const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
-        localStorage.setItem('apd-theme', nextTheme);
-        applyTheme(nextTheme);
+      darkerBtn?.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme') || 'dark';
+        const idx = ORDER.indexOf(current);
+        if (idx > 0) applyTheme(ORDER[idx - 1]);
+      });
+
+      lighterBtn?.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme') || 'dark';
+        const idx = ORDER.indexOf(current);
+        if (idx < ORDER.length - 1) applyTheme(ORDER[idx + 1]);
+      });
+
+      cycleBtn?.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme') || 'dark';
+        const idx = ORDER.indexOf(current);
+        applyTheme(ORDER[(idx + 1) % ORDER.length]);
       });
     })();
   </script>
