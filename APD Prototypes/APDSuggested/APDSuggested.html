@@ -357,6 +357,9 @@
       border-right: 1px solid #737373;
       line-height: 1;
     }
+    [data-theme="light"] .apd-acronym {
+      color: var(--army-black);
+    }
     .apd-title {
       padding-left: 22px;
       font-size: 25px;
@@ -633,12 +636,7 @@
       text-align: center;
     }
     [data-theme="light"] .toolkit-heading {
-      color: var(--army-gold);
-      text-shadow:
-        -1px -1px 0 var(--army-black),
-         1px -1px 0 var(--army-black),
-        -1px  1px 0 var(--army-black),
-         1px  1px 0 var(--army-black);
+      color: var(--army-black);
     }
 
     /* Pill View Styling */
@@ -680,6 +678,9 @@
       border-color: var(--army-gold);
       font-weight: 750;
     }
+    [data-theme="light"] .hp-pill-btn.active {
+      border-color: var(--army-black);
+    }
 
     .hp-pill-panel {
       background-color: var(--hp-pill-panel-bg);
@@ -688,6 +689,9 @@
       border-radius: 16px;
       padding: 2rem 1.75rem;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    [data-theme="light"] .hp-pill-panel {
+      border: 3px solid var(--army-black);
     }
 
     .hp-pill-panel-title {
