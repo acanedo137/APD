@@ -1,0 +1,3027 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APD Concept C</title>
+  <style>
+    @font-face {
+      font-family: 'G.I.';
+      src: url('../assets/fonts/GI-400.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'G.I.';
+      src: url('../assets/fonts/GI-530.otf') format('opentype');
+      font-weight: 530;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'G.I.';
+      src: url('../assets/fonts/GI-750.otf') format('opentype');
+      font-weight: 750;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      /* Existing Brand Colors */
+      --army-black: #221F20;
+      --army-gold: #FFCC01;
+      --army-white: #FFFFFF;
+      --army-green: #2F372F;
+      --army-tan: #F1E4C7;
+      --army-field-01: #727365;
+      --army-field-02: #BFBBA6;
+      --army-gray-01: #565557;
+      --army-gray-02: #D5D5D7;
+      --army-highlight-orange: #F16521;
+      --army-highlight-green: #2DAA27;
+      --army-highlight-red: #CF0000;
+
+      /* Dynamic Theme Defaults (Dark Mode = #221F20) */
+      --theme-bg: #221F20;
+      --theme-text: #FFFFFF;
+      --theme-surface: #1c1a19;
+      --theme-border: #727365;
+      --theme-muted: #a3a3a3;
+      --theme-accent: #FFCC01;
+
+      /* Banner & Footer Colors */
+      --hp1-banner-bg: #000000;
+      --hp1-yellow: #fce373;
+      --hp1-btn-gray: #dcdcdc;
+      --hp1-footer-bg: #1b1b1b;
+      --hp1-footer-sub: #232722;
+      --hp1-seal-gold: #d4af37;
+      --hp1-ice-blue: #6bb6e8;
+      --max: 1360px;
+    }
+
+    /* Mid Theme Overrides (Gray 02 = #D5D5D7) */
+    [data-theme="mid"] {
+      --theme-bg: var(--army-gray-02);
+      --theme-text: #000000;
+      --theme-surface: #e4e4e6;
+      --theme-border: #727365;
+      --theme-muted: #565557;
+      --theme-accent: #2F372F;
+    }
+
+    /* Light Theme Overrides (White = #FFFFFF) */
+    [data-theme="light"] {
+      --theme-bg: var(--army-white);
+      --theme-text: #000000;
+      --theme-surface: #f4f4f5;
+      --theme-border: #727365;
+      --theme-muted: #565557;
+      --theme-accent: #2F372F;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--theme-bg);
+      color: var(--theme-text);
+      font-family: 'GI-Upright', Arial, sans-serif;
+      font-weight: 530;
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    button, input, select { font: inherit; letter-spacing: 0; }
+    button { cursor: pointer; }
+    a { text-decoration: none; color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--army-gold);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* 1. Official Government Banner */
+    .gov {
+      background-color: var(--hp1-banner-bg);
+      border-bottom: 1px solid #262626;
+      font-size: 0.75rem;
+      padding: 0.375rem 1rem;
+    }
+    .gov-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .gov-flag {
+      width: 16px;
+      height: 12px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .gov-text { color: var(--army-white); }
+    .gov-link { color: var(--army-gold); text-decoration: underline; }
+    .gov-link:hover { color: var(--army-gold); }
+
+    /* 2. Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--army-black);
+      border-bottom: 1px solid var(--army-field-01);
+    }
+    .topbar-inner {
+      width: 100%;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-right: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      flex-shrink: 0;
+      margin-left: 10px;
+    }
+    .brand img {
+      width: 74px;
+      height: 92px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-title {
+      padding: 0 1rem;
+      border-left: 1px solid var(--army-field-01);
+      color: var(--army-white);
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .brand-title small {
+      display: block;
+      color: var(--army-gold);
+      font-size: 0.72rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      text-shadow:
+        -1px -1px 0 var(--army-black),
+         1px -1px 0 var(--army-black),
+        -1px  1px 0 var(--army-black),
+         1px  1px 0 var(--army-black);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-left: auto;
+      min-width: 0;
+      flex: 1 1 auto;
+      justify-content: flex-end;
+    }
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .nav-item {
+      position: relative;
+    }
+
+    /* Navigation Button Style (from Concept D) */
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: var(--army-white);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 750;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .nav-btn:hover,
+    .nav-btn.active,
+    .nav-btn[aria-expanded="true"] {
+      border-color: var(--army-field-02);
+      background: var(--army-field-01);
+      color: var(--army-gold);
+    }
+    .nav-chevron {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      transition: transform 160ms ease;
+    }
+    .nav-btn[aria-expanded="true"] .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Home Button (from Concept D) */
+    .nav-home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--army-white);
+      padding: 0.42rem 0.58rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .nav-home-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .nav-home-label {
+      display: none;
+    }
+    .nav-home-btn:hover,
+    .nav-home-btn.active {
+      background: var(--army-gold);
+      color: var(--army-black);
+      border-color: var(--army-gold);
+    }
+
+    /* Browse Button (from Concept A) */
+    .browse-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--army-white);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 750;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .browse-btn:hover,
+    .browse-btn.active {
+      border-color: var(--army-field-02);
+      background: var(--army-field-01);
+      color: var(--army-gold);
+    }
+
+    /* Cascading Multi-Level Navigation Dropdowns (Concept C Pop-out Menu) */
+    .nav-submenu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 265px;
+      width: max-content;
+      max-width: 360px;
+      list-style: none;
+      margin: 0;
+      padding: 6px 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--army-gold);
+      background-color: var(--army-black);
+      color: var(--army-white);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58);
+      z-index: 80;
+      overflow: visible;
+    }
+    .nav-submenu.open { display: block; }
+    .nav-submenu.align-right { left: auto; right: 0; }
+
+    .nav-submenu .nav-submenu {
+      top: -7px;
+      left: calc(100% + 2px);
+      right: auto;
+      z-index: 85;
+    }
+    .nav-submenu .nav-submenu::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -10px;
+      width: 12px;
+    }
+    .nav-submenu .nav-submenu.flip-left {
+      left: auto;
+      right: calc(100% + 2px);
+    }
+    .nav-submenu .nav-submenu.flip-left::before {
+      left: auto;
+      right: -10px;
+    }
+
+    [data-theme="mid"] .nav-submenu,
+    [data-theme="light"] .nav-submenu {
+      background-color: var(--army-white);
+      color: var(--army-black);
+      border: 1.5px solid var(--army-gold);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-menu-item { position: relative; }
+    .nav-menu-link {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 8px 14px;
+      text-align: left;
+      font-size: 0.89rem;
+      font-weight: 500;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .nav-menu-link:hover,
+    .nav-menu-link:focus-visible,
+    .nav-menu-item.sub-open > .nav-menu-link {
+      background-color: rgba(255, 204, 1, 0.16);
+      color: var(--army-gold);
+      outline: none;
+    }
+    [data-theme="mid"] .nav-menu-link:hover,
+    [data-theme="mid"] .nav-menu-link:focus-visible,
+    [data-theme="mid"] .nav-menu-item.sub-open > .nav-menu-link,
+    [data-theme="light"] .nav-menu-link:hover,
+    [data-theme="light"] .nav-menu-link:focus-visible,
+    [data-theme="light"] .nav-menu-item.sub-open > .nav-menu-link {
+      background-color: rgba(255, 204, 1, 0.22);
+      color: #8f6900;
+      font-weight: 600;
+    }
+    .nav-sub-arrow {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.85;
+      transition: transform 140ms ease;
+    }
+    .nav-menu-item.sub-open > .nav-menu-link .nav-sub-arrow {
+      opacity: 1;
+      transform: translateX(2px);
+    }
+
+    /* Compact Header Search (Hidden at top, revealed ONLY when scrolled) */
+    .compact-search-wrap {
+      display: flex;
+      align-items: center;
+      flex: 0 0 0px;
+      max-width: 0;
+      width: 0;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transition: max-width 220ms ease, width 220ms ease, flex-basis 220ms ease, opacity 180ms ease;
+    }
+    .compact-search-wrap.visible {
+      flex: 1 1 300px;
+      max-width: 400px;
+      width: clamp(190px, 24vw, 400px);
+      min-width: 180px;
+      opacity: 1;
+      overflow: visible;
+      pointer-events: auto;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--army-field-02);
+      background: transparent;
+      color: var(--army-white);
+      padding: 0.45rem 0.7rem;
+      font-weight: 750;
+    }
+
+    /* 3-Mode Theme Stepper ( -  [icon]  + ) */
+    .theme-stepper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .theme-step-btn {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--army-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: color 140ms ease, background-color 140ms ease, opacity 140ms ease, transform 100ms ease;
+    }
+    .theme-step-btn:hover:not(:disabled) {
+      color: var(--army-gold);
+      background-color: rgba(255, 204, 1, 0.14);
+    }
+    .theme-step-btn:active:not(:disabled) { transform: scale(0.92); }
+    .theme-step-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+    .theme-step-btn svg { width: 16px; height: 16px; display: block; }
+    .theme-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.2rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 140ms ease;
+    }
+    .theme-icon-btn:hover { transform: scale(1.06); }
+    .theme-icon-btn img { height: 34px; width: 34px; object-fit: contain; display: block; }
+
+    /* ==================== APD LOGO LOCKUP ==================== */
+    .apd-hero-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      user-select: none;
+      font-family: 'G.I.', Arial, sans-serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+    .apd-hero-acronym {
+      display: inline-flex;
+      align-items: baseline;
+      font-size: 76px;
+      font-family: 'G.I.', Arial, sans-serif;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      padding-right: 22px;
+      border-right: 1px solid #737373;
+      color: var(--army-white);
+    }
+    .apd-hero-a { color: var(--army-gold); }
+    .apd-hero-words {
+      padding-left: 22px;
+      font-size: 32px;
+      font-family: 'G.I.', Arial, sans-serif;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: 0.1px;
+      text-align: left;
+      color: var(--army-white);
+    }
+    .apd-hero-words-top { color: var(--army-gold); }
+    [data-theme="mid"] .apd-hero-acronym,
+    [data-theme="mid"] .apd-hero-words,
+    [data-theme="light"] .apd-hero-acronym,
+    [data-theme="light"] .apd-hero-words {
+      color: var(--army-black);
+    }
+    [data-theme="mid"] .apd-hero-a,
+    [data-theme="mid"] .apd-hero-words-top,
+    [data-theme="light"] .apd-hero-a,
+    [data-theme="light"] .apd-hero-words-top {
+      color: var(--army-gold);
+      text-shadow:
+        -1px -1px 0 var(--army-black),
+         1px -1px 0 var(--army-black),
+        -1px  1px 0 var(--army-black),
+         1px  1px 0 var(--army-black);
+    }
+
+    /* ==================== SEARCH BAR + FULL ODOMETER TRANSITION ==================== */
+    .apd-search-module {
+      position: relative;
+      width: 100%;
+      max-width: 740px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .main-search-slot {
+      width: 100%;
+      min-height: 114px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .apd-bar-roller {
+      width: 100%;
+      height: 54px;
+      overflow: hidden;
+      position: relative;
+      border-radius: 14px;
+    }
+
+    .apd-bar-strip {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      transform: translateY(0%);
+      transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .apd-bar-strip.no-anim { transition: none !important; }
+    .apd-bar-roller.flip-up .apd-bar-strip { transform: translateY(-50%); }
+
+    .apd-bar-slot {
+      width: 100%;
+      height: 54px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .apd-search-box {
+      position: relative;
+      width: 100%;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid var(--army-gold);
+      background-color: var(--army-gray-02);
+      color: var(--army-gray-01);
+      display: flex;
+      align-items: center;
+      padding: 0 12px 0 16px;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    [data-theme="mid"] .apd-search-box {
+      background-color: var(--army-white);
+      color: var(--army-black);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    [data-theme="light"] .apd-search-box {
+      background-color: var(--army-white);
+      color: var(--army-black);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .apd-search-box.ask-mode {
+      border-radius: 14px;
+      border: 2px solid #000000;
+      background-color: var(--army-gold);
+      color: #000000;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+    }
+    [data-theme="mid"] .apd-search-box.ask-mode,
+    [data-theme="light"] .apd-search-box.ask-mode {
+      background-color: var(--army-gold);
+      color: #000000;
+      border-color: #000000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .apd-lead-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--army-gray-01);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .apd-search-box.ask-mode .apd-lead-icon { color: var(--army-black); }
+    .apd-lead-icon svg { width: 20px; height: 20px; display: block; }
+
+    .apd-search-input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--army-black);
+      font-size: 0.98rem;
+    }
+    .apd-search-input::placeholder { color: var(--army-field-01); }
+    .apd-search-input:focus { outline: none; }
+    .apd-search-box.ask-mode .apd-search-input { color: #000000; }
+    .apd-search-box.ask-mode .apd-search-input::placeholder { color: var(--army-gray-01); }
+
+    .apd-search-divider {
+      width: 1.5px;
+      height: 48%;
+      background-color: var(--army-gray-01);
+      flex-shrink: 0;
+      transition: height 180ms ease;
+    }
+    [data-theme="mid"] .apd-search-divider,
+    [data-theme="light"] .apd-search-divider,
+    .apd-search-box.ask-mode .apd-search-divider {
+      background-color: var(--army-black);
+    }
+
+    .apd-category-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 152px;
+      width: auto;
+      height: 38px;
+      padding: 0 6px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--army-black);
+      font-size: 0.98rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .apd-chevron {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform 160ms ease;
+    }
+    .apd-category-trigger[aria-expanded="true"] .apd-chevron { transform: rotate(180deg); }
+
+    .apd-category-menu {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      min-width: 174px;
+      width: auto;
+      border-radius: 10px;
+      border: 1.5px solid var(--army-gold);
+      background-color: var(--army-gray-02);
+      color: var(--army-black);
+      padding: 6px 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      display: none;
+      z-index: 60;
+    }
+    .apd-category-menu.open { display: block; }
+    [data-theme="mid"] .apd-category-menu,
+    [data-theme="light"] .apd-category-menu {
+      background-color: var(--army-white);
+      color: var(--army-black);
+      border: 1px solid #d4d4d4;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .apd-category-option {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 8px 14px;
+      text-align: left;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .apd-category-option:hover,
+    .apd-category-option:focus-visible {
+      background-color: rgba(255, 204, 1, 0.15);
+      color: var(--army-black);
+      font-weight: 750;
+      outline: none;
+    }
+    .apd-category-option[aria-selected="true"] {
+      color: var(--army-black);
+      font-weight: 750;
+    }
+    .apd-check {
+      color: var(--army-gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      -webkit-text-stroke: 1px var(--army-black, #000000);
+      paint-order: stroke fill;
+    }
+
+    .apd-search-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .apd-btn-search {
+      min-width: 118px;
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 8px;
+      border: 2px solid var(--army-gold);
+      background-color: var(--army-black);
+      color: var(--army-gold);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .apd-btn-search:hover { background-color: rgba(255, 204, 1, 0.14); }
+    [data-theme="mid"] .apd-btn-search,
+    [data-theme="light"] .apd-btn-search {
+      background-color: transparent;
+      color: var(--army-black);
+      border-color: #404040;
+    }
+    [data-theme="mid"] .apd-btn-search:hover,
+    [data-theme="light"] .apd-btn-search:hover {
+      background-color: rgba(255, 204, 1, 0.18);
+      border-color: var(--army-gold);
+    }
+
+    .apd-btn-ask {
+      min-width: 118px;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 8px;
+      border: 2px solid var(--army-gold);
+      background-color: transparent;
+      color: var(--army-gold);
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: filter 140ms ease, box-shadow 140ms ease;
+    }
+    .apd-btn-ask:hover {
+      filter: brightness(1.04);
+      background-color: var(--army-gold);
+      color: var(--army-black);
+    }
+    .apd-btn-ask.ask-active {
+      box-shadow: 0 0 0 2px var(--army-gold);
+      color: var(--army-black);
+      background-color: var(--army-gold);
+    }
+    [data-theme="mid"] .apd-btn-ask,
+    [data-theme="light"] .apd-btn-ask {
+      border-color: var(--army-black);
+      text-shadow:
+        -1px -1px 0 var(--army-black),
+         1px -1px 0 var(--army-black),
+        -1px  1px 0 var(--army-black),
+         1px  1px 0 var(--army-black);
+    }
+    [data-theme="mid"] .apd-btn-ask:hover,
+    [data-theme="mid"] .apd-btn-ask.ask-active,
+    [data-theme="light"] .apd-btn-ask:hover,
+    [data-theme="light"] .apd-btn-ask.ask-active {
+      background-color: var(--army-gold);
+      color: var(--army-black);
+      text-shadow: none;
+    }
+
+    .compact-search-wrap .apd-search-module { max-width: 100%; gap: 0; }
+    .compact-search-wrap .apd-bar-roller,
+    .compact-search-wrap .apd-bar-slot,
+    .compact-search-wrap .apd-search-box { height: 40px; }
+    .compact-search-wrap .apd-bar-roller { border-radius: 10px; }
+    .compact-search-wrap .apd-search-box {
+      border-radius: 10px;
+      padding: 0 8px 0 10px;
+      gap: 6px;
+      box-shadow: none;
+    }
+    .compact-search-wrap .apd-lead-icon { width: 18px; height: 18px; }
+    .compact-search-wrap .apd-lead-icon svg { width: 15px; height: 15px; }
+    .compact-search-wrap .apd-search-input { font-size: 0.8rem; }
+    .compact-search-wrap .apd-category-trigger {
+      min-width: 108px;
+      height: 30px;
+      padding: 0 4px;
+      font-size: 0.84rem;
+      gap: 4px;
+    }
+    .compact-search-wrap .apd-chevron { width: 12px; height: 12px; }
+    .compact-search-wrap .apd-category-menu { top: 46px; min-width: 122px; }
+    .compact-search-wrap .apd-category-option { padding: 7px 12px; font-size: 0.82rem; }
+    .compact-search-wrap .apd-search-actions { display: none; }
+
+    /* Main Workspace Container */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0;
+    }
+
+    /* Home View */
+    .home-view {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6.25rem 1.5rem 4.5rem;
+    }
+    .home-view[hidden] { display: none; }
+
+    /* Dedicated Browse Page View (from Concept A) */
+    .browse-view {
+      width: 100%;
+      padding: 2.25rem 0 4rem;
+    }
+    .browse-view[hidden] { display: none; }
+
+    .browse-page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--theme-border);
+    }
+    .browse-page-header small {
+      display: block;
+      color: var(--army-gold);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    [data-theme="mid"] .browse-page-header small,
+    [data-theme="light"] .browse-page-header small {
+      color: var(--army-black);
+    }
+    .browse-page-header h1 {
+      font-family: 'G.I.', Arial, sans-serif;
+      font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+      font-weight: 750;
+      line-height: 1.15;
+      color: var(--theme-text);
+    }
+    .browse-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border: 1px solid var(--army-field-02);
+      background: var(--army-black);
+      color: var(--army-white);
+      padding: 0.48rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 750;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .browse-back-btn:hover {
+      border-color: var(--army-gold);
+      background: var(--army-gold);
+      color: var(--army-black);
+    }
+
+    /* Concept A Side-by-Side Browse Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .sidebar-filter-box {
+      display: grid;
+      gap: 0.65rem;
+      padding: 0.85rem 0.9rem;
+      background: var(--army-gray-01);
+      border-bottom: 1px solid var(--army-field-01);
+    }
+    .sidebar-select-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .sidebar-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 30px;
+      font-size: 0.82rem;
+      color: var(--army-white);
+    }
+    .sidebar-meta-row strong { color: var(--army-gold); }
+    .sidebar-meta-row .reset-btn {
+      height: 30px;
+      padding: 0 0.65rem;
+      font-size: 0.74rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.25rem;
+      color: var(--army-gray-02);
+      font-size: 0.7rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      border: 1px solid var(--army-field-02);
+      padding: 0 0.6rem;
+      background: var(--army-white);
+      color: var(--army-black);
+      font-size: 0.85rem;
+      text-transform: none;
+    }
+    .reset-btn {
+      border: 1px solid var(--army-field-02);
+      background: var(--army-black);
+      color: var(--army-white);
+      height: 38px;
+      padding: 0 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 750;
+    }
+    .reset-btn:hover {
+      border-color: var(--army-gold);
+      color: var(--army-gold);
+    }
+
+    .pill-table-card {
+      border: 1px solid var(--army-gray-01);
+      background: var(--army-gray-01);
+    }
+    .pill-table {
+      width: 100%;
+      min-width: 0;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .pill-table thead th {
+      padding: 0.72rem 0.9rem;
+      background: var(--army-gray-01);
+      color: var(--army-white);
+      border-bottom: 1px solid var(--army-field-01);
+      font-size: 0.74rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+    .pill-table tbody tr { border-bottom: 1px solid var(--army-field-01); }
+    .pill-table tbody tr:last-child { border-bottom: 0; }
+    .pill-table td { padding: 0.75rem 0.9rem; vertical-align: top; }
+
+    .pill-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .pill-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .pill-header-btn {
+      padding: 0.2rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 750;
+      text-transform: none;
+    }
+
+    .pill-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      color: var(--army-field-02);
+      font-size: 0.7rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+    .pill-accordion summary::-webkit-details-marker { display: none; }
+    .pill-accordion summary::after {
+      content: "▾";
+      font-size: 0.85rem;
+      color: var(--army-field-02);
+      transition: transform 150ms ease;
+    }
+    .pill-accordion:not([open]) summary::after { transform: rotate(-90deg); }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+    .pill {
+      border: 1px solid var(--army-field-02);
+      border-radius: 9999px;
+      padding: 0.28rem 0.68rem;
+      background: var(--army-gray-01);
+      color: var(--army-white);
+      font-size: 0.76rem;
+      font-weight: 750;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: background-color 140ms linear, color 140ms linear, border-color 140ms linear;
+    }
+    .pill:hover {
+      border-color: var(--army-gold);
+      color: var(--army-gold);
+    }
+    .pill[aria-pressed="true"] {
+      border-color: var(--army-field-02);
+      background: var(--army-field-02);
+      color: var(--army-black);
+    }
+    .pill[data-access="CAC"] { border-style: dashed; }
+
+    .pub-shell {
+      border: 1px solid var(--army-field-01);
+      background: var(--army-gray-01);
+      min-width: 0;
+    }
+    .table-wrap { overflow-x: auto; }
+    .pub-table {
+      width: 100%;
+      min-width: 740px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .pub-table th {
+      padding: 0.68rem 0.9rem;
+      background: var(--army-gray-01);
+      color: var(--army-white);
+      border-bottom: 1px solid var(--army-field-01);
+      font-size: 0.7rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .pub-table th button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-transform: uppercase;
+    }
+    .pub-table th button:hover { color: var(--army-gold); }
+    .pub-table td {
+      padding: 0.82rem 0.9rem;
+      border-bottom: 1px solid rgba(191, 187, 166, 0.2);
+      color: var(--army-white);
+      font-size: 0.86rem;
+      vertical-align: middle;
+    }
+    .pub-table tbody tr:last-child td { border-bottom: 0; }
+    .pub-table tbody tr:hover td { background: var(--army-field-01); }
+
+    .pub-num {
+      color: var(--army-gold);
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .pub-series {
+      display: block;
+      color: var(--army-field-02);
+      font-size: 0.73rem;
+    }
+    .pub-title { font-weight: 750; }
+    .file-actions {
+      display: inline-flex;
+      gap: 0.4rem;
+    }
+    .file-btn {
+      border: 1px solid var(--army-field-02);
+      padding: 0.28rem 0.55rem;
+      color: var(--army-white);
+      background: transparent;
+      font-size: 0.75rem;
+      font-weight: 750;
+    }
+    .file-btn:hover {
+      border-color: var(--army-gold);
+      background: var(--army-gold);
+      color: var(--army-black);
+    }
+    .empty {
+      display: none;
+      margin: 0;
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--army-gray-02);
+      font-size: 0.9rem;
+    }
+    .empty.show { display: block; }
+
+    /* Strategic Documents Dialog Modal */
+    .sd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .sd-backdrop.open { display: flex; }
+    .sd-dialog {
+      width: min(1060px, 100%);
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      border: 1.5px solid var(--army-gold);
+      background-color: var(--army-black);
+      color: var(--army-white);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
+      overflow: hidden;
+    }
+    [data-theme="mid"] .sd-dialog,
+    [data-theme="light"] .sd-dialog {
+      background-color: var(--army-white);
+      color: var(--army-black);
+    }
+    .sd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.35rem;
+      border-bottom: 1px solid var(--army-field-01);
+    }
+    .sd-title-group h2 {
+      font-size: 1.2rem;
+      font-weight: 750;
+      letter-spacing: 0.03em;
+      color: var(--army-gold);
+    }
+    [data-theme="mid"] .sd-title-group h2,
+    [data-theme="light"] .sd-title-group h2 {
+      color: var(--army-black);
+    }
+    .sd-title-group p { font-size: 0.82rem; color: var(--theme-muted); margin-top: 2px; }
+    .sd-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1.5px solid var(--army-field-01);
+      background: transparent;
+      color: inherit;
+      font-size: 1.25rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sd-close:hover {
+      border-color: var(--army-gold);
+      background: var(--army-gold);
+      color: var(--army-black);
+    }
+    .sd-table-wrap { overflow: auto; padding: 1rem 1.35rem 1.35rem; }
+    .sd-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .sd-table th, .sd-table td {
+      border: 1px solid #404040;
+      padding: 0.58rem 0.72rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    [data-theme="mid"] .sd-table th,
+    [data-theme="mid"] .sd-table td,
+    [data-theme="light"] .sd-table th,
+    [data-theme="light"] .sd-table td {
+      border-color: #c5c5c7;
+    }
+    .sd-table thead th {
+      background-color: #161414;
+      color: var(--army-gold);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      position: sticky;
+      top: 0;
+    }
+    [data-theme="mid"] .sd-table thead th,
+    [data-theme="light"] .sd-table thead th {
+      background-color: #ececee;
+      color: var(--army-black);
+    }
+    .sd-table tbody tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.03); }
+    [data-theme="mid"] .sd-table tbody tr:nth-child(even),
+    [data-theme="light"] .sd-table tbody tr:nth-child(even) {
+      background-color: #f6f6f7;
+    }
+    .sd-doc-btn {
+      border: 0;
+      background: transparent;
+      color: var(--army-gold);
+      text-align: left;
+      text-decoration: underline;
+      font-weight: 600;
+      padding: 0;
+    }
+    [data-theme="mid"] .sd-doc-btn,
+    [data-theme="light"] .sd-doc-btn {
+      color: #0b5ed7;
+    }
+
+    /* Footer */
+    footer.hp1-footer {
+      background-color: var(--army-black);
+      border-top: 1px solid #404040;
+      font-size: 0.75rem;
+      color: var(--army-white);
+    }
+    .footer-main {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0.5rem 1.5rem 0.10rem;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2rem;
+      row-gap: 0.75rem;
+      align-items: center;
+    }
+    .footer-col-seals {
+      grid-column: span 4 / span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .seal-row { display: flex; align-items: center; gap: 0.75rem; }
+    .seal-badge { height: 44px; width: auto; display: block; flex-shrink: 0; }
+
+    .footer-col-contact {
+      grid-column: span 4 / span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .footer-col-contact h3 {
+      margin: 0;
+      padding-left: 1.5rem;
+      font-weight: 700;
+      color: var(--army-white);
+      font-size: 0.875rem;
+    }
+    .contact-row { display: flex; align-items: flex-start; gap: 0.625rem; }
+    .contact-row.center { align-items: center; }
+    .contact-row svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--army-white);
+      margin-top: 2px;
+    }
+    .contact-row.center svg { margin-top: 0; }
+    .contact-row p { margin: 0; line-height: 1.35; }
+    .contact-row a:hover { text-decoration: underline; }
+
+    .footer-col-ice { grid-column: span 2 / span 2; display: flex; justify-content: center; }
+    .ice-link { display: inline-flex; flex-direction: column; align-items: center; user-select: none; }
+    .ice-logo { max-height: 60px; width: auto; display: block; }
+
+    .footer-col-policy { grid-column: span 2 / span 2; }
+    .policy-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      text-align: right;
+      color: var(--army-white);
+    }
+    .policy-list a:hover { text-decoration: underline; }
+
+    .footer-bottom {
+      background-color: var(--army-black);
+      border-top: 1px solid #262626;
+      padding: 0.625rem 1rem;
+    }
+    .footer-bottom-inner {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding-top: 0.50rem;
+      border-top: 0.5px solid var(--army-gray-01);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem 1.25rem;
+      font-size: 0.75rem;
+      color: var(--army-white);
+    }
+    .footer-bottom-inner a:hover { text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      z-index: 95;
+      right: 1rem;
+      bottom: 1rem;
+      padding: 0.7rem 0.95rem;
+      border: 1px solid var(--army-black);
+      background: var(--army-gold);
+      color: var(--army-black);
+      font-size: 0.84rem;
+      font-weight: 750;
+      transform: translateY(160%);
+      transition: transform 160ms linear;
+    }
+    .toast.show { transform: translateY(0); }
+
+    @media (max-width: 1180px) {
+      .nav-btn, .browse-btn { padding: 0.38rem 0.55rem; font-size: 0.82rem; }
+      .nav-home-btn { padding: 0.34rem 0.48rem; }
+      .compact-search-wrap.visible { max-width: 280px; min-width: 165px; }
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .topbar-inner { padding-right: 16px; min-height: 92px; flex-wrap: wrap; padding-top: 0.5rem; padding-bottom: 0.5rem; margin-left: 12px; }
+      .brand img { width: 64px; height: 80px; }
+      .brand-title { font-size: 0.95rem; padding-left: 0.75rem; }
+      .menu-toggle { display: inline-block; margin-left: auto; }
+      .topbar-right {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--army-field-01);
+      }
+      .topbar-right.open { display: flex; }
+      .nav-list { flex-direction: column; align-items: stretch; }
+      .nav-btn, .browse-btn { text-align: left; width: 100%; justify-content: space-between; }
+      .nav-home-btn { justify-content: flex-start; width: 100%; padding: 0.45rem 0.78rem; }
+      .nav-home-label { display: inline; }
+
+      .nav-submenu,
+      .nav-submenu .nav-submenu,
+      .nav-submenu .nav-submenu.flip-left {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 4px 0 6px 12px;
+        padding: 4px 0;
+        border-radius: 0;
+        border-width: 0 0 0 2px;
+        box-shadow: none;
+      }
+      .nav-submenu .nav-submenu::before { display: none; }
+      .nav-menu-item.sub-open > .nav-menu-link .nav-sub-arrow { transform: rotate(90deg); }
+
+      .theme-stepper { align-self: flex-start; padding: 0.25rem 0; }
+      .compact-search-wrap.visible { max-width: 100%; width: 100%; }
+
+      .apd-hero-logo { margin-bottom: 1.5rem; }
+      .apd-hero-acronym { font-size: 54px; padding-right: 16px; }
+      .apd-hero-words { font-size: 22px; padding-left: 16px; }
+
+      .apd-bar-roller, .apd-bar-slot, .apd-search-box { height: 50px; }
+      .apd-category-trigger { min-width: 116px; font-size: 0.84rem; }
+      .apd-category-menu { min-width: 138px; width: auto; }
+
+      .footer-col-seals, .footer-col-contact, .footer-col-ice, .footer-col-policy {
+        grid-column: span 12 / span 12;
+      }
+      .footer-col-ice { justify-content: flex-start; }
+      .policy-list { text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Official Government Banner -->
+  <div class="gov">
+    <div class="gov-inner">
+      <svg class="gov-flag" viewBox="0 0 7410 3900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="7410" height="3900" fill="#b22234"/>
+        <path d="M0,450H7410m0,600H0m0,600H7410m0,600H0m0,600H7410m0,600H0" stroke="#fff" stroke-width="300"/>
+        <rect width="2964" height="2100" fill="#3c3b6e"/>
+      </svg>
+      <span class="gov-text">An official website of the United States government</span>
+      <a href="#top" class="gov-link" data-util>Here's how you know</a>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Top Bar -->
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" id="brand-reset">
+        <img id="brand-logo" src="../assets/ArmyLogo.jpg" width="150" height="150" alt="U.S. Army">
+        <span class="brand-title">
+          <small>Department of the Army</small>
+          Army Publishing Directorate
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="topbar-right">Menu</button>
+
+      <div class="topbar-right" id="topbar-right">
+        <nav aria-label="Primary">
+          <ul class="nav-list" id="primary-nav-list">
+            <li class="nav-item">
+              <button class="nav-btn" type="button" data-group-jump="Forms" aria-haspopup="true" aria-expanded="false">
+                <span>Forms</span>
+                <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" type="button" data-group-jump="Publications" aria-haspopup="true" aria-expanded="false">
+                <span>Publications</span>
+                <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" type="button" data-group-jump="Strategic Documents">
+                <span>Strategic Documents</span>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" type="button" data-group-jump="Resources" aria-haspopup="true" aria-expanded="false">
+                <span>Resources</span>
+                <svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+            </li>
+            <li>
+              <button class="browse-btn" id="browse-btn" type="button">Browse</button>              
+            </li>
+          </ul>
+        </nav>
+
+        <button
+                class="nav-home-btn"
+                id="nav-home-btn"
+                type="button"
+                aria-label="Home — Back to top"
+                title="Back to top of homepage"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10.5L12 3l9 7.5"></path>
+                  <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+                </svg>
+                <span class="nav-home-label">Home</span>
+              </button>
+
+        <!-- Docked Search Container (Revealed ONLY on Scroll) -->
+        <div class="compact-search-wrap" id="compact-search-slot" aria-hidden="true"></div>
+
+        <!-- 3-Mode Theme Stepper: [ - ]  [ icon ]  [ + ] -->
+        <div class="theme-stepper" role="group" aria-label="Theme brightness">
+          <button type="button" class="theme-step-btn" id="theme-darker" aria-label="Darker theme" title="Darker theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="theme-icon-btn" id="theme-cycle" aria-label="Theme: Dark. Click to cycle theme." title="Theme: Dark (click to cycle)">
+            <img id="theme-icon-img" src="../assets/Dark.png" alt="">
+          </button>
+
+          <button type="button" class="theme-step-btn" id="theme-lighter" aria-label="Lighter theme" title="Lighter theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main>
+    <!-- VIEW 1: HOMEPAGE -->
+    <section class="home-view" id="home-view">
+      <!-- Centered APD Lockup Above Search Bar -->
+      <div class="apd-hero-logo" id="apd-hero-logo" aria-label="APD Army Publishing Directorate">
+        <span class="apd-hero-acronym">
+          <span class="apd-hero-a">A</span><span id="apd-hero-acronym-rest">PD</span>
+        </span>
+        <div class="apd-hero-words">
+          <div class="apd-hero-words-top" id="apd-hero-line-1">Army</div>
+          <div id="apd-hero-line-2">Publishing</div>
+          <div id="apd-hero-line-3">Directorate</div>
+        </div>
+      </div>
+
+      <!-- Primary Search Slot -->
+      <div id="main-search-slot" class="main-search-slot">
+        <div class="apd-search-module" id="apd-search-module">
+          <div class="apd-bar-roller" id="apd-bar-roller">
+            <div class="apd-bar-strip" id="apd-bar-strip">
+              <!-- Slot 1: Standard Search Bar -->
+              <div class="apd-bar-slot" id="slot-standard">
+                <form class="apd-search-box" id="apd-search-form-standard" role="search">
+                  <span class="apd-lead-icon" aria-hidden="true">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <circle cx="11" cy="11" r="7"></circle>
+                      <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                    </svg>
+                  </span>
+                  <label class="sr-only" for="apd-search-input-standard">Search by Title, Number, or Keyword...</label>
+                  <input type="text" id="apd-search-input-standard" class="apd-search-input" placeholder="Search by Title, Number, or Keyword ..." autocomplete="off" />
+                  <span class="apd-search-divider" aria-hidden="true"></span>
+                  <button type="button" class="apd-category-trigger" id="apd-category-trigger-standard" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="apd-category-label">All Categories</span>
+                    <svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </button>
+                </form>
+              </div>
+
+              <!-- Slot 2: ASK AI Search Bar -->
+              <div class="apd-bar-slot" id="slot-ask">
+                <form class="apd-search-box ask-mode" id="apd-search-form-ask" role="search">
+                  <span class="apd-lead-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="currentColor">
+                      <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"></path>
+                    </svg>
+                  </span>
+                  <label class="sr-only" for="apd-search-input-ask">Ask a question about documentation...</label>
+                  <input type="text" id="apd-search-input-ask" class="apd-search-input" placeholder="Ask a question about documentation ..." autocomplete="off" />
+                  <span class="apd-search-divider" aria-hidden="true"></span>
+                  <button type="button" class="apd-category-trigger" id="apd-category-trigger-ask" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="apd-category-label">All Categories</span>
+                    <svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shared Category Dropdown Menu -->
+          <div class="apd-category-menu" id="apd-category-menu" role="listbox">
+            <button type="button" class="apd-category-option" role="option" data-category="All Categories" aria-selected="true">
+              <span>All Categories</span>
+              <span class="apd-check" aria-hidden="true">&#10003;</span>
+            </button>
+            <button type="button" class="apd-category-option" role="option" data-category="Forms" aria-selected="false">
+              <span>Forms</span>
+              <span class="apd-check" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="apd-category-option" role="option" data-category="Publications" aria-selected="false">
+              <span>Publications</span>
+              <span class="apd-check" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="apd-category-option" role="option" data-category="Strategic Documents" aria-selected="false">
+              <span>Strategic Documents</span>
+              <span class="apd-check" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="apd-category-option" role="option" data-category="Resources" aria-selected="false">
+              <span>Resources</span>
+              <span class="apd-check" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="apd-search-actions">
+            <button type="button" class="apd-btn-search" id="apd-btn-search">Search</button>
+            <button type="button" class="apd-btn-ask" id="apd-btn-ask" aria-pressed="false">
+              <span>A.S.K</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: DEDICATED BROWSE PAGE (from Concept A) -->
+    <section class="browse-view" id="browse-view" aria-label="Browse Publications Directory" hidden>
+      <div class="wrap">
+        <div class="browse-page-header">
+          <div>
+            <small>Publications &amp; Forms Directory</small>
+            <h1>Browse Army Publishing Directorate</h1>
+          </div>
+          <button type="button" class="browse-back-btn" id="browse-back-home">&larr; Back to Home</button>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Left: Search, Dropdowns & Pill Filters Sidebar -->
+          <aside class="pill-table-card" aria-label="Search and category filters">
+            <div class="sidebar-filter-box">
+              <label class="field">
+                Filter
+                <input id="list-query" type="search" placeholder="Number or Title">
+              </label>
+
+              <div class="sidebar-select-row">
+                <label class="field">
+                  Category
+                  <select id="list-type">
+                    <option value="">All</option>
+                    <option value="Administrative">Administrative</option>
+                    <option value="Doctrine &amp; Training">Doctrine &amp; Training</option>
+                    <option value="Technical">Technical</option>
+                    <option value="Forms">Forms</option>
+                    <option value="Strategic &amp; Resources">Strategic &amp; Resources</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  Access
+                  <select id="list-access">
+                    <option value="">All</option>
+                    <option value="Public">Public</option>
+                    <option value="CAC">CAC</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="sidebar-meta-row">
+                <span id="record-count"><strong>22</strong> items</span>
+                <button class="reset-btn" id="reset-btn" type="button">Reset</button>
+              </div>
+            </div>
+
+            <table class="pill-table">
+              <thead>
+                <tr>
+                  <th>
+                    <div class="pill-header-row">
+                      <span>Series &amp; Category</span>
+                      <div class="pill-header-actions">
+                        <button class="pill pill-header-btn" type="button" data-pill="" aria-pressed="true">All</button>
+                      </div>
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <details class="pill-accordion" open>
+                      <summary><span>Administrative</span></summary>
+                      <div class="pill-list">
+                        <button class="pill" type="button" data-pill="AR" aria-pressed="false">AR</button>
+                        <button class="pill" type="button" data-pill="DA PAM" aria-pressed="false">DA PAM</button>
+                        <button class="pill" type="button" data-pill="ARMY DIR" aria-pressed="false">Army Dir</button>
+                        <button class="pill" type="button" data-pill="ALARACT" aria-pressed="false">ALARACT</button>
+                        <button class="pill" type="button" data-pill="AGO" aria-pressed="false">AGO</button>
+                        <button class="pill" type="button" data-pill="DA MEMO" aria-pressed="false">DA Memo</button>
+                        <button class="pill" type="button" data-pill="HQDA POLICY" aria-pressed="false">HQDA Policy</button>
+                        <button class="pill" type="button" data-pill="DOA/EA" data-access="CAC" aria-pressed="false">DoA / EA (CAC)</button>
+                      </div>
+                    </details>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <details class="pill-accordion" open>
+                      <summary><span>Doctrine &amp; Training</span></summary>
+                      <div class="pill-list">
+                        <button class="pill" type="button" data-pill="ADP" aria-pressed="false">ADP</button>
+                        <button class="pill" type="button" data-pill="ATP" aria-pressed="false">ATP</button>
+                        <button class="pill" type="button" data-pill="FM" aria-pressed="false">FM</button>
+                        <button class="pill" type="button" data-pill="TC" aria-pressed="false">TC</button>
+                        <button class="pill" type="button" data-pill="STP" aria-pressed="false">STP</button>
+                        <button class="pill" type="button" data-pill="CTA" aria-pressed="false">CTA</button>
+                        <button class="pill" type="button" data-pill="GTA" aria-pressed="false">GTA</button>
+                        <button class="pill" type="button" data-pill="PB" aria-pressed="false">PB</button>
+                        <button class="pill" type="button" data-pill="MCM" aria-pressed="false">MCM</button>
+                      </div>
+                    </details>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <details class="pill-accordion" open>
+                      <summary><span>Technical</span></summary>
+                      <div class="pill-list">
+                        <button class="pill" type="button" data-pill="TM" aria-pressed="false">TM</button>
+                        <button class="pill" type="button" data-pill="TB" aria-pressed="false">TB</button>
+                        <button class="pill" type="button" data-pill="SB" aria-pressed="false">SB</button>
+                        <button class="pill" type="button" data-pill="SC" aria-pressed="false">SC</button>
+                        <button class="pill" type="button" data-pill="MWO" aria-pressed="false">MWO</button>
+                        <button class="pill" type="button" data-pill="LO" aria-pressed="false">LO</button>
+                        <button class="pill" type="button" data-pill="FT" aria-pressed="false">FT</button>
+                        <button class="pill" type="button" data-pill="EM" aria-pressed="false">EM</button>
+                      </div>
+                    </details>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <details class="pill-accordion" open>
+                      <summary><span>Forms</span></summary>
+                      <div class="pill-list">
+                        <button class="pill" type="button" data-pill="DA FORM" aria-pressed="false">DA Forms</button>
+                        <button class="pill" type="button" data-pill="DD FORM" aria-pressed="false">DD Forms</button>
+                        <button class="pill" type="button" data-pill="SF" aria-pressed="false">SF / OF</button>
+                        <button class="pill" type="button" data-pill="HQDA FORM" aria-pressed="false">HQDA Forms</button>
+                        <button class="pill" type="button" data-pill="DA LABEL" aria-pressed="false">DA Labels</button>
+                        <button class="pill" type="button" data-pill="DA POSTER" aria-pressed="false">DA Posters</button>
+                      </div>
+                    </details>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <details class="pill-accordion" open>
+                      <summary><span>Strategic &amp; Resources</span></summary>
+                      <div class="pill-list">
+                        <button class="pill" type="button" data-pill="STRATEGIC" aria-pressed="false">Strategic Docs</button>
+                        <button class="pill" type="button" data-pill="ENGINEERING" aria-pressed="false">Engineering</button>
+                        <button class="pill" type="button" data-pill="MEDICAL" aria-pressed="false">Medical</button>
+                        <button class="pill" type="button" data-pill="ABCA" aria-pressed="false">ABCA</button>
+                        <button class="pill" type="button" data-pill="INDEX" data-access="CAC" aria-pressed="false">Publishing Index (CAC)</button>
+                      </div>
+                    </details>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </aside>
+
+          <!-- Right: Main Publications Table -->
+          <div class="pub-shell">
+            <div class="table-wrap">
+              <table class="pub-table">
+                <caption class="sr-only">Army publications and forms</caption>
+                <thead>
+                  <tr>
+                    <th><button type="button" data-sort="number">Number ↕</button></th>
+                    <th><button type="button" data-sort="title">Title ↕</button></th>
+                    <th><button type="button" data-sort="updated">Updated ↕</button></th>
+                    <th>Access</th>
+                    <th>Files</th>
+                  </tr>
+                </thead>
+                <tbody id="pub-rows">
+                  <tr data-number="AR 670-1" data-series="AR" data-title="Wear and Appearance of Army Uniforms and Insignia" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-10">
+                    <td><span class="pub-num">AR 670-1</span><span class="pub-series">Army Regulation</span></td>
+                    <td class="pub-title">Wear and Appearance of Army Uniforms and Insignia</td>
+                    <td>Oct 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="AR 600-8-10" data-series="AR" data-title="Leaves and Passes" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-11">
+                    <td><span class="pub-num">AR 600-8-10</span><span class="pub-series">Army Regulation</span></td>
+                    <td class="pub-title">Leaves and Passes</td>
+                    <td>Nov 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="AR 25-50" data-series="AR" data-title="Preparing and Managing Correspondence" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-10">
+                    <td><span class="pub-num">AR 25-50</span><span class="pub-series">Army Regulation</span></td>
+                    <td class="pub-title">Preparing and Managing Correspondence</td>
+                    <td>Oct 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DA PAM 25-30" data-series="DA PAM INDEX" data-title="Consolidated Index of Army Publications and Blank Forms" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-10">
+                    <td><span class="pub-num">DA PAM 25-30</span><span class="pub-series">DA Pamphlet</span></td>
+                    <td class="pub-title">Consolidated Index of Army Publications and Blank Forms</td>
+                    <td>Oct 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DA PAM 670-1" data-series="DA PAM" data-title="Guide to the Wear and Appearance of Army Uniforms and Insignia" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-10">
+                    <td><span class="pub-num">DA PAM 670-1</span><span class="pub-series">DA Pamphlet</span></td>
+                    <td class="pub-title">Guide to the Wear and Appearance of Army Uniforms and Insignia</td>
+                    <td>Oct 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DA PAM 25-40" data-series="DA PAM INDEX" data-title="Army Publishing Program Procedures" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-09">
+                    <td><span class="pub-num">DA PAM 25-40</span><span class="pub-series">DA Pamphlet</span></td>
+                    <td class="pub-title">Army Publishing Program Procedures</td>
+                    <td>Sep 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="ARMY DIR 2026-07" data-series="ARMY DIR HQDA POLICY" data-title="Parenthood, Pregnancy, and Postpartum Policy Directive" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-08">
+                    <td><span class="pub-num">ARMY DIR 2026-07</span><span class="pub-series">Army Directive</span></td>
+                    <td class="pub-title">Parenthood, Pregnancy, and Postpartum Policy Directive</td>
+                    <td>Aug 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="ALARACT 084/2026" data-series="ALARACT" data-title="Operational Readiness Reporting Procedures" data-type="Administrative" data-status="Current" data-access="CAC" data-updated="2026-11">
+                    <td><span class="pub-num">ALARACT 084/2026</span><span class="pub-series">ALARACT</span></td>
+                    <td class="pub-title">Operational Readiness Reporting Procedures</td>
+                    <td>Nov 2026</td>
+                    <td>CAC</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="AGO 2026-04" data-series="AGO DA MEMO" data-title="Assignment of General Court-Martial Convening Authority" data-type="Administrative" data-status="Current" data-access="Public" data-updated="2026-05">
+                    <td><span class="pub-num">AGO 2026-04</span><span class="pub-series">General Order</span></td>
+                    <td class="pub-title">Assignment of General Court-Martial Convening Authority</td>
+                    <td>May 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DOA/EA MEMO 12" data-series="DOA/EA" data-title="Delegation of Authority — Enterprise Cloud Operations" data-type="Administrative" data-status="Current" data-access="CAC" data-updated="2026-06">
+                    <td><span class="pub-num">DOA/EA MEMO 12</span><span class="pub-series">Delegation Memo</span></td>
+                    <td class="pub-title">Delegation of Authority — Enterprise Cloud Operations</td>
+                    <td>Jun 2026</td>
+                    <td>CAC</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="ADP 6-22" data-series="ADP" data-title="Army Leadership and the Profession" data-type="Doctrine &amp; Training" data-status="Current" data-access="Public" data-updated="2024-06">
+                    <td><span class="pub-num">ADP 6-22</span><span class="pub-series">Doctrine</span></td>
+                    <td class="pub-title">Army Leadership and the Profession</td>
+                    <td>Jun 2024</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="ATP 3-21.8" data-series="ATP" data-title="Infantry Platoon and Squad" data-type="Doctrine &amp; Training" data-status="Current" data-access="Public" data-updated="2026-10">
+                    <td><span class="pub-num">ATP 3-21.8</span><span class="pub-series">Techniques</span></td>
+                    <td class="pub-title">Infantry Platoon and Squad</td>
+                    <td>Oct 2026</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="FM 7-0" data-series="FM STP CTA GTA PB" data-title="Training" data-type="Doctrine &amp; Training" data-status="Current" data-access="Public" data-updated="2025-03">
+                    <td><span class="pub-num">FM 7-0</span><span class="pub-series">Field Manual</span></td>
+                    <td class="pub-title">Training</td>
+                    <td>Mar 2025</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="TC 3-22.9" data-series="TC" data-title="Rifle and Carbine" data-type="Doctrine &amp; Training" data-status="Current" data-access="Public" data-updated="2025-07">
+                    <td><span class="pub-num">TC 3-22.9</span><span class="pub-series">Training Circular</span></td>
+                    <td class="pub-title">Rifle and Carbine</td>
+                    <td>Jul 2025</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="MCM 2024" data-series="MCM" data-title="Manual for Courts-Martial United States" data-type="Doctrine &amp; Training" data-status="Current" data-access="Public" data-updated="2024-08">
+                    <td><span class="pub-num">MCM 2024</span><span class="pub-series">Courts-Martial</span></td>
+                    <td class="pub-title">Manual for Courts-Martial United States</td>
+                    <td>Aug 2024</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="TM 9-2350-261-10" data-series="TM LO MWO FT EM" data-title="Operator Manual for Armored Vehicle Systems" data-type="Technical" data-status="Current" data-access="CAC" data-updated="2025-04">
+                    <td><span class="pub-num">TM 9-2350-261-10</span><span class="pub-series">Technical Manual</span></td>
+                    <td class="pub-title">Operator Manual for Armored Vehicle Systems</td>
+                    <td>Apr 2025</td>
+                    <td>CAC</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="TB MED 507" data-series="TB SB SC MEDICAL ENGINEERING" data-title="Heat Stress Control and Heat Casualty Management" data-type="Technical" data-status="Current" data-access="Public" data-updated="2025-02">
+                    <td><span class="pub-num">TB MED 507</span><span class="pub-series">Technical Bulletin</span></td>
+                    <td class="pub-title">Heat Stress Control and Heat Casualty Management</td>
+                    <td>Feb 2025</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="Web">Web</a><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DA FORM 31" data-series="DA FORM DA LABEL DA POSTER" data-title="Request and Authority for Leave" data-type="Forms" data-status="Current" data-access="Public" data-updated="2025-08">
+                    <td><span class="pub-num">DA FORM 31</span><span class="pub-series">DA Form</span></td>
+                    <td class="pub-title">Request and Authority for Leave</td>
+                    <td>Aug 2025</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a><a class="file-btn" href="#" data-file="XFDL">XFDL</a></div></td>
+                  </tr>
+                  <tr data-number="DA FORM 4856" data-series="DA FORM" data-title="Developmental Counseling Form" data-type="Forms" data-status="Current" data-access="Public" data-updated="2025-05">
+                    <td><span class="pub-num">DA FORM 4856</span><span class="pub-series">DA Form</span></td>
+                    <td class="pub-title">Developmental Counseling Form</td>
+                    <td>May 2025</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DA FORM 2062" data-series="DA FORM" data-title="Hand Receipt / Annex Number" data-type="Forms" data-status="Current" data-access="Public" data-updated="2024-09">
+                    <td><span class="pub-num">DA FORM 2062</span><span class="pub-series">DA Form</span></td>
+                    <td class="pub-title">Hand Receipt / Annex Number</td>
+                    <td>Sep 2024</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="DD FORM 214" data-series="DD FORM SF HQDA FORM" data-title="Certificate of Release or Discharge from Active Duty" data-type="Forms" data-status="Current" data-access="Public" data-updated="2024-11">
+                    <td><span class="pub-num">DD FORM 214</span><span class="pub-series">DD Form</span></td>
+                    <td class="pub-title">Certificate of Release or Discharge from Active Duty</td>
+                    <td>Nov 2024</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                  <tr data-number="ARMY STRATEGY" data-series="STRATEGIC ABCA INDEX" data-title="The Army Strategy" data-type="Strategic &amp; Resources" data-status="Superseded" data-access="Public" data-updated="2023-10">
+                    <td><span class="pub-num">ARMY STRATEGY</span><span class="pub-series">Strategic Document</span></td>
+                    <td class="pub-title">The Army Strategy</td>
+                    <td>Oct 2023</td>
+                    <td>Public</td>
+                    <td><div class="file-actions"><a class="file-btn" href="#" data-file="PDF">PDF</a></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="empty" id="empty-state">No matching publications.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Strategic Documents Modal -->
+  <div class="sd-backdrop" id="sd-backdrop" role="dialog" aria-modal="true" aria-labelledby="sd-modal-title">
+    <div class="sd-dialog">
+      <div class="sd-header">
+        <div class="sd-title-group">
+          <h2 id="sd-modal-title">STRATEGIC DOCUMENTS</h2>
+          <p>There are 12 records.</p>
+        </div>
+        <button type="button" class="sd-close" id="sd-close" aria-label="Close Strategic Documents">&times;</button>
+      </div>
+      <div class="sd-table-wrap">
+        <table class="sd-table">
+          <thead>
+            <tr>
+              <th>NUMBER</th>
+              <th>STATUS</th>
+              <th>DATE</th>
+              <th>TITLE</th>
+              <th>PROPONENT</th>
+            </tr>
+          </thead>
+          <tbody id="sd-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Footer -->
+  <footer class="hp1-footer">
+    <div class="footer-main">
+      <div class="footer-col-seals">
+        <div class="seal-row">
+          <img src="../assets/Army_Seal.png" alt="Official Seal" class="seal-badge">
+          <p style="margin: 0; color: var(--army-white); line-height: 1.35;">
+            An official website of the Department of the Army
+          </p>
+        </div>
+        <div class="seal-row">
+          <img src="../assets/CIO_Seal.svg" alt="Official Seal" class="seal-badge">
+          <div style="line-height: 1.35;">
+            <p style="margin: 0; font-weight: 700; color: #ffffff;">Office of the Chief Information Officer</p>
+            <p style="margin: 0; color: #d4d4d4;">107 Army Pentagon , Washington DC 20310-0107</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col-contact">
+        <h3>Army Publishing Directorate</h3>
+        <div class="contact-row">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+            <circle cx="12" cy="11" r="2"/>
+          </svg>
+          <p>9301 Chapek Road., Bldg. 1458<br>Fort Belvoir, VA 22060</p>
+        </div>
+        <div class="contact-row center">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <a href="tel:7036143727">(703) 614-3727</a>
+        </div>
+        <div class="contact-row center">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <a href="mailto:usarmy.pentagon.hqda-apd.mbx.customer-service@army.mil" style="word-break: break-all;">
+            usarmy.pentagon.hqda-apd.mbx.customer-service@army.mil
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col-ice">
+        <a href="https://ice.disa.mil/index.cfm?fa=card&service_provider_id=83325" class="ice-link" target="_blank" rel="noopener noreferrer">
+          <img src="../assets/IceComment.png" alt="ICE - Interactive Customer Evaluation for Army Publishing Directorate" class="ice-logo">
+        </a>
+      </div>
+
+      <div class="footer-col-policy">
+        <ul class="policy-list">
+          <li><a href="#top" data-util>Privacy and Security</a></li>
+          <li><a href="#top" data-util>Privacy Program</a></li>
+          <li><a href="#top" data-util>Accessibility/Section 508</a></li>
+          <li><a href="#top" data-util>Strategic Plan</a></li>
+          <li><a href="#top" data-util>Contact Us</a></li>
+          <li><a href="#top" data-util>Site Map</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <a href="#top" data-util>CIO</a>
+        <a href="#top" data-util>EEO</a>
+        <a href="#top" data-util>FOIA</a>
+        <a href="#top" data-util>No Fear Act Data</a>
+        <a href="#top" data-util>Open Government</a>
+        <a href="#top" data-util>Plan Writing</a>
+        <a href="#top" data-util>Information Quality</a>
+        <a href="#top" data-util>External Link Disclaimer</a>
+        <a href="#top" data-util>Army.mil</a>
+        <a href="#top" data-util>USA.gov</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const $ = s => document.querySelector(s);
+      const homeView = $('#home-view');
+      const browseView = $('#browse-view');
+      const browseBtn = $('#browse-btn');
+      const browseBackHome = $('#browse-back-home');
+      const homeBtn = $('#nav-home-btn');
+
+      const searchModule = $('#apd-search-module');
+      const mainSlot = $('#main-search-slot');
+      const compactSlot = $('#compact-search-slot');
+      const barRoller = $('#apd-bar-roller');
+      const barStrip = $('#apd-bar-strip');
+      const slotStandard = $('#slot-standard');
+      const slotAsk = $('#slot-ask');
+
+      const heroLogo = $('#apd-hero-logo');
+      const heroAcronymRest = $('#apd-hero-acronym-rest');
+      const heroLine1 = $('#apd-hero-line-1');
+      const heroLine2 = $('#apd-hero-line-2');
+      const heroLine3 = $('#apd-hero-line-3');
+
+      const formStandard = $('#apd-search-form-standard');
+      const formAsk = $('#apd-search-form-ask');
+      const inputStandard = $('#apd-search-input-standard');
+      const inputAsk = $('#apd-search-input-ask');
+
+      const searchBtn = $('#apd-btn-search');
+      const askBtn = $('#apd-btn-ask');
+      const triggers = [...document.querySelectorAll('.apd-category-trigger')];
+      const categoryLabels = [...document.querySelectorAll('.apd-category-label')];
+      const categoryMenu = $('#apd-category-menu');
+      const categoryOptions = [...document.querySelectorAll('.apd-category-option')];
+      const topNavButtons = [...document.querySelectorAll('.nav-btn')];
+      const primaryNavList = $('#primary-nav-list');
+
+      const sdBackdrop = $('#sd-backdrop');
+      const sdClose = $('#sd-close');
+      const sdTableBody = $('#sd-table-body');
+
+      // Browse page elements
+      const rows = [...document.querySelectorAll('#pub-rows tr')];
+      const pills = [...document.querySelectorAll('[data-pill]')];
+      const listQuery = $('#list-query');
+      const listType = $('#list-type');
+      const listAccess = $('#list-access');
+      const resetBtn = $('#reset-btn');
+      const countEl = $('#record-count');
+      const emptyEl = $('#empty-state');
+      const activePills = new Set();
+
+      let currentPage = 'home';
+      let selectedCategory = 'All Categories';
+      let askActive = false;
+      let isDocked = false;
+      let activeTrigger = null;
+      let openRootItem = null;
+      let hoverIntentTimer = null;
+      let toastTimer;
+
+      const notify = msg => {
+        const t = $('#toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      };
+
+      const setActiveTopNav = activeBtn => {
+        topNavButtons.forEach(btn => {
+          const isMatch = btn === activeBtn;
+          btn.classList.toggle('active', isMatch);
+          if (isMatch) btn.setAttribute('aria-current', 'true');
+          else btn.removeAttribute('aria-current');
+        });
+        browseBtn?.classList.toggle('active', activeBtn === browseBtn);
+        homeBtn?.classList.toggle('active', activeBtn === homeBtn);
+      };
+
+      const showPage = page => {
+        currentPage = page;
+        const isBrowse = page === 'browse';
+        if (homeView) homeView.hidden = isBrowse;
+        if (browseView) browseView.hidden = !isBrowse;
+
+        closeAllNavMenus();
+        closeDropdown();
+        closeStrategicModal();
+        $('#topbar-right')?.classList.remove('open');
+        $('#menu-toggle')?.setAttribute('aria-expanded', 'false');
+
+        if (isBrowse) {
+          dockSearchToNav(false);
+          setActiveTopNav(browseBtn);
+          applyFilters();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          listQuery?.focus({ preventScroll: true });
+        } else {
+          setActiveTopNav(null);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          updateScrollDock();
+        }
+      };
+
+      // ==================== MULTI-LEVEL CASCADING NAV DATA ====================
+      const NAV_MENU_DATA = {
+        Forms: [
+          {
+            label: 'DA Forms/Labels/Posters',
+            children: [
+              { label: 'DA Forms 1-999' },
+              { label: 'DA Forms 1000-1999' },
+              { label: 'DA Forms 2000-2999' },
+              { label: 'DA Forms 3000-3999' },
+              { label: 'DA Forms 4000-4999' },
+              { label: 'DA Forms 5000-5999' },
+              { label: 'DA Forms 6000-6999' },
+              { label: 'DA Forms 7000-7999' },
+              { label: 'DA Forms 8000-8999' },
+              { label: 'DA Labels' },
+              { label: 'DA Poster' }
+            ]
+          },
+          {
+            label: 'Other Governmental Agency Forms',
+            children: [
+              { label: 'Department of Defense (DD)' },
+              { label: 'Standard (SF)/Optional (OF)' },
+              { label: 'Defense Health Agency (CAC required)' },
+              { label: 'Department of Veterans Affairs' },
+              { label: 'Office of Government Ethics (OGE)' },
+              { label: 'Office of Personnel Management (OPM)' },
+              { label: 'Government Publishing Office (GPO)' },
+              { label: 'Department of State' }
+            ]
+          },
+          { label: 'Forms Management', children: [{ label: 'Forms Management Mission' }] },
+          {
+            label: 'HQDA Forms',
+            children: [
+              { label: 'HQDA Form 11' },
+              { label: 'HQDA Form 43 (Only Works If Downloaded)' },
+              { label: 'HQDA Form 917' }
+            ]
+          }
+        ],
+        Publications: [
+          {
+            label: 'Administrative',
+            children: [
+              { label: 'Administrative Series Collection' },
+              { label: 'AL - Army ALARACT Messages' },
+              { label: 'Army Dir - Army Directives' },
+              { label: 'AR - Army Regulations' },
+              { label: 'AGO - Army General Orders (Active)' },
+              { label: 'AGO - Army General Orders (Inactive)' },
+              { label: 'DA Memo - Memorandums' },
+              { label: 'HQDA Policy Notices' },
+              { label: 'PAM - DA Pamphlets' },
+              { label: 'Principal Officials’ Guidance' },
+              { label: 'Proponent Policy Memorandum' },
+              { label: 'DoA/EA – SecArmy Delegation of Authority and Executive Agent Memos (CACRequired)' }
+            ]
+          },
+          {
+            label: 'Technical & Equipment',
+            children: [
+              { label: 'EM - Electronic Media' },
+              { label: 'FT - Firing Tables' },
+              { label: 'LO - Lubrication Orders' },
+              { label: 'MWO - Modification Work Orders' },
+              { label: 'SB - Supply Bulletins' },
+              { label: 'SC - Supply Catalogs' },
+              { label: 'TB - Technical Bulletins' },
+              { label: 'TM - Technical Manuals (Range 1-8)' },
+              { label: 'TM - Technical Manuals (Range 9)' },
+              { label: 'TM - Technical Manuals (Range 10)' },
+              { label: 'TM - Technical Manuals (Range 11-4)' },
+              { label: 'TM - Technical Manuals (Range 11-5)' },
+              { label: 'TM - Technical Manuals (Range 11-6 &7)' },
+              { label: 'TM - Technical Manuals (Range >=14)' }
+            ]
+          },
+          {
+            label: 'Training and Doctrine',
+            children: [
+              { label: 'ADP - Army Doctrine Publications' },
+              { label: 'ADRP - Army Doctrine References Publications' },
+              { label: 'ATP - Army Techniques Publications' },
+              { label: 'ATTP - Army Tactics, Techniques, and Procedures' },
+              { label: 'CTA - Common Tables of Allowance' },
+              { label: 'FM - Field Manuals' },
+              { label: 'GTA - Graphic Training Aides' },
+              { label: 'JTA - Joint Tables of Allowance' },
+              { label: 'PB - Professional Bulletins' },
+              { label: 'STP - Soldier Training Publications' },
+              { label: 'TC - Training Circulars' },
+              { label: 'ADN - Army Doctrine Notes' }
+            ]
+          },
+          { label: 'Engineering', children: [{ label: 'TM - Technical Manuals' }, { label: 'TB - Technical Bulletins' }] },
+          {
+            label: 'Medical',
+            children: [
+              { label: 'TM - Technical Manuals' },
+              { label: 'TB - Technical Bulletins' },
+              { label: 'SB - Supply Bulletins' },
+              { label: 'SC - Supply Catalogs' }
+            ]
+          },
+          { label: 'Miscellaneous', children: [{ label: 'MCM - Manuals for Courts-Martial' }] }
+        ],
+        Resources: [
+          {
+            label: 'APD Reports',
+            children: [
+              { label: 'Army Publishing Index Custom Report (CAC required)' },
+              { label: 'New Publications' },
+              { label: 'New Forms' },
+              { label: 'Top 50 Web Views' }
+            ]
+          },
+          {
+            label: 'APD Publishing Guidance',
+            children: [
+              { label: 'Publishing Resources (CAC required)' },
+              { label: 'Form Resources (CAC required)' },
+              { label: 'PC/PCO/FMO/EPCO Directory (CAC required)' }
+            ]
+          },
+          { label: 'FAQs', children: [{ label: 'Frequently Asked Questions' }] },
+          { label: 'External Links', children: [{ label: 'Links' }] },
+          { label: 'Printing and Ordering', children: [{ label: 'Printing Services' }, { label: 'Ordering Services' }] }
+        ]
+      };
+
+      const STRATEGIC_DOCUMENTS = [
+        { number: 'SD 01 CSA PAPER-01', status: 'ACTIVE', date: '03/16/2021', title: 'ARMY MULTI-DOMAIN TRANSFORMATION, READY TO WIN IN COMPETITION AND CONFLICT', proponent: 'CSA' },
+        { number: 'SD 02 CSA PAPER-02', status: 'ACTIVE', date: '03/01/2021', title: 'THE ARMY IN MILITARY COMPETITION', proponent: 'CSA' },
+        { number: 'SD 03 CSA PAPER-03', status: 'ACTIVE', date: '01/19/2021', title: 'UNITED STATES ARMY - REGAINING ARCTIC DOMINANCE', proponent: 'CSA' },
+        { number: 'SD 04 STRATEGY NOTE 2021-01', status: 'ACTIVE', date: '03/01/2021', title: 'ARMY BIOLOGICAL DEFENSE STRATEGY', proponent: 'G-3/5/7' },
+        { number: 'SD 08 STRATEGY NOTE 2021-02', status: 'ACTIVE', date: '02/01/2022', title: 'ARMY MODERNIZATION STRATEGY: INVESTING IN THE FUTURE', proponent: 'CSA' },
+        { number: 'SD 10 STRATEGY NOTE 2022-02', status: 'ACTIVE', date: '02/08/2022', title: 'SECARMY MESSAGE TO THE FORCE FEBRUARY 2022', proponent: 'SA' },
+        { number: 'SD 11 STRATEGY NOTE 2025', status: 'ACTIVE', date: '03/06/2025', title: 'ARMY UNIFIED NETWORK PLAN 2.0', proponent: 'G-6' },
+        { number: 'SD 12 STRATEGY NOTE 2022-04', status: 'ACTIVE', date: '04/01/2022', title: 'INSTITUTIONAL STRATEGY', proponent: 'G-3/5/7' },
+        { number: 'SD 13 AIMS 2023', status: 'ACTIVE', date: '11/29/2023', title: 'THE ARMY INTELLIGENCE MODERNIZATION STRATEGY', proponent: 'G-2' },
+        { number: 'SD 14 ATAS 2024', status: 'ACTIVE', date: '01/31/2024', title: 'ARMY TALENT ASSESSMENT STRATEGY', proponent: 'G-1' },
+        { number: 'SD 15 WHINSEC 2024-2035', status: 'ACTIVE', date: '06/17/2024', title: 'FORGING RELATIONSHIPS & STRENGTHENING DEMOCRACIES - A STRATEGY FOR THE WESTERN HEMISPHERE INSTITUTE FOR SECURITY COOPERATION, 2024–2035', proponent: 'G-3/5/7' },
+        { number: 'SD 16 ABS 2026', status: 'ACTIVE', date: '09/01/2026', title: 'ARMY BIODEFENSE STRATEGY 2026', proponent: 'G-3/5/7' }
+      ];
+
+      // ==================== BROWSE PAGE FILTERING & SORTING ====================
+      const rowMatchesPill = (row, pillCode) => {
+        if (!pillCode) return true;
+        const series = ` ${row.dataset.series || ''} `.toUpperCase();
+        const number = (row.dataset.number || '').toUpperCase();
+        const code = pillCode.toUpperCase();
+        return series.includes(` ${code} `) || number.startsWith(code);
+      };
+
+      const updatePillStates = () => {
+        pills.forEach(p => {
+          const val = p.dataset.pill;
+          const isPressed = val === '' ? activePills.size === 0 : activePills.has(val);
+          p.setAttribute('aria-pressed', String(isPressed));
+        });
+      };
+
+      const rowMatchesPills = row => {
+        if (activePills.size === 0) return true;
+        return [...activePills].some(code => rowMatchesPill(row, code));
+      };
+
+      const applyFilters = () => {
+        const q = listQuery ? listQuery.value.trim().toLowerCase() : '';
+        const type = listType ? listType.value : '';
+        const access = listAccess ? listAccess.value : '';
+        let shown = 0;
+
+        rows.forEach(row => {
+          const haystack = `${row.textContent} ${row.dataset.series || ''}`.toLowerCase();
+          const match =
+            (!q || haystack.includes(q)) &&
+            rowMatchesPills(row) &&
+            (!type || row.dataset.type === type) &&
+            (!access || row.dataset.access === access);
+          row.hidden = !match;
+          if (match) shown++;
+        });
+
+        if (countEl) {
+          countEl.innerHTML = `<strong>${shown}</strong> item${shown === 1 ? '' : 's'}`;
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('show', shown === 0);
+        }
+      };
+
+      const resetBrowseFilters = () => {
+        if (listQuery) listQuery.value = '';
+        if (listType) listType.value = '';
+        if (listAccess) listAccess.value = '';
+        activePills.clear();
+        updatePillStates();
+        applyFilters();
+      };
+
+      pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const val = pill.dataset.pill;
+          if (val === '') {
+            activePills.clear();
+          } else if (activePills.has(val)) {
+            activePills.delete(val);
+          } else {
+            activePills.add(val);
+            if (listType) listType.value = '';
+          }
+          updatePillStates();
+          applyFilters();
+        });
+      });
+
+      listQuery?.addEventListener('input', applyFilters);
+      listType?.addEventListener('change', () => {
+        activePills.clear();
+        updatePillStates();
+        applyFilters();
+      });
+      listAccess?.addEventListener('change', applyFilters);
+      resetBtn?.addEventListener('click', resetBrowseFilters);
+
+      document.querySelectorAll('[data-sort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.sort;
+          const dir = btn.dataset.dir === 'asc' ? -1 : 1;
+          document.querySelectorAll('[data-sort]').forEach(b => {
+            b.dataset.dir = '';
+            b.textContent = b.textContent.replace(/[↑↓]/g, '↕');
+          });
+          btn.dataset.dir = dir === 1 ? 'asc' : 'desc';
+          btn.textContent = btn.textContent.replace('↕', dir === 1 ? '↑' : '↓');
+          rows
+            .sort((a, b) => (a.dataset[key] || '').localeCompare(b.dataset[key] || '', undefined, { numeric: true }) * dir)
+            .forEach(r => $('#pub-rows')?.appendChild(r));
+        });
+      });
+
+      document.querySelectorAll('[data-file]').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          const num = e.currentTarget.closest('tr')?.dataset.number;
+          notify(`${num} (${e.currentTarget.dataset.file})`);
+        });
+      });
+
+      // ==================== DROPDOWN & MODAL HELPERS ====================
+      const closeDropdown = () => {
+        categoryMenu?.classList.remove('open');
+        triggers.forEach(tr => tr.setAttribute('aria-expanded', 'false'));
+        activeTrigger = null;
+      };
+
+      if (sdTableBody) {
+        STRATEGIC_DOCUMENTS.forEach(doc => {
+          const tr = document.createElement('tr');
+          const tdNum = document.createElement('td');
+          const docBtn = document.createElement('button');
+          docBtn.type = 'button';
+          docBtn.className = 'sd-doc-btn';
+          docBtn.textContent = doc.number;
+          docBtn.addEventListener('click', () => notify(`Selected: ${doc.number}`));
+          tdNum.appendChild(docBtn);
+
+          const tdStatus = document.createElement('td');
+          tdStatus.textContent = doc.status;
+          const tdDate = document.createElement('td');
+          tdDate.textContent = doc.date;
+          const tdTitle = document.createElement('td');
+          tdTitle.textContent = doc.title;
+          const tdProp = document.createElement('td');
+          tdProp.textContent = doc.proponent;
+
+          tr.append(tdNum, tdStatus, tdDate, tdTitle, tdProp);
+          sdTableBody.appendChild(tr);
+        });
+      }
+
+      const openStrategicModal = () => {
+        sdBackdrop?.classList.add('open');
+        sdClose?.focus({ preventScroll: true });
+      };
+      const closeStrategicModal = () => sdBackdrop?.classList.remove('open');
+
+      sdClose?.addEventListener('click', closeStrategicModal);
+      sdBackdrop?.addEventListener('click', e => {
+        if (e.target === sdBackdrop) closeStrategicModal();
+      });
+
+      // ==================== CASCADING NAV MENU ENGINE (Concept C) ====================
+      const closeSubmenusInside = container => {
+        if (!container) return;
+        container.querySelectorAll('.nav-submenu.open').forEach(sub => {
+          sub.classList.remove('open', 'flip-left', 'align-right');
+          sub.style.top = '';
+        });
+        container.querySelectorAll('.nav-menu-item.sub-open').forEach(mi => {
+          mi.classList.remove('sub-open');
+          mi.querySelector(':scope > .nav-menu-link')?.setAttribute('aria-expanded', 'false');
+        });
+      };
+
+      const closeAllNavMenus = () => {
+        clearTimeout(hoverIntentTimer);
+        document.querySelectorAll('.nav-item').forEach(item => {
+          item.querySelector(':scope > .nav-btn[aria-haspopup="true"]')?.setAttribute('aria-expanded', 'false');
+          closeSubmenusInside(item);
+        });
+        openRootItem = null;
+      };
+
+      const positionSubmenu = (submenu, depth) => {
+        if (!submenu) return;
+        submenu.classList.remove('flip-left', 'align-right');
+        submenu.style.top = '';
+        if (window.innerWidth <= 860) return;
+
+        const pad = 12;
+        const rect = submenu.getBoundingClientRect();
+
+        if (depth === 1) {
+          if (rect.right > window.innerWidth - pad) submenu.classList.add('align-right');
+        } else {
+          if (rect.right > window.innerWidth - pad) submenu.classList.add('flip-left');
+          const updatedRect = submenu.getBoundingClientRect();
+          if (updatedRect.bottom > window.innerHeight - pad) {
+            const overflow = updatedRect.bottom - (window.innerHeight - pad);
+            const maxShift = Math.max(0, updatedRect.top - 100);
+            const shift = Math.min(overflow, maxShift);
+            if (shift > 0) submenu.style.top = `${-7 - shift}px`;
+          }
+        }
+      };
+
+      const openMenuItemBranch = (menuItem, depth) => {
+        const parentList = menuItem.parentElement;
+        if (parentList) {
+          [...parentList.children].forEach(sibling => {
+            if (sibling !== menuItem && sibling.classList.contains('nav-menu-item')) {
+              sibling.classList.remove('sub-open');
+              sibling.querySelector(':scope > .nav-menu-link')?.setAttribute('aria-expanded', 'false');
+              closeSubmenusInside(sibling);
+            }
+          });
+        }
+
+        const childSubmenu = menuItem.querySelector(':scope > .nav-submenu');
+        if (!childSubmenu) return;
+
+        menuItem.classList.add('sub-open');
+        menuItem.querySelector(':scope > .nav-menu-link')?.setAttribute('aria-expanded', 'true');
+        childSubmenu.classList.add('open');
+        positionSubmenu(childSubmenu, depth + 1);
+      };
+
+      const buildSubmenu = (items, depth, trail) => {
+        const ul = document.createElement('ul');
+        ul.className = 'nav-submenu';
+        ul.setAttribute('role', 'menu');
+        ul.dataset.depth = String(depth);
+
+        items.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'nav-menu-item';
+          li.setAttribute('role', 'none');
+
+          const hasChildren = Array.isArray(item.children) && item.children.length > 0;
+          const nextTrail = [...trail, item.label];
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nav-menu-link';
+          btn.setAttribute('role', 'menuitem');
+          btn.textContent = item.label;
+
+          if (hasChildren) {
+            btn.setAttribute('aria-haspopup', 'true');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.insertAdjacentHTML(
+              'beforeend',
+              '<svg class="nav-sub-arrow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>'
+            );
+          }
+
+          li.appendChild(btn);
+          if (hasChildren) li.appendChild(buildSubmenu(item.children, depth + 1, nextTrail));
+
+          li.addEventListener('mouseenter', () => {
+            if (window.innerWidth <= 860) return;
+            clearTimeout(hoverIntentTimer);
+            const siblingHasOpen = [...ul.children].some(sib => sib !== li && sib.classList.contains('sub-open'));
+            if (hasChildren) {
+              if (siblingHasOpen) hoverIntentTimer = setTimeout(() => openMenuItemBranch(li, depth), 95);
+              else openMenuItemBranch(li, depth);
+            } else if (siblingHasOpen) {
+              hoverIntentTimer = setTimeout(() => {
+                [...ul.children].forEach(sib => {
+                  sib.classList.remove('sub-open');
+                  sib.querySelector(':scope > .nav-menu-link')?.setAttribute('aria-expanded', 'false');
+                  closeSubmenusInside(sib);
+                });
+              }, 95);
+            }
+          });
+
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            clearTimeout(hoverIntentTimer);
+            if (hasChildren) {
+              if (window.innerWidth <= 860 && li.classList.contains('sub-open')) {
+                li.classList.remove('sub-open');
+                btn.setAttribute('aria-expanded', 'false');
+                closeSubmenusInside(li);
+              } else {
+                openMenuItemBranch(li, depth);
+              }
+            } else {
+              const rootGroup = nextTrail[0];
+              const rootBtn = primaryNavList?.querySelector(`.nav-btn[data-group-jump="${rootGroup}"]`);
+              setActiveTopNav(rootBtn);
+              setCategory(rootGroup);
+              notify(nextTrail.join(' > '));
+              closeAllNavMenus();
+              $('#topbar-right')?.classList.remove('open');
+              $('#menu-toggle')?.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          btn.addEventListener('keydown', e => {
+            const siblings = [...ul.querySelectorAll(':scope > .nav-menu-item > .nav-menu-link')];
+            const idx = siblings.indexOf(btn);
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              siblings[(idx + 1) % siblings.length]?.focus();
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              siblings[(idx - 1 + siblings.length) % siblings.length]?.focus();
+            } else if (e.key === 'ArrowRight' && hasChildren) {
+              e.preventDefault();
+              openMenuItemBranch(li, depth);
+              li.querySelector(':scope > .nav-submenu > .nav-menu-item > .nav-menu-link')?.focus();
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              if (depth > 1) {
+                const parentItem = ul.closest('.nav-menu-item');
+                if (parentItem) {
+                  parentItem.classList.remove('sub-open');
+                  closeSubmenusInside(parentItem);
+                  const parentBtn = parentItem.querySelector(':scope > .nav-menu-link');
+                  parentBtn?.setAttribute('aria-expanded', 'false');
+                  parentBtn?.focus();
+                }
+              } else {
+                const rootBtn = ul.closest('.nav-item')?.querySelector(':scope > .nav-btn');
+                closeAllNavMenus();
+                rootBtn?.focus();
+              }
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              const rootBtn = ul.closest('.nav-item')?.querySelector(':scope > .nav-btn');
+              closeAllNavMenus();
+              rootBtn?.focus();
+            }
+          });
+
+          ul.appendChild(li);
+        });
+
+        return ul;
+      };
+
+      document.querySelectorAll('#primary-nav-list > .nav-item').forEach(navItem => {
+        const navBtn = navItem.querySelector(':scope > .nav-btn');
+        const group = navBtn?.dataset.groupJump;
+        const items = NAV_MENU_DATA[group];
+
+        if (navBtn && items?.length) {
+          const level1Menu = buildSubmenu(items, 1, [group]);
+          navItem.appendChild(level1Menu);
+
+          navBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            closeDropdown();
+            closeStrategicModal();
+
+            const wasOpen = openRootItem === navItem && level1Menu.classList.contains('open');
+            closeAllNavMenus();
+
+            if (!wasOpen) {
+              openRootItem = navItem;
+              setActiveTopNav(navBtn);
+              setCategory(group);
+              navBtn.setAttribute('aria-expanded', 'true');
+              level1Menu.classList.add('open');
+              positionSubmenu(level1Menu, 1);
+            }
+          });
+
+          navBtn.addEventListener('keydown', e => {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              closeDropdown();
+              closeStrategicModal();
+              closeAllNavMenus();
+              openRootItem = navItem;
+              setActiveTopNav(navBtn);
+              navBtn.setAttribute('aria-expanded', 'true');
+              level1Menu.classList.add('open');
+              positionSubmenu(level1Menu, 1);
+              level1Menu.querySelector(':scope > .nav-menu-item > .nav-menu-link')?.focus();
+            }
+          });
+        } else if (navBtn && group === 'Strategic Documents') {
+          navBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            closeDropdown();
+            closeAllNavMenus();
+            setActiveTopNav(navBtn);
+            setCategory('Strategic Documents');
+            openStrategicModal();
+            $('#topbar-right')?.classList.remove('open');
+            $('#menu-toggle')?.setAttribute('aria-expanded', 'false');
+          });
+        }
+      });
+
+      // ==================== SEARCH BAR & DOCKING ====================
+      const positionDropdownForTrigger = trigger => {
+        if (!categoryMenu || !searchModule || !trigger) return;
+        const searchBox = trigger.closest('.apd-search-box');
+        const moduleRect = searchModule.getBoundingClientRect();
+        const trigRect = trigger.getBoundingClientRect();
+        const boxRect = searchBox ? searchBox.getBoundingClientRect() : moduleRect;
+        const boxStyle = searchBox ? getComputedStyle(searchBox) : null;
+        const padRight = boxStyle ? parseFloat(boxStyle.paddingRight) || 0 : 0;
+        const gap = boxStyle ? parseFloat(boxStyle.columnGap || boxStyle.gap) || 0 : 0;
+
+        const rightOffset = Math.max(0, moduleRect.right - boxRect.right);
+        const menuWidth = Math.max(trigRect.width + gap + padRight * 2, 0);
+
+        categoryMenu.style.right = `${rightOffset}px`;
+        categoryMenu.style.left = 'auto';
+        categoryMenu.style.width = `${menuWidth}px`;
+      };
+
+      const setCategory = category => {
+        selectedCategory = category;
+        categoryLabels.forEach(lbl => { lbl.textContent = category; });
+        categoryOptions.forEach(opt => {
+          const isSelected = opt.dataset.category === category;
+          opt.setAttribute('aria-selected', String(isSelected));
+          const checkEl = opt.querySelector('.apd-check');
+          if (checkEl) checkEl.innerHTML = isSelected ? '&#10003;' : '';
+        });
+        if (activeTrigger && categoryMenu?.classList.contains('open')) {
+          positionDropdownForTrigger(activeTrigger);
+        }
+      };
+
+      const syncInputs = (fromInput, toInput) => {
+        if (toInput && toInput.value !== fromInput.value) toInput.value = fromInput.value;
+      };
+      inputStandard?.addEventListener('input', () => syncInputs(inputStandard, inputAsk));
+      inputAsk?.addEventListener('input', () => syncInputs(inputAsk, inputStandard));
+
+      const setAskMode = active => {
+        const nextAsk = Boolean(active);
+        if (nextAsk === askActive) return;
+        askActive = nextAsk;
+
+        closeDropdown();
+        askBtn?.classList.toggle('ask-active', askActive);
+        askBtn?.setAttribute('aria-pressed', String(askActive));
+
+        if (heroLogo && heroAcronymRest && heroLine1 && heroLine2 && heroLine3) {
+          if (askActive) {
+            heroLogo.setAttribute('aria-label', 'ASK Ask Pubs Directly');
+            heroAcronymRest.textContent = 'SK';
+            heroLine1.textContent = 'ASK';
+            heroLine2.textContent = 'Pubs';
+            heroLine3.textContent = 'Directly';
+          } else {
+            heroLogo.setAttribute('aria-label', 'APD Army Publishing Directorate');
+            heroAcronymRest.textContent = 'PD';
+            heroLine1.textContent = 'Army';
+            heroLine2.textContent = 'Publishing';
+            heroLine3.textContent = 'Directorate';
+          }
+        }
+
+        if (!barRoller || !barStrip || !slotStandard || !slotAsk) return;
+
+        if (askActive) {
+          barStrip.classList.add('no-anim');
+          if (barStrip.firstElementChild !== slotStandard) {
+            barStrip.appendChild(slotStandard);
+            barStrip.prepend(slotAsk);
+            barRoller.classList.add('flip-up');
+          } else {
+            barRoller.classList.remove('flip-up');
+          }
+          void barStrip.offsetHeight;
+          barStrip.classList.remove('no-anim');
+          requestAnimationFrame(() => barRoller.classList.add('flip-up'));
+        } else {
+          barStrip.classList.add('no-anim');
+          barStrip.prepend(slotStandard);
+          barStrip.appendChild(slotAsk);
+          barRoller.classList.add('flip-up');
+          void barStrip.offsetHeight;
+          barStrip.classList.remove('no-anim');
+          requestAnimationFrame(() => barRoller.classList.remove('flip-up'));
+        }
+      };
+
+      const dockSearchToNav = dock => {
+        if (!searchModule || !mainSlot || !compactSlot || dock === isDocked) return;
+
+        const activeEl = document.activeElement;
+        const preserveFocus = searchModule.contains(activeEl);
+        const selStart = preserveFocus && 'selectionStart' in activeEl ? activeEl.selectionStart : null;
+        const selEnd = preserveFocus && 'selectionEnd' in activeEl ? activeEl.selectionEnd : null;
+
+        isDocked = dock;
+        closeDropdown();
+
+        if (dock) {
+          compactSlot.appendChild(searchModule);
+          compactSlot.classList.add('visible');
+          compactSlot.setAttribute('aria-hidden', 'false');
+        } else {
+          mainSlot.appendChild(searchModule);
+          compactSlot.classList.remove('visible');
+          compactSlot.setAttribute('aria-hidden', 'true');
+        }
+
+        if (preserveFocus && activeEl) {
+          activeEl.focus({ preventScroll: true });
+          if (selStart !== null && selEnd !== null && activeEl.setSelectionRange) {
+            activeEl.setSelectionRange(selStart, selEnd);
+          }
+        }
+      };
+
+      const updateScrollDock = () => {
+        if (currentPage === 'browse' || window.innerWidth <= 860) {
+          dockSearchToNav(false);
+          return;
+        }
+        const y = window.scrollY;
+        if (!isDocked && y > 100) dockSearchToNav(true);
+        else if (isDocked && y < 60) dockSearchToNav(false);
+      };
+
+      triggers.forEach(trigger => {
+        trigger.addEventListener('click', e => {
+          e.stopPropagation();
+          closeAllNavMenus();
+          const alreadyOpen = activeTrigger === trigger && categoryMenu?.classList.contains('open');
+          closeDropdown();
+          if (!alreadyOpen && categoryMenu) {
+            positionDropdownForTrigger(trigger);
+            categoryMenu.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+            activeTrigger = trigger;
+          }
+        });
+      });
+
+      categoryOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+          const cat = opt.dataset.category || 'All Categories';
+          setCategory(cat);
+          closeDropdown();
+          notify(`Category: ${cat}`);
+        });
+      });
+
+      document.addEventListener('click', e => {
+        if (!categoryMenu?.contains(e.target) && !triggers.some(tr => tr.contains(e.target))) {
+          closeDropdown();
+        }
+        if (!primaryNavList?.contains(e.target)) {
+          closeAllNavMenus();
+        }
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeDropdown();
+          closeAllNavMenus();
+          closeStrategicModal();
+        }
+      });
+
+      const getCurrentQuery = () => (askActive ? inputAsk?.value : inputStandard?.value)?.trim() || '';
+
+      const triggerSearch = modeLabel => {
+        const q = getCurrentQuery();
+        if (q) notify(`${modeLabel}: "${q}" [${selectedCategory}]`);
+        else notify(`${modeLabel} in ${selectedCategory}`);
+      };
+
+      formStandard?.addEventListener('submit', e => { e.preventDefault(); triggerSearch('Search'); });
+      formAsk?.addEventListener('submit', e => { e.preventDefault(); triggerSearch('A.S.K'); });
+
+      searchBtn?.addEventListener('click', () => {
+        setAskMode(false);
+        triggerSearch('Search');
+      });
+
+      askBtn?.addEventListener('click', () => {
+        const nextState = !askActive;
+        setAskMode(nextState);
+        if (getCurrentQuery()) triggerSearch(nextState ? 'A.S.K' : 'Search');
+        else {
+          notify(nextState ? 'A.S.K mode enabled' : 'Standard Search mode');
+          (nextState ? inputAsk : inputStandard)?.focus({ preventScroll: true });
+        }
+      });
+
+      // ==================== NAVIGATION PAGE BUTTONS ====================
+      homeBtn?.addEventListener('click', () => {
+        showPage('home');
+        notify('Returned to Home');
+      });
+
+      browseBtn?.addEventListener('click', () => {
+        resetBrowseFilters();
+        showPage('browse');
+        notify('Browse Publications Directory');
+      });
+
+      browseBackHome?.addEventListener('click', () => {
+        showPage('home');
+      });
+
+      $('#brand-reset')?.addEventListener('click', e => {
+        e.preventDefault();
+        if (inputStandard) inputStandard.value = '';
+        if (inputAsk) inputAsk.value = '';
+        setCategory('All Categories');
+        showPage('home');
+      });
+
+      document.querySelectorAll('[data-util]').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          notify(e.currentTarget.textContent.trim());
+        });
+      });
+
+      $('#menu-toggle')?.addEventListener('click', e => {
+        const open = $('#topbar-right').classList.toggle('open');
+        e.currentTarget.setAttribute('aria-expanded', String(open));
+        if (!open) closeAllNavMenus();
+      });
+
+      window.addEventListener('scroll', updateScrollDock, { passive: true });
+      window.addEventListener('resize', () => {
+        updateScrollDock();
+        if (activeTrigger && categoryMenu?.classList.contains('open')) {
+          positionDropdownForTrigger(activeTrigger);
+        }
+        document.querySelectorAll('.nav-submenu.open').forEach(sub => {
+          positionSubmenu(sub, Number(sub.dataset.depth || 1));
+        });
+      }, { passive: true });
+
+      applyFilters();
+      updateScrollDock();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const THEMES = {
+        dark:  { label: 'Dark',  icon: '../assets/Dark.png' },
+        mid:   { label: 'Mid',   icon: '../assets/Mid.png' },
+        light: { label: 'Light', icon: '../assets/Light.png' }
+      };
+      const ORDER = ['dark', 'mid', 'light'];
+
+      const root = document.documentElement;
+      const darkerBtn = document.getElementById('theme-darker');
+      const lighterBtn = document.getElementById('theme-lighter');
+      const cycleBtn = document.getElementById('theme-cycle');
+      const iconImg = document.getElementById('theme-icon-img');
+
+      function applyTheme(theme) {
+        const validTheme = ORDER.includes(theme) ? theme : 'dark';
+        const idx = ORDER.indexOf(validTheme);
+        const cfg = THEMES[validTheme];
+
+        root.setAttribute('data-theme', validTheme);
+        localStorage.setItem('apd-theme', validTheme);
+
+        if (iconImg) iconImg.src = cfg.icon;
+        if (cycleBtn) {
+          cycleBtn.setAttribute('aria-label', `Theme: ${cfg.label}. Click to cycle theme.`);
+          cycleBtn.title = `Theme: ${cfg.label} (click to cycle)`;
+        }
+        if (darkerBtn) darkerBtn.disabled = idx === 0;
+        if (lighterBtn) lighterBtn.disabled = idx === ORDER.length - 1;
+      }
+
+      const savedTheme = localStorage.getItem('apd-theme') || 'dark';
+      applyTheme(savedTheme);
+
+      darkerBtn?.addEventListener('click', () => {
+        const idx = ORDER.indexOf(root.getAttribute('data-theme') || 'dark');
+        if (idx > 0) applyTheme(ORDER[idx - 1]);
+      });
+
+      lighterBtn?.addEventListener('click', () => {
+        const idx = ORDER.indexOf(root.getAttribute('data-theme') || 'dark');
+        if (idx < ORDER.length - 1) applyTheme(ORDER[idx + 1]);
+      });
+
+      cycleBtn?.addEventListener('click', () => {
+        const idx = ORDER.indexOf(root.getAttribute('data-theme') || 'dark');
+        applyTheme(ORDER[(idx + 1) % ORDER.length]);
+      });
+    })();
+  </script>
+</body>
+</html>
