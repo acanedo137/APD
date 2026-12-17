@@ -99,14 +99,9 @@
       transition: background-color 220ms ease, color 220ms ease;
     }
 
-    button, input, select { font: inherit; letter-spacing: 0; }
+    button, input, select, textarea { font: inherit; letter-spacing: 0; }
     button { cursor: pointer; }
     a { text-decoration: none; color: inherit; }
-
-    :focus-visible {
-      outline: 3px solid var(--army-gold);
-      outline-offset: 3px;
-    }
 
     .sr-only {
       position: absolute;
@@ -351,9 +346,14 @@
       right: -10px;
     }
 
-    [data-theme="mid"] .nav-submenu,
     [data-theme="light"] .nav-submenu {
       background-color: var(--army-white);
+      color: var(--army-black);
+      border: 1.5px solid var(--army-gold);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    }
+    [data-theme="mid"] .nav-submenu{
+      background-color: var(--army-gray-02);
       color: var(--army-black);
       border: 1.5px solid var(--army-gold);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
@@ -381,6 +381,7 @@
     .nav-menu-item.sub-open > .nav-menu-link {
       background-color: rgba(255, 204, 1, 0.16);
       color: var(--army-gold);
+      font-weight: 750;
       outline: none;
     }
     [data-theme="mid"] .nav-menu-link:hover,
@@ -390,8 +391,8 @@
     [data-theme="light"] .nav-menu-link:focus-visible,
     [data-theme="light"] .nav-menu-item.sub-open > .nav-menu-link {
       background-color: rgba(255, 204, 1, 0.22);
-      color: #8f6900;
-      font-weight: 600;
+      color: var(--army-black);
+      font-weight: 750;
     }
     .nav-sub-arrow {
       width: 14px;
@@ -1159,6 +1160,218 @@
     }
     .empty.show { display: block; }
 
+    /* ==================== RIGHT-EDGE FEEDBACK SIDEBAR ==================== */
+    .fb-dock {
+      position: fixed;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      z-index: 85;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .fb-tab-btn {
+      pointer-events: auto;
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 0.42rem;
+      border: 1.5px solid #e0b200;
+      border-right: 0;
+      border-radius: 10px 0 0 10px;
+      background-color: var(--army-gold);
+      color: #000000;
+      box-shadow: -4px 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 180ms ease, background-color 140ms ease;
+    }
+    .fb-tab-btn:hover {
+      background-color: #ffd633;
+      transform: translateX(-2px);
+    }
+    .fb-tab-icon {
+      width: 18px;
+      height: 18px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .fb-tab-label {
+      writing-mode: vertical-rl;
+      font-size: 0.78rem;
+      font-weight: 750;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    .fb-drawer {
+      pointer-events: auto;
+      position: fixed;
+      top: 50%;
+      right: 0;
+      transform: translate(100%, -50%);
+      width: min(350px, calc(100vw - 56px));
+      background-color: var(--army-gray-02);
+      color: #000000;
+      border: 1px solid #b8b8bc;
+      border-right: 0;
+      border-radius: 22px 0 0 22px;
+      padding: 1.35rem 1.3rem 1.25rem;
+      box-shadow: -10px 12px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .fb-dock.open .fb-drawer {
+      transform: translate(0, -50%);
+    }
+    .fb-dock.open .fb-tab-btn {
+      transform: translateX(calc(-1 * min(350px, calc(100vw - 56px))));
+    }
+
+    .fb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .fb-title {
+      font-size: 1.35rem;
+      font-weight: 750;
+      line-height: 1.15;
+      color: #000000;
+    }
+    .fb-close-btn {
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #565557;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .fb-close-btn:hover {
+      background-color: rgba(0, 0, 0, 0.08);
+      color: #000000;
+    }
+    .fb-close-btn svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .fb-section-label {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 530;
+      color: #000000;
+      margin-bottom: 0.65rem;
+    }
+
+    .fb-category-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-bottom: 0.95rem;
+    }
+    .fb-cat-btn {
+      flex: 1 1 0;
+      min-height: 34px;
+      padding: 0.32rem 0.55rem;
+      border-radius: 9999px;
+      border: 1.5px solid #b59d3b;
+      background-color: #e2c86b;
+      color: #000000;
+      font-size: 0.86rem;
+      font-weight: 530;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, font-weight 140ms ease, box-shadow 140ms ease;
+    }
+    .fb-cat-btn:hover {
+      background-color: #ebd06a;
+      border-color: #8f7408;
+    }
+    .fb-cat-btn[aria-pressed="true"] {
+      background-color: var(--army-gold);
+      border-color: #000000;
+      font-weight: 750;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .fb-textarea {
+      width: 100%;
+      min-height: 124px;
+      resize: vertical;
+      border: 1.5px solid var(--army-gray-01);
+      border-radius: 12px;
+      background-color: var(--army-white);
+      color: #000000;
+      padding: 0.7rem 0.8rem;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      display: block;
+      margin-bottom: 0.95rem;
+    }
+    .fb-textarea::placeholder {
+      color: var(--army-gray-01);
+    }
+
+    .fb-submit-btn {
+      width: 100%;
+      min-height: 38px;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 1.5px solid #dfb200;
+      background-color: var(--army-gold);
+      color: #000000;
+      font-size: 0.95rem;
+      font-weight: 750;
+      line-height: 1.2;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+    }
+    .fb-submit-btn:hover:not(:disabled) {
+      background-color: #ffd633;
+      border-color: #000000;
+    }
+    .fb-submit-btn:disabled {
+      background-color: #b8b8bc;
+      border-color: #96969a;
+      color: #565557;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .fb-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+      font-size: 0.86rem;
+      color: #3a3a3c;
+      cursor: pointer;
+      user-select: none;
+    }
+    .fb-checkbox {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      accent-color: #565557;
+      border: 1px solid #96969a;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
     /* Strategic Documents Dialog Modal */
     .sd-backdrop {
       position: fixed;
@@ -1183,9 +1396,12 @@
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
       overflow: hidden;
     }
-    [data-theme="mid"] .sd-dialog,
     [data-theme="light"] .sd-dialog {
       background-color: var(--army-white);
+      color: var(--army-black);
+    }
+    [data-theme="mid"] .sd-dialog{
+      background-color: var(--army-gray-02);
       color: var(--army-black);
     }
     .sd-header {
@@ -1237,7 +1453,7 @@
     [data-theme="mid"] .sd-table td,
     [data-theme="light"] .sd-table th,
     [data-theme="light"] .sd-table td {
-      border-color: #c5c5c7;
+      border-color: var(--army-field-01);
     }
     .sd-table thead th {
       background-color: #161414;
@@ -1434,6 +1650,13 @@
       .apd-bar-roller, .apd-bar-slot, .apd-search-box { height: 50px; }
       .apd-category-trigger { min-width: 116px; font-size: 0.84rem; }
       .apd-category-menu { min-width: 138px; width: auto; }
+
+      .fb-drawer {
+        width: min(320px, calc(100vw - 44px));
+      }
+      .fb-dock.open .fb-tab-btn {
+        transform: translateX(calc(-1 * min(320px, calc(100vw - 44px))));
+      }
 
       .footer-col-seals, .footer-col-contact, .footer-col-ice, .footer-col-policy {
         grid-column: span 12 / span 12;
@@ -1982,6 +2205,57 @@
     </section>
   </main>
 
+  <!-- Right-Edge Feedback Sidebar -->
+  <aside class="fb-dock" id="fb-dock" aria-label="Feedback">
+    <button
+      type="button"
+      class="fb-tab-btn"
+      id="fb-toggle-btn"
+      aria-expanded="false"
+      aria-controls="fb-drawer"
+    >
+      <svg class="fb-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span class="fb-tab-label">Feedback</span>
+    </button>
+
+    <div class="fb-drawer" id="fb-drawer" role="region" aria-labelledby="fb-drawer-title">
+      <div class="fb-header">
+        <h2 class="fb-title" id="fb-drawer-title">Feedback</h2>
+        <button type="button" class="fb-close-btn" id="fb-close-btn" aria-label="Close Feedback">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="fb-form" novalidate>
+        <span class="fb-section-label">Category</span>
+        <div class="fb-category-group" role="group" aria-label="Feedback category">
+          <button type="button" class="fb-cat-btn" data-fb-category="Bug" aria-pressed="false">Bug</button>
+          <button type="button" class="fb-cat-btn" data-fb-category="Suggestion" aria-pressed="false">Suggestion</button>
+          <button type="button" class="fb-cat-btn" data-fb-category="Other" aria-pressed="false">Other</button>
+        </div>
+
+        <label class="sr-only" for="fb-message">Feedback message</label>
+        <textarea
+          id="fb-message"
+          class="fb-textarea"
+          placeholder="Tell us about your experience..."
+        ></textarea>
+
+        <button type="submit" class="fb-submit-btn" id="fb-submit-btn" disabled>Submit Feedback</button>
+
+        <label class="fb-meta-row" for="fb-include-meta">
+          <input type="checkbox" id="fb-include-meta" class="fb-checkbox" />
+          <span>Include screenshot / URL</span>
+        </label>
+      </form>
+    </div>
+  </aside>
+
   <!-- Strategic Documents Modal -->
   <div class="sd-backdrop" id="sd-backdrop" role="dialog" aria-modal="true" aria-labelledby="sd-modal-title">
     <div class="sd-dialog">
@@ -2131,6 +2405,16 @@
       const sdClose = $('#sd-close');
       const sdTableBody = $('#sd-table-body');
 
+      // Right-edge feedback sidebar elements
+      const fbDock = $('#fb-dock');
+      const fbToggleBtn = $('#fb-toggle-btn');
+      const fbCloseBtn = $('#fb-close-btn');
+      const fbForm = $('#fb-form');
+      const fbMessage = $('#fb-message');
+      const fbSubmitBtn = $('#fb-submit-btn');
+      const fbIncludeMeta = $('#fb-include-meta');
+      const fbCategoryBtns = [...document.querySelectorAll('[data-fb-category]')];
+
       // Browse page elements
       const rows = [...document.querySelectorAll('#pub-rows tr')];
       const pills = [...document.querySelectorAll('[data-pill]')];
@@ -2150,6 +2434,7 @@
       let openRootItem = null;
       let hoverIntentTimer = null;
       let toastTimer;
+      let selectedFeedbackCategory = null;
 
       const notify = msg => {
         const t = $('#toast');
@@ -2170,6 +2455,69 @@
         browseBtn?.classList.toggle('active', activeBtn === browseBtn);
         homeBtn?.classList.toggle('active', activeBtn === homeBtn);
       };
+
+      // ==================== FEEDBACK SIDEBAR ====================
+      const syncFeedbackSubmitState = () => {
+        if (!fbSubmitBtn || !fbMessage) return;
+        fbSubmitBtn.disabled = fbMessage.value.trim().length === 0;
+      };
+
+      const setFeedbackOpen = open => {
+        if (!fbDock || !fbToggleBtn) return;
+        const isOpen = Boolean(open);
+        fbDock.classList.toggle('open', isOpen);
+        fbToggleBtn.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          closeDropdown();
+          closeAllNavMenus();
+          fbMessage?.focus({ preventScroll: true });
+        }
+      };
+
+      fbToggleBtn?.addEventListener('click', e => {
+        e.stopPropagation();
+        setFeedbackOpen(!fbDock?.classList.contains('open'));
+      });
+
+      fbCloseBtn?.addEventListener('click', e => {
+        e.stopPropagation();
+        setFeedbackOpen(false);
+        fbToggleBtn?.focus({ preventScroll: true });
+      });
+
+      fbCategoryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.fbCategory || null;
+          selectedFeedbackCategory = selectedFeedbackCategory === cat ? null : cat;
+          fbCategoryBtns.forEach(b => {
+            b.setAttribute('aria-pressed', String(b.dataset.fbCategory === selectedFeedbackCategory));
+          });
+        });
+      });
+
+      fbMessage?.addEventListener('input', syncFeedbackSubmitState);
+
+      fbForm?.addEventListener('submit', e => {
+        e.preventDefault();
+        const text = fbMessage?.value.trim() || '';
+        if (!text) {
+          syncFeedbackSubmitState();
+          fbMessage?.focus();
+          return;
+        }
+        const catLabel = selectedFeedbackCategory ? `[${selectedFeedbackCategory}] ` : '';
+        const metaLabel = fbIncludeMeta?.checked ? ` (URL: ${window.location.href})` : '';
+        notify(`Feedback submitted ${catLabel}${metaLabel}`.trim());
+
+        fbMessage.value = '';
+        selectedFeedbackCategory = null;
+        fbCategoryBtns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+        if (fbIncludeMeta) fbIncludeMeta.checked = false;
+        syncFeedbackSubmitState();
+        setFeedbackOpen(false);
+      });
+
+      syncFeedbackSubmitState();
 
       const showPage = page => {
         currentPage = page;
@@ -2768,22 +3116,6 @@
         askBtn?.classList.toggle('ask-active', askActive);
         askBtn?.setAttribute('aria-pressed', String(askActive));
 
-        if (heroLogo && heroAcronymRest && heroLine1 && heroLine2 && heroLine3) {
-          if (askActive) {
-            heroLogo.setAttribute('aria-label', 'ASK Ask Pubs Directly');
-            heroAcronymRest.textContent = 'SK';
-            heroLine1.textContent = 'ASK';
-            heroLine2.textContent = 'Pubs';
-            heroLine3.textContent = 'Directly';
-          } else {
-            heroLogo.setAttribute('aria-label', 'APD Army Publishing Directorate');
-            heroAcronymRest.textContent = 'PD';
-            heroLine1.textContent = 'Army';
-            heroLine2.textContent = 'Publishing';
-            heroLine3.textContent = 'Directorate';
-          }
-        }
-
         if (!barRoller || !barStrip || !slotStandard || !slotAsk) return;
 
         if (askActive) {
@@ -2839,7 +3171,7 @@
       };
 
       const updateScrollDock = () => {
-        if (currentPage === 'browse' || window.innerWidth <= 860) {
+        if (currentPage !== 'home' || window.innerWidth <= 860) {
           dockSearchToNav(false);
           return;
         }
@@ -2879,6 +3211,9 @@
         if (!primaryNavList?.contains(e.target)) {
           closeAllNavMenus();
         }
+        if (fbDock?.classList.contains('open') && !fbDock.contains(e.target)) {
+          setFeedbackOpen(false);
+        }
       });
 
       document.addEventListener('keydown', e => {
@@ -2886,6 +3221,7 @@
           closeDropdown();
           closeAllNavMenus();
           closeStrategicModal();
+          setFeedbackOpen(false);
         }
       });
 
@@ -2915,27 +3251,24 @@
         }
       });
 
-      // ==================== NAVIGATION PAGE BUTTONS ====================
       homeBtn?.addEventListener('click', () => {
-        showPage('home');
-        notify('Returned to Home');
+        if (currentPage !== 'home') {
+          showPage('home');
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setActiveTopNav(null);
+        }
       });
 
-      browseBtn?.addEventListener('click', () => {
-        resetBrowseFilters();
-        showPage('browse');
-        notify('Browse Publications Directory');
-      });
-
-      browseBackHome?.addEventListener('click', () => {
-        showPage('home');
-      });
+      browseBtn?.addEventListener('click', () => showPage('browse'));
+      browseBackHome?.addEventListener('click', () => showPage('home'));
 
       $('#brand-reset')?.addEventListener('click', e => {
         e.preventDefault();
         if (inputStandard) inputStandard.value = '';
         if (inputAsk) inputAsk.value = '';
         setCategory('All Categories');
+        resetBrowseFilters();
         showPage('home');
       });
 
@@ -2963,7 +3296,6 @@
         });
       }, { passive: true });
 
-      applyFilters();
       updateScrollDock();
     })();
   </script>
