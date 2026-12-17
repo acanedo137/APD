@@ -521,15 +521,18 @@
       color: var(--army-black);
     }
     [data-theme="mid"] .apd-hero-a,
-    [data-theme="mid"] .apd-hero-words-top,
-    [data-theme="light"] .apd-hero-a,
-    [data-theme="light"] .apd-hero-words-top {
+    [data-theme="mid"] .apd-hero-words-top {
       color: var(--army-gold);
       text-shadow:
         -1px -1px 0 var(--army-black),
          1px -1px 0 var(--army-black),
         -1px  1px 0 var(--army-black),
          1px  1px 0 var(--army-black);
+    }
+
+    [data-theme="light"] .apd-hero-a,
+    [data-theme="light"] .apd-hero-words-top {
+        color: var(--army-black);
     }
 
     /* ==================== SEARCH BAR + FULL ODOMETER TRANSITION ==================== */
@@ -798,14 +801,17 @@
       color: var(--army-black);
       background-color: var(--army-gold);
     }
-    [data-theme="mid"] .apd-btn-ask,
-    [data-theme="light"] .apd-btn-ask {
+    [data-theme="mid"] .apd-btn-ask{
       border-color: var(--army-black);
       text-shadow:
         -1px -1px 0 var(--army-black),
          1px -1px 0 var(--army-black),
         -1px  1px 0 var(--army-black),
          1px  1px 0 var(--army-black);
+    }
+    [data-theme="light"] .apd-btn-ask {
+      border-color: var(--army-black);
+      color: var(--army-black);
     }
     [data-theme="mid"] .apd-btn-ask:hover,
     [data-theme="mid"] .apd-btn-ask.ask-active,
