@@ -722,16 +722,14 @@
       color: var(--army-black);
       background-color: var(--army-gold);
     }
-    [data-theme="mid"] .apd-btn-ask {
+    [data-theme="mid"] .apd-btn-ask{
       border-color: var(--army-black);
-      text-shadow:
-        -1px -1px 0 var(--army-black),
-         1px -1px 0 var(--army-black),
-        -1px  1px 0 var(--army-black),
-         1px  1px 0 var(--army-black);
+      background-color: color-mix(in srgb, var(--army-gold) 50%, transparent);
+      color: var(--army-black)
     }
     [data-theme="light"] .apd-btn-ask {
       border-color: var(--army-black);
+      background-color: color-mix(in srgb, var(--army-gold) 50%, transparent);
       color: var(--army-black);
     }
     [data-theme="mid"] .apd-btn-ask:hover,
@@ -1040,9 +1038,12 @@
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
       overflow: hidden;
     }
-    [data-theme="mid"] .sd-dialog,
     [data-theme="light"] .sd-dialog {
       background-color: var(--army-white);
+      color: var(--army-black);
+    }
+    [data-theme="mid"] .sd-dialog{
+      background-color: var(--army-gray-02);
       color: var(--army-black);
     }
     .sd-header {
@@ -1094,7 +1095,7 @@
     [data-theme="mid"] .sd-table td,
     [data-theme="light"] .sd-table th,
     [data-theme="light"] .sd-table td {
-      border-color: #c5c5c7;
+      border-color: var(--army-field-01);
     }
     .sd-table thead th {
       background-color: #161414;
