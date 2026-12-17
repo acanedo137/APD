@@ -439,33 +439,34 @@
 
     /* 3-Mode Theme Stepper ( -  [icon]  + ) */
     .theme-stepper {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      flex-shrink: 0;
-      user-select: none;
-    }
-    .theme-step-btn {
-      width: 28px;
-      height: 28px;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--army-white);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      transition: color 140ms ease, background-color 140ms ease, opacity 140ms ease, transform 100ms ease;
-    }
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        flex-shrink: 0;
+        user-select: none;
+        }
+
+        .theme-step-btn {
+        width: 16px;
+        height: 16px;
+        border: 0;
+        border-radius: 5px;
+        background: transparent;
+        color: var(--army-white);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        transition: color 140ms ease, background-color 140ms ease, opacity 140ms ease, transform 100ms ease;
+        }
     .theme-step-btn:hover:not(:disabled) {
       color: var(--army-gold);
       background-color: rgba(255, 204, 1, 0.14);
     }
     .theme-step-btn:active:not(:disabled) { transform: scale(0.92); }
     .theme-step-btn:disabled { opacity: 0.32; cursor: not-allowed; }
-    .theme-step-btn svg { width: 16px; height: 16px; display: block; }
+    .theme-step-btn svg { width: 13px; height: 13px; display: block; }
     .theme-icon-btn {
       display: inline-flex;
       align-items: center;
@@ -1757,7 +1758,7 @@
         <div class="theme-stepper" role="group" aria-label="Theme brightness">
           <button type="button" class="theme-step-btn" id="theme-darker" aria-label="Darker theme" title="Darker theme">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
+                <line x1="6" y1="12" x2="18" y2="12"></line>
             </svg>
           </button>
 
