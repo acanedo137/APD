@@ -765,7 +765,7 @@
     .apd-btn-search:hover { background-color: rgba(255, 204, 1, 0.14); }
     [data-theme="mid"] .apd-btn-search,
     [data-theme="light"] .apd-btn-search {
-      background-color: transparent;
+      background-color: color-mix(in srgb, var(--army-gray-02) 50%, transparent);
       color: var(--army-black);
       border-color: #404040;
     }
@@ -803,14 +803,12 @@
     }
     [data-theme="mid"] .apd-btn-ask{
       border-color: var(--army-black);
-      text-shadow:
-        -1px -1px 0 var(--army-black),
-         1px -1px 0 var(--army-black),
-        -1px  1px 0 var(--army-black),
-         1px  1px 0 var(--army-black);
+      background-color: color-mix(in srgb, var(--army-gold) 50%, transparent);
+      color: var(--army-black)
     }
     [data-theme="light"] .apd-btn-ask {
       border-color: var(--army-black);
+      background-color: color-mix(in srgb, var(--army-gold) 50%, transparent);
       color: var(--army-black);
     }
     [data-theme="mid"] .apd-btn-ask:hover,
