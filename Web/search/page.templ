@@ -1,0 +1,225 @@
+package search
+
+import (
+	"strconv"
+
+	"code.cdso.army.mil/ai2c/armypubs/app/web/common"
+)
+
+// Page renders the full-text publication search page with ranked publication grouping
+// and an interactive right-hand PDF citation pop-up.
+templ Page(view PageView) {
+	@common.Page(common.PageOptions{
+		Title:         view.PageTitle,
+		ActivePath:    "/search",
+		MainClass:     "search-main",
+		ModuleScripts: []string{"/static/js/search-pdf-popup.js?v=7"},
+	}, pageBody(view))
+}
+
+templ pageBody(view PageView) {
+	<div class="search-shell" data-search-shell>
+		<section class="search-results-col" data-search-results aria-labelledby="search-page-heading">
+			<div class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+				<div>
+					<h1 id="search-page-heading" class="m-0 font-sans text-2xl font-bold text-theme-text">Search Publications</h1>
+					<p class="mt-1 mb-0 text-sm text-theme-muted">Relevant Army publications and clickable section citations.</p>
+				</div>
+				<a class="text-sm font-bold text-theme-link underline-offset-4 hover:underline" href="/browse">Browse catalog</a>
+			</div>
+			<form class="mb-6 flex flex-wrap gap-2" method="get" action="/search" role="search">
+				<label class="visually-hidden" for="search-q">Search Army publications</label>
+				<input
+					id="search-q"
+					class="min-w-0 flex-1 border border-theme-border-strong bg-theme-surface-raised px-4 py-2.5 text-base text-theme-text"
+					type="search"
+					name="q"
+					value={ view.QueryText }
+					maxlength="200"
+					placeholder="Search by keyword, topic, or publication number (e.g. contracting officer)..."
+				/>
+				<button class="cursor-pointer border border-army-black bg-army-gold px-6 py-2.5 font-bold text-army-black hover:opacity-90" type="submit">
+					Search
+				</button>
+			</form>
+			if !view.Configured {
+				<div class="border border-theme-border bg-theme-surface-raised p-6 text-theme-text">
+					<p class="m-0 font-bold">Full-text search is not configured in this environment.</p>
+					<p class="mt-2 mb-0 text-sm text-theme-muted">
+						Set <code>ELASTICSEARCH_URL</code> and <code>ELASTICSEARCH_INDEX</code> to query Elasticsearch, or use the
+						<a class="font-bold text-theme-link" href="/browse">catalog browser</a>.
+					</p>
+				</div>
+			} else if view.ErrorMessage != "" {
+				<div>@common.ErrorAlert(view.ErrorMessage)</div>
+			} else if !view.Searched {
+				<div class="border border-theme-border bg-theme-surface-raised p-6 text-sm text-theme-muted">
+					Enter a keyword or phrase above to find relevant publications and inspect cited passages in the PDF viewer.
+				</div>
+			} else if view.EmptyLaterPage {
+				<div class="border border-theme-border bg-theme-surface-raised p-6">
+					<p class="m-0 font-bold text-theme-text">No publications are available on this page.</p>
+					<p class="mt-2 mb-0 text-sm text-theme-muted">
+						<a class="font-bold text-theme-link" href={ templ.URL(view.PreviousURL) }>Previous page</a>
+						or <a class="font-bold text-theme-link" href={ templ.URL(view.FirstPageURL) }>return to the first page</a>.
+					</p>
+				</div>
+			} else if len(view.Publications) == 0 {
+				<div class="border border-theme-border bg-theme-surface-raised p-6">
+					<p class="m-0 font-bold text-theme-text">{ "No matching publications found for “" + view.QueryText + "”." }</p>
+					<p class="mt-2 mb-0 text-sm text-theme-muted">
+						Try different keywords or
+						<a class="font-bold text-theme-link" href="/browse">browse the catalog</a>.
+					</p>
+				</div>
+			} else {
+				<p class="mb-4 text-sm text-theme-muted" role="status" aria-live="polite">
+					<strong>{ publicationSummary(len(view.Publications), view.TotalHits) }</strong>
+					<span>{ " for “" + view.QueryText + "”" }</span>
+				</p>
+				<ol class="m-0 grid list-none gap-5 p-0">
+					for _, pub := range view.Publications {
+						<li class="search-pub-card border border-theme-border bg-theme-surface-raised p-5">
+							<div class="search-pub-head">
+								<div class="flex flex-wrap items-baseline gap-2.5">
+									<span class="search-rank-pill" aria-label={ "Rank " + strconv.Itoa(pub.Rank) }>{ "#" + strconv.Itoa(pub.Rank) }</span>
+									<a class="font-sans text-lg font-bold text-theme-link underline-offset-4 hover:underline" href={ templ.URL(pub.PublicationURL) }>
+										{ pub.PublicationNumber }
+									</a>
+									if pub.Title != "" {
+										<a class="text-base font-semibold text-theme-text no-underline hover:underline" href={ templ.URL(pub.PublicationURL) }>
+											{ pub.Title }
+										</a>
+									}
+								</div>
+								<div class="flex flex-wrap items-center gap-2 text-xs text-theme-muted">
+									if pub.IssueDate != "" {
+										<span>Issued { pub.IssueDate }</span>
+									}
+									if pub.PDFViewerURL != "" {
+										<a class="search-open-pdf-link" href={ templ.URL(pub.PDFViewerURL) }>Open PDF</a>
+									}
+								</div>
+							</div>
+							if len(pub.Citations) > 0 {
+								<div class="search-citations" aria-label={ "Relevant citations in " + pub.PublicationNumber }>
+									for _, cit := range pub.Citations {
+										if pub.PDFSourceURL != "" && cit.PDFViewerPageURL != "" {
+											<button
+												type="button"
+												class="search-citation search-citation-btn"
+												data-citation-trigger
+												data-pdf-source={ pub.PDFSourceURL }
+												data-pdf-viewer={ cit.PDFViewerPageURL }
+												data-pub-url={ pub.PublicationURL }
+												data-pub-number={ pub.PublicationNumber }
+												data-pub-title={ pub.Title }
+												data-citation-heading={ cit.HeadingPath }
+												data-citation-label={ cit.Label }
+												data-page-number={ strconv.Itoa(cit.PageNumber) }
+												data-page-label={ cit.PagesLabel }
+												data-spans={ cit.SpansJSON }
+												data-snippet={ cit.Snippet }
+											>
+												@citationBody(cit, true)
+											</button>
+										} else {
+											<div class="search-citation" data-citation-unavailable>
+												@citationBody(cit, false)
+											</div>
+										}
+									}
+								</div>
+							}
+						</li>
+					}
+				</ol>
+				<nav class="mt-6 flex items-center justify-between gap-4 border border-theme-border bg-theme-surface-raised px-4 py-3 text-theme-text" aria-label="Search result pages">
+					if view.PreviousURL != "" {
+						<a class="inline-flex min-h-11 items-center border border-theme-border-strong px-4 font-bold text-theme-link no-underline hover:border-theme-accent hover:underline" href={ templ.URL(view.PreviousURL) }>Previous</a>
+					} else {
+						<span class="min-w-20"></span>
+					}
+					<span class="text-sm font-bold">Page { strconv.Itoa(view.Page) }</span>
+					if view.NextURL != "" {
+						<a class="inline-flex min-h-11 items-center border border-theme-border-strong px-4 font-bold text-theme-link no-underline hover:border-theme-accent hover:underline" href={ templ.URL(view.NextURL) }>Next</a>
+					} else {
+						<span class="min-w-20"></span>
+					}
+				</nav>
+				if view.AtResultLimit {
+					<p class="mt-3 mb-0 text-sm text-theme-muted">Narrow your query to surface additional matches.</p>
+				}
+			}
+		</section>
+		<aside
+			class="search-pdf-popup"
+			data-search-pdf-popup
+			data-worker="/static/vendor/pdfjs/pdf.worker.min.mjs?v=6.5.438"
+			aria-labelledby="search-pdf-popup-title"
+			hidden
+		>
+			<div class="search-pdf-popup-header">
+				<div class="search-pdf-popup-title-wrap">
+					<div id="search-pdf-popup-title" class="search-pdf-popup-pub" data-popup-pub></div>
+					<div class="search-pdf-popup-citation" data-popup-citation></div>
+				</div>
+				<div class="search-pdf-popup-header-actions">
+					<a class="search-pdf-popup-link" data-popup-full-link href="#" hidden>Full viewer ↗</a>
+					<button type="button" class="search-pdf-popup-close" data-popup-close aria-label="Close PDF preview">×</button>
+				</div>
+			</div>
+			<div class="search-pdf-popup-toolbar" data-popup-toolbar>
+				<div class="search-pdf-popup-nav">
+					<button type="button" class="search-pdf-tool" data-popup-prev aria-label="Previous page" disabled>‹</button>
+					<span class="search-pdf-page-indicator" data-popup-page-status>Page –</span>
+					<button type="button" class="search-pdf-tool" data-popup-next aria-label="Next page" disabled>›</button>
+				</div>
+				<button type="button" class="search-pdf-tool" data-popup-jump hidden>Jump to highlight</button>
+			</div>
+			<div class="search-pdf-popup-body" data-popup-stage>
+				<p class="search-pdf-popup-status" data-popup-status role="status" aria-live="polite"></p>
+				<div class="search-pdf-page-wrap" data-popup-page-wrap hidden>
+					<canvas class="search-pdf-canvas" data-popup-canvas></canvas>
+				</div>
+				<div class="search-pdf-fallback" data-popup-fallback hidden>
+					<p class="m-0 font-bold" data-popup-fallback-msg></p>
+					<p class="mt-2 mb-0 text-sm" data-popup-fallback-snippet></p>
+					<p class="mt-3 mb-0 text-sm">
+						<a class="font-bold text-theme-link underline" data-popup-fallback-link href="#">Open publication record →</a>
+					</p>
+				</div>
+			</div>
+		</aside>
+	</div>
+}
+
+templ citationBody(cit CitationView, interactive bool) {
+	<div class="search-citation-head">
+		<span class="search-citation-path">
+			if cit.HeadingPath != "" {
+				<span>{ cit.HeadingPath }</span>
+			}
+			if cit.HeadingPath != "" && cit.Label != "" {
+				<span class="mx-1">›</span>
+			}
+			if cit.Label != "" {
+				<strong>{ cit.Label }</strong>
+			}
+		</span>
+		<span class="search-citation-meta">
+			if cit.PagesLabel != "" {
+				<span class="search-citation-page">{ cit.PagesLabel }</span>
+			}
+			if cit.NodeID != "" {
+				<code class="text-xs">{ cit.NodeID }</code>
+			}
+			if interactive {
+				<span class="search-citation-cta">Preview PDF →</span>
+			}
+		</span>
+	</div>
+	if cit.Snippet != "" {
+		<p class="search-citation-snippet">{ cit.Snippet }</p>
+	}
+}

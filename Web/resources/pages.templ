@@ -1,0 +1,292 @@
+package resources
+
+import (
+	"sort"
+
+	"code.cdso.army.mil/ai2c/armypubs/app/internal/models"
+	domain "code.cdso.army.mil/ai2c/armypubs/app/internal/resources"
+	"code.cdso.army.mil/ai2c/armypubs/app/web/common"
+)
+
+templ shell(title string, body templ.Component) {
+	@common.Page(common.PageOptions{Title: title + " | Army Publishing Directorate", ActivePath: "/resources", MainClass: "container pt-8 pb-16"}, body)
+}
+
+templ Index(pages []models.ResourcePage) {
+	@shell("Resources", resourceIndex(pages))
+}
+
+templ resourceIndex(pages []models.ResourcePage) {
+	<h1>Resources</h1>
+	<div class="grid grid-cols-2 gap-x-10 gap-y-8 max-[45rem]:grid-cols-1">
+		<section>
+			<h2>Reports and directories</h2>
+			<ul>
+				<li><a href="/resources/releases">Publication releases</a></li>
+				<li><a href="/forms?category=latest">Latest forms</a></li>
+				<li><a href="/resources/abca">ABCA directory</a></li>
+			</ul>
+		</section>
+		<section>
+			<h2>Guidance</h2>
+			<ul>
+				<li><a href="/resources/guidance">Principal Officials' Guidance</a></li>
+				<li><a href="/resources/publishing">Publishing resources <strong>(CAC resources)</strong></a></li>
+				<li><a href="/resources/forms_management">Forms management</a></li>
+				<li><a href="/resources/printing">Printing and ordering</a></li>
+			</ul>
+		</section>
+		<section>
+			<h2>Information</h2>
+			<ul>
+				for _, page := range pages {
+					if page.Slug != "publishing" && page.Slug != "forms_management" && page.Slug != "printing" && page.Slug != "releases/rss_help" {
+						<li>
+							<a href={ templ.URL("/resources/" + page.Slug) }>{ page.Title }</a>
+							if page.Archived {
+								<span>(Archived)</span>
+							}
+						</li>
+					}
+				}
+			</ul>
+		</section>
+	</div>
+}
+
+// ResourcePage dispatches an editorial resource page to its template.
+// Eleven canonical slugs render dedicated legacy-parity templates in
+// per-page .templ files while Phase 5 database-managed page exports
+// remain pending; the remaining slugs render from models.ResourcePage.Sections.
+templ ResourcePage(page models.ResourcePage) {
+	switch page.Slug {
+		case "faq":
+			@shell(page.Title, faqPage())
+		case "publishing":
+			@shell(page.Title, publishingResourcesPage())
+		case "forms_management":
+			@shell(page.Title, formsManagementPage())
+		case "printing":
+			@shell(page.Title, printingPage())
+		case "accessibility":
+			@shell(page.Title, accessibilityPage())
+		case "privacy":
+			@shell(page.Title, privacyPage())
+		case "privacy_program":
+			@shell(page.Title, privacyProgramPage())
+		case "external_link_disclaimer":
+			@shell(page.Title, externalLinkDisclaimerPage())
+		case "news":
+			@shell(page.Title, newsPage())
+		case "covid_19":
+			@shell(page.Title, covidPage())
+		case "releases/rss_help":
+			@shell(page.Title, rssHelpPage())
+		default:
+			@shell(page.Title, resourcePage(page))
+	}
+}
+
+templ resourcePage(page models.ResourcePage) {
+	<nav class="mb-6 text-sm" aria-label="Breadcrumb">
+		<a href="/">Home</a> / <a href="/resources">Resources</a> / <span aria-current="page">{ page.Title }</span>
+	</nav>
+	<h1>{ page.Title }</h1>
+	<p class="text-lg">{ page.Summary }</p>
+	if page.Archived {
+		@common.ArchivedNotice()
+	}
+	for _, section := range page.Sections {
+		<section class="mt-8">
+			<h2>{ section.Heading }</h2>
+			for _, paragraph := range section.Paragraphs {
+				<p>{ paragraph }</p>
+			}
+			if len(section.Links) > 0 {
+				<ul>
+					for _, link := range section.Links {
+						<li>
+							<a href={ templ.URL(link.URL) }>{ link.Label }</a>
+							if link.External {
+								<span>(external)</span>
+							}
+							if link.CACRestricted {
+								<strong>(CAC required)</strong>
+							}
+						</li>
+					}
+				</ul>
+			}
+		</section>
+	}
+}
+
+templ Releases(releases []models.Release) {
+	@shell("Publication Releases", releasesBody(releases))
+}
+
+templ releasesBody(releases []models.Release) {
+	<h1>Publication Releases</h1>
+	<p>
+		<a href="/resources/releases/feed.xml">RSS feed</a> ·
+		<a href="/resources/releases/rss_help">RSS setup instructions</a> ·
+		<a href="/forms?category=latest">Latest forms</a>
+	</p>
+	if len(releases) == 0 {
+		<p>No release activity is currently listed.</p>
+	} else {
+		<h2>Current weekly actions</h2>
+		<p class="text-lg font-bold">{ releases[0].Title }</p>
+		@releaseActions(releases[0])
+		if len(releases) > 1 {
+			<h2>Archive</h2>
+			<ul>
+				for _, release := range releases[1:] {
+					<li><a href={ templ.URL("/resources/releases/" + release.ID) }>{ release.Title }</a></li>
+				}
+			</ul>
+		}
+	}
+}
+
+templ Release(release models.Release) {
+	@shell(release.Title, releaseBody(release))
+}
+
+templ releaseBody(release models.Release) {
+	<nav class="mb-6 text-sm" aria-label="Breadcrumb">
+		<a href="/resources">Resources</a> / <a href="/resources/releases">Releases</a> / <span aria-current="page">{ release.Date }</span>
+	</nav>
+	<h1>{ release.Title }</h1>
+	@releaseActions(release)
+}
+
+templ releaseActions(release models.Release) {
+	for _, group := range releaseGroups(release) {
+		<section class="mt-8">
+			<h2>{ group }</h2>
+			<div class="overflow-x-auto">
+				<table class="data-table w-full border-collapse bg-white">
+					<thead>
+						<tr>
+							<th>Number</th>
+							<th>Title</th>
+							<th>Action</th>
+							<th>Document date</th>
+							<th>Posted</th>
+							<th>Proponent</th>
+						</tr>
+					</thead>
+					<tbody>
+						for _, item := range release.Actions {
+							if item.Group == group {
+								<tr>
+									<td>
+										if item.URL != "" {
+											<a href={ templ.URL(item.URL) }>{ item.Number }</a>
+										} else {
+											{ item.Number }
+										}
+									</td>
+									<td>{ item.Title }</td>
+									<td>
+										{ item.Action }
+										if item.Obsolete {
+											<strong>(Obsolete)</strong>
+										}
+									</td>
+									<td>{ item.DocumentDate }</td>
+									<td>{ item.PostedDate }</td>
+									<td>{ item.Proponent }</td>
+								</tr>
+							}
+						}
+					</tbody>
+				</table>
+			</div>
+		</section>
+	}
+}
+
+func releaseGroups(release models.Release) []string {
+	seen := map[string]bool{}
+	groups := []string{}
+	for _, item := range release.Actions {
+		if !seen[item.Group] {
+			seen[item.Group] = true
+			groups = append(groups, item.Group)
+		}
+	}
+	sort.Strings(groups)
+	return groups
+}
+
+templ ABCAPage(query domain.ABCAQuery, page domain.ABCAPage, errorMessage string) {
+	@shell("ABCA Directory", abcaBody(query, page, errorMessage))
+}
+
+templ abcaBody(query domain.ABCAQuery, page domain.ABCAPage, errorMessage string) {
+	<h1>ABCA (Abbreviations, Brevity Codes, and Acronyms)</h1>
+	<p>This public, read-only directory supports acronym and phrase searches.</p>
+	<form class="grid grid-cols-[1fr_2fr_1fr_auto] items-end gap-4 bg-gray-10 p-5 max-[50rem]:grid-cols-1" action="/resources/abca" method="get">
+		<div>
+			<label class="mb-2 block font-bold" for="abca-term">Acronym</label>
+			<input class="h-12 w-full border px-3" id="abca-term" name="term" value={ query.Term }/>
+		</div>
+		<div>
+			<label class="mb-2 block font-bold" for="abca-description">Words or phrases</label>
+			<input class="h-12 w-full border px-3" id="abca-description" name="description" value={ query.Description }/>
+		</div>
+		<div>
+			<label class="mb-2 block font-bold" for="abca-sort">Sort by</label>
+			<select class="h-12 w-full border px-3" id="abca-sort" name="sort">
+				<option value="term" selected?={ query.Sort == "term" }>ABCA</option>
+				<option value="description" selected?={ query.Sort == "description" }>Description</option>
+			</select>
+		</div>
+		<button class="h-12 bg-black px-6 font-bold text-white" type="submit">Search</button>
+	</form>
+	if errorMessage != "" {
+		@common.ErrorAlert(errorMessage)
+	} else {
+		<div class="mt-6 flex justify-between">
+			<p>{ page.TotalItems } records found</p>
+			<a href={ templ.URL(abcaURL(query, 1, true)) }>Download CSV</a>
+		</div>
+		if len(page.Items) == 0 {
+			<p>No ABCA entries matched the search.</p>
+		} else {
+			<div class="overflow-x-auto">
+				<table class="data-table w-full border-collapse bg-white">
+					<thead>
+						<tr>
+							<th>ABCA</th>
+							<th>Description</th>
+						</tr>
+					</thead>
+					<tbody>
+						for _, item := range page.Items {
+							<tr>
+								<td>{ item.Term }</td>
+								<td>{ item.Description }</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+			if page.TotalPages > 1 {
+				<nav class="mt-6 flex justify-between" aria-label="ABCA result pages">
+					if query.Page > 1 {
+						<a href={ templ.URL(abcaURL(query, query.Page-1, false)) }>Previous</a>
+					} else {
+						<span></span>
+					}
+					<span>Page { query.Page } of { page.TotalPages }</span>
+					if query.Page < page.TotalPages {
+						<a href={ templ.URL(abcaURL(query, query.Page+1, false)) }>Next</a>
+					}
+				</nav>
+			}
+		}
+	}
+}
