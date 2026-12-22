@@ -8,7 +8,10 @@ templ Page(view PageView) {
 		Title:      view.PageTitle,
 		ActivePath: "/",
 		MainClass:  "container pt-12 pb-16",
-		Scripts:    []string{"/static/js/dismiss-notices.js"},
+		Scripts: []string{
+			"/static/js/dismiss-notices.js",
+			"/static/js/search-bar.js",
+		},
 	}, pageBody(view))
 }
 
@@ -47,40 +50,116 @@ templ pageBody(view PageView) {
 	// </div>
 }
 
+// SearchHero renders the OfficialPrototype homepage hero lockup paired with the
+// APD standard template search module (A.S.K. odometer toggle, category dropdown,
+// and navbar scroll-docking slot).
 templ SearchHero() {
-	<section class="mx-auto mb-8 flex min-h-[calc(100svh-21rem)] max-w-[42rem] flex-col items-center justify-center pb-8 max-[50rem]:min-h-[55svh] max-[50rem]:pt-8" aria-labelledby="home-search-heading">
+	<section class="home-view" id="home-view" aria-labelledby="home-search-heading">
 		<h1 id="home-search-heading" class="visually-hidden">Find Army publications and forms</h1>
-		<form class="relative flex h-16 w-full items-center overflow-hidden rounded-full border border-army-black bg-army-white shadow-[0_10px_15px_-3px_rgb(0_0_0/35%),0_4px_6px_-4px_rgb(0_0_0/25%)]" method="get" action="/search" role="search">
-			<label class="visually-hidden" for="home-search">Search Army publications and forms</label>
-			<input
-				id="home-search"
-				name="q"
-				class="h-full min-w-0 flex-1 border-0 bg-transparent pr-48 pl-7 text-base text-army-black outline-none placeholder:text-army-field-01 max-[35rem]:pr-36 max-[35rem]:pl-4"
-				type="search"
-				maxlength="200"
-				placeholder="Search by Title, Number, or Keyword..."
-			/>
-			<div class="pointer-events-none absolute inset-y-0 right-0 flex w-[185px] items-center rounded-l-full border-l border-army-black bg-army-gold max-[35rem]:w-36">
-				<span class="ml-2 flex w-[115px] flex-col items-center justify-center text-sm leading-tight font-bold text-army-black max-[35rem]:w-20" aria-hidden="true">
-					<span>Search</span>
-				</span>
+		<div class="apd-hero-logo" id="apd-hero-logo" aria-label="APD Army Publishing Directorate">
+			<span class="apd-hero-acronym">
+				<span class="apd-hero-a">A</span><span id="apd-hero-acronym-rest">PD</span>
+			</span>
+			<div class="apd-hero-words">
+				<div class="apd-hero-words-top" id="apd-hero-line-1">Army</div>
+				<div id="apd-hero-line-2">Publishing</div>
+				<div id="apd-hero-line-3">Directorate</div>
 			</div>
-			<button
-				type="submit"
-				class="absolute inset-y-0 right-0 z-1 flex w-16 cursor-pointer items-center justify-center rounded-full border-0 border-l border-army-black bg-army-gray-02 text-army-black hover:bg-army-gold"
-				aria-label="Submit search"
-			>
-				<svg class="size-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-					<circle cx="11" cy="11" r="7"></circle>
-					<line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-				</svg>
-			</button>
-		</form>
+		</div>
+		<div id="main-search-slot" class="main-search-slot">
+			<div class="apd-search-module" id="apd-search-module">
+				<div class="apd-bar-roller" id="apd-bar-roller">
+					<div class="apd-bar-strip" id="apd-bar-strip">
+						<div class="apd-bar-slot" id="slot-standard">
+							<form class="apd-search-box" id="apd-search-form-standard" method="get" action="/search" role="search">
+								<span class="apd-lead-icon" aria-hidden="true">
+									<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+										<circle cx="11" cy="11" r="7"></circle>
+										<line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+									</svg>
+								</span>
+								<label class="visually-hidden" for="apd-search-input-standard">Search by Title, Number, or Keyword...</label>
+								<input
+									type="search"
+									id="apd-search-input-standard"
+									name="q"
+									maxlength="200"
+									class="apd-search-input"
+									placeholder="Search by Title, Number, or Keyword ..."
+									autocomplete="off"
+								/>
+								<input type="hidden" name="category" id="apd-search-category-input" value="All Categories"/>
+								<span class="apd-search-divider" aria-hidden="true"></span>
+								<button type="button" class="apd-category-trigger" id="apd-category-trigger-standard" aria-haspopup="listbox" aria-expanded="false">
+									<span class="apd-category-label">All Categories</span>
+									<svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+										<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+									</svg>
+								</button>
+							</form>
+						</div>
+						<div class="apd-bar-slot" id="slot-ask">
+							<form class="apd-search-box ask-mode" id="apd-search-form-ask" method="post" action="/agent" role="search">
+								<span class="apd-lead-icon" aria-hidden="true">
+									<svg viewBox="0 0 20 20" fill="currentColor">
+										<path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"></path>
+									</svg>
+								</span>
+								<label class="visually-hidden" for="apd-search-input-ask">Ask a question about documentation...</label>
+								<input
+									type="text"
+									id="apd-search-input-ask"
+									name="question"
+									maxlength="200"
+									class="apd-search-input"
+									placeholder="Ask a question about documentation ..."
+									autocomplete="off"
+								/>
+								<span class="apd-search-divider" aria-hidden="true"></span>
+								<button type="button" class="apd-category-trigger" id="apd-category-trigger-ask" aria-haspopup="listbox" aria-expanded="false">
+									<span class="apd-category-label">All Categories</span>
+									<svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+										<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+									</svg>
+								</button>
+							</form>
+						</div>
+					</div>
+				</div>
+				<div class="apd-category-menu" id="apd-category-menu" role="listbox">
+					<button type="button" class="apd-category-option" role="option" data-category="All Categories" aria-selected="true">
+						<span>All Categories</span>
+						<span class="apd-check" aria-hidden="true">&#10003;</span>
+					</button>
+					<button type="button" class="apd-category-option" role="option" data-category="Forms" aria-selected="false">
+						<span>Forms</span>
+						<span class="apd-check" aria-hidden="true"></span>
+					</button>
+					<button type="button" class="apd-category-option" role="option" data-category="Publications" aria-selected="false">
+						<span>Publications</span>
+						<span class="apd-check" aria-hidden="true"></span>
+					</button>
+					<button type="button" class="apd-category-option" role="option" data-category="Strategic Documents" aria-selected="false">
+						<span>Strategic Documents</span>
+						<span class="apd-check" aria-hidden="true"></span>
+					</button>
+					<button type="button" class="apd-category-option" role="option" data-category="Resources" aria-selected="false">
+						<span>Resources</span>
+						<span class="apd-check" aria-hidden="true"></span>
+					</button>
+				</div>
+				<div class="apd-search-actions">
+					<button type="button" class="apd-btn-search" id="apd-btn-search">Search</button>
+					<button type="button" class="apd-btn-ask" id="apd-btn-ask" aria-pressed="false">
+						<span>A.S.K</span>
+					</button>
+				</div>
+			</div>
+		</div>
 		<div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs">
-			<span class="text-sm text-theme-muted">Try asking:</span>
-			<a class="rounded-full border border-army-black bg-army-gold px-4 py-2 font-bold text-army-black no-underline hover:opacity-90" href="/agent">✦ Ask Agent</a>
-			<a class="rounded-full border border-theme-border bg-theme-surface-raised px-4 py-2 font-bold text-theme-text no-underline hover:border-theme-accent hover:text-theme-link" href="/browse?kind=publication">✦ Browse publications</a>
-			<a class="rounded-full border border-theme-border bg-theme-surface-raised px-4 py-2 font-bold text-theme-text no-underline hover:border-theme-accent hover:text-theme-link" href="/browse?kind=form">✦ Browse forms</a>
+			<span class="text-sm text-theme-muted">Quick links:</span>
+			<a class="rounded-full border border-theme-border bg-theme-surface-raised px-4 py-2 font-bold text-theme-text no-underline hover:border-theme-accent hover:text-theme-link" href="/browse?kind=publication">Browse publications</a>
+			<a class="rounded-full border border-theme-border bg-theme-surface-raised px-4 py-2 font-bold text-theme-text no-underline hover:border-theme-accent hover:text-theme-link" href="/browse?kind=form">Browse forms</a>
 		</div>
 	</section>
 }

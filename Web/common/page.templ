@@ -38,6 +38,7 @@ templ Page(options PageOptions, content templ.Component) {
 			<link rel="icon" type="image/png" href="/static/images/brand/favicon.png"/>
 			<link rel="stylesheet" href="/static/css/site.css"/>
 			<script src="/static/js/theme.js"></script>
+			<script src="/static/js/feedback.js" defer></script>
 			if containerID := requestcontext.GTMContainerID(ctx); containerID != "" {
 				<script src="/static/js/google-tag-manager.js" data-container-id={ containerID } async></script>
 			}
@@ -62,11 +63,12 @@ templ Page(options PageOptions, content templ.Component) {
 			<main id="main-content" class={ options.MainClass }>@content</main>
 			@FeedbackSidebar()
 			@Footer()
+			<div class="toast" id="toast" role="status" aria-live="polite"></div>
 		</body>
 	</html>
 }
 
-// FeedbackSidebar renders the slimmer right-edge feedback tab and slide-out drawer.
+// FeedbackSidebar renders the right-edge feedback tab and slide-out drawer from the APD standard template.
 templ FeedbackSidebar() {
 	<aside class="fb-dock" id="fb-dock" aria-label="Feedback">
 		<button

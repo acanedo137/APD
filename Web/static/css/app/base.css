@@ -8,14 +8,30 @@
     color-scheme: light;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply m-0 bg-theme-page leading-6 text-theme-text;
+    @apply m-0 bg-theme-page text-theme-text;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: "G.I.", Arial, sans-serif;
     font-weight: 530;
+    font-size: 16px;
+    line-height: 1.45;
     letter-spacing: 0;
     font-kerning: normal;
     hyphens: none;
     text-align: left;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
   }
 
   a {
@@ -32,8 +48,12 @@
     outline-color: var(--army-gold);
   }
 
-  [data-primary-navigation-menu] > div :is(a, button):focus-visible,
-  [data-primary-navigation-menu] > ul :is(a, button):focus-visible {
+  [data-primary-navigation-menu] .nav-submenu :is(a, button):focus-visible {
+    outline-color: var(--army-gold);
+  }
+
+  [data-theme="mid"] [data-primary-navigation-menu] .nav-submenu :is(a, button):focus-visible,
+  [data-theme="light"] [data-primary-navigation-menu] .nav-submenu :is(a, button):focus-visible {
     outline-color: var(--army-black);
   }
 
@@ -64,5 +84,5 @@
 
 @utility container {
   margin-inline: auto;
-  width: min(76rem, calc(100% - 2rem));
+  width: min(var(--max, 85rem), calc(100% - 3rem));
 }

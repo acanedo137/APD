@@ -14,12 +14,13 @@
   --army-highlight-red: #cf0000;
 
   --theme-page: var(--army-black);
+  --theme-bg: var(--theme-page);
   --theme-text: var(--army-white);
   --theme-surface: var(--army-green);
-  --theme-surface-raised: var(--army-black);
+  --theme-surface-raised: #1c1a19;
   --theme-border: var(--army-field-01);
   --theme-border-strong: var(--army-field-02);
-  --theme-muted: var(--army-gray-02);
+  --theme-muted: #a3a3a3;
   --theme-accent: var(--army-gold);
   --theme-link: var(--army-gold);
   --theme-focus: var(--army-gold);
@@ -30,14 +31,19 @@
   --theme-cta-bg: var(--army-gold);
   --theme-cta-text: var(--army-black);
   --theme-breadcrumb-current: var(--army-gold);
+
+  /* Banner & layout tokens from APD standard template */
+  --hp1-banner-bg: #000000;
+  --max: 1360px;
 }
 
 /* Mid mode (#d5d5d7) uses high-contrast dark ink and black current breadcrumb. */
 [data-theme="mid"] {
   --theme-page: var(--army-gray-02);
+  --theme-bg: var(--theme-page);
   --theme-text: #000000;
   --theme-surface: #e4e4e6;
-  --theme-surface-raised: var(--army-gray-02);
+  --theme-surface-raised: #e4e4e6;
   --theme-border: var(--army-field-01);
   --theme-border-strong: var(--army-gray-01);
   --theme-muted: var(--army-gray-01);
@@ -56,15 +62,16 @@
 /* Light mode changes semantic roles using WCAG AA Army palette pairs. */
 [data-theme="light"] {
   --theme-page: var(--army-white);
-  --theme-text: var(--army-black);
-  --theme-surface: var(--army-gray-02);
+  --theme-bg: var(--theme-page);
+  --theme-text: #000000;
+  --theme-surface: #f4f4f5;
   --theme-surface-raised: var(--army-white);
   --theme-border: var(--army-field-01);
   --theme-border-strong: var(--army-gray-01);
   --theme-muted: var(--army-gray-01);
   --theme-accent: var(--army-green);
   --theme-link: var(--army-green);
-  --theme-focus: var(--army-black);
+  --theme-focus: #000000;
   --theme-row-hover: var(--army-tan);
   --theme-pill-bg: var(--army-white);
   --theme-pill-selected-bg: var(--army-green);
@@ -82,6 +89,7 @@
 
 @theme {
   --font-sans: "G.I.", Arial, sans-serif;
+
   /* Fixed Army colors exposed as Tailwind utilities. */
   --color-army-black: #221f20;
   --color-army-white: #ffffff;
@@ -96,7 +104,6 @@
   --color-army-highlight-green: #2daa27;
   --color-army-highlight-red: #cf0000;
   --color-army-green-dark: #2f372f;
-
   --color-app-border: #727365;
   --color-app-surface: #ffffff;
   --color-app-error: #cf0000;
