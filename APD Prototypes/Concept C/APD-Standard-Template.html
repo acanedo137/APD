@@ -381,6 +381,48 @@
       transform: translateX(2px);
     }
 
+    .apd-breadcrumb {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0.85rem auto 0;
+      font-size: 0.88rem;
+      color: var(--theme-muted);
+    }
+    .apd-breadcrumb ol {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+    }
+    .apd-breadcrumb li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .apd-breadcrumb li + li::before {
+      content: ">";
+      color: var(--theme-muted);
+      font-weight: 500;
+    }
+    .apd-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .apd-breadcrumb {
+      width: 100%;
+      margin: 0.85rem 0 0;
+      padding-left: 10px;
+      font-size: 0.88rem;
+      color: var(--theme-muted);
+    }
+    
+    [data-theme="mid"] .apd-breadcrumb [aria-current="page"],
+    [data-theme="light"] .apd-breadcrumb [aria-current="page"] {
+      color: #000000;
+      font-weight: 750;
+    }
+
     /* Compact Header Search (Hidden at top, revealed when scrolled down) */
     .compact-search-wrap {
       display: flex;
@@ -823,10 +865,10 @@
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      padding: 0.7rem 0.42rem;
+      padding: 0.7rem 0.24rem;
       border: 1.5px solid #e0b200;
       border-right: 0;
-      border-radius: 10px 0 0 10px;
+      border-radius: 8px 0 0 8px;
       background-color: var(--army-gold);
       color: #000000;
       box-shadow: -4px 4px 14px rgba(0, 0, 0, 0.35);
@@ -837,7 +879,7 @@
       transform: translateX(-2px);
     }
     .fb-tab-icon {
-      width: 18px;
+      width: 14px;
       height: 18px;
       display: block;
       flex-shrink: 0;
@@ -1412,6 +1454,13 @@
 
   <!-- ==================== MAIN CONTENT AREA ==================== -->
   <main>
+    <nav class="apd-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#top">Publications</a></li>
+        <li aria-current="page">Current Page</li>
+      </ol>
+    </nav>
     <!-- Primary Search Bar Slot (Recedes into top navbar when scrolled down) -->
     <section class="template-hero" aria-label="Search">
       <div id="main-search-slot" class="main-search-slot">
