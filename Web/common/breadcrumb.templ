@@ -1,0 +1,24 @@
+package common
+
+// Crumb describes one breadcrumb link or the current page.
+type Crumb struct {
+	Label string
+	Path  string
+}
+
+// Breadcrumb renders one consistent accessible breadcrumb trail matching the APD standard template.
+templ Breadcrumb(crumbs []Crumb, extraClass string) {
+	<nav class={ "apd-breadcrumb", extraClass } aria-label="Breadcrumb">
+		<ol>
+			for _, crumb := range crumbs {
+				<li>
+					if crumb.Path != "" {
+						<a href={ templ.URL(crumb.Path) }>{ crumb.Label }</a>
+					} else {
+						<span aria-current="page">{ crumb.Label }</span>
+					}
+				</li>
+			}
+		</ol>
+	</nav>
+}

@@ -1,0 +1,75 @@
+package common
+
+// Footer renders the shared ArmyPubs footer matching the APD standard template.
+templ Footer() {
+	<footer class="hp1-footer">
+		<div class="footer-main">
+			<div class="footer-col-seals">
+				<div class="seal-row">
+					<img class="seal-badge" src="/static/images/brand/Army_Seal.png" alt="Official Seal"/>
+					<p class="m-0 leading-[1.35] text-army-white">An official website of the Department of the Army</p>
+				</div>
+				<div class="seal-row">
+					<img class="seal-badge" src="/static/images/brand/cio-seal.svg" alt="Office of the Chief Information Officer seal"/>
+					<div class="leading-[1.35]">
+						<p class="m-0 font-bold text-white">Office of the Chief Information Officer</p>
+						<p class="m-0 text-[#d4d4d4]">107 Army Pentagon, Washington DC 20310-0107</p>
+					</div>
+				</div>
+			</div>
+			<address class="footer-col-contact not-italic">
+				<h3>Army Publishing Directorate</h3>
+				<div class="contact-row">
+					<svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"></path>
+						<circle cx="12" cy="11" r="2"></circle>
+					</svg>
+					<p>9301 Chapek Road, Bldg. 1458<br/>Fort Belvoir, VA 22060</p>
+				</div>
+				<div class="contact-row center">
+					<svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+					</svg>
+					<a href="tel:7036143727">(703) 614-3727</a>
+				</div>
+				<div class="contact-row center">
+					<svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+						<rect width="20" height="16" x="2" y="4" rx="2"></rect>
+						<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+					</svg>
+					<a class="break-all" href="mailto:usarmy.pentagon.hqda-apd.mbx.customer-service@army.mil">usarmy.pentagon.hqda-apd.mbx.customer-service@army.mil</a>
+				</div>
+			</address>
+			<div class="footer-col-ice">
+				<a class="ice-link" href="https://ice.disa.mil/index.cfm?fa=card&service_provider_id=83325" target="_blank" rel="noopener noreferrer">
+					<img class="ice-logo" src="/static/images/brand/ice-comment.png" alt="ICE - Interactive Customer Evaluation for Army Publishing Directorate"/>
+				</a>
+			</div>
+			<nav class="footer-col-policy" aria-label="Footer navigation">
+				<ul class="policy-list">
+					// Disable resources links in initial beta
+					// <li><a href="/resources/privacy">Privacy and Security</a></li>
+					// <li><a href="/resources/privacy-program">Privacy Program</a></li>
+					<li><a href="https://www.army.mil/accessibility">Accessibility/Section 508</a></li>
+					// <li><a href="/resources/strategic_plan">Strategic Plan</a></li>
+					// <li><a href="/resources/contact">Contact Us</a></li>
+					// <li><a href="/resources/site_map">Site Map</a></li>
+				</ul>
+			</nav>
+		</div>
+		<nav class="footer-bottom" aria-label="Government links">
+			<ul class="footer-bottom-inner list-none p-0">
+				<li><a href="https://www.army.mil/cio">CIO</a></li>
+				<li><a href="https://www.eeoc.gov/">EEO</a></li>
+				<li><a href="https://foia.army.mil">FOIA</a></li>
+				<li><a href="https://www.army.mil/nofearact/">No Fear Act Data</a></li>
+				<li><a href="https://open.defense.gov">Open Government</a></li>
+				<li><a href="#top">Plan Writing</a></li>
+				<li><a href="#top">Information Quality</a></li>
+				<li><a href="#top">External Link Disclaimer</a></li>
+				<li><a href="https://www.army.mil">Army.mil</a></li>
+				<li><a href="https://www.usa.gov/">USA.gov</a></li>
+			</ul>
+		</nav>
+	</footer>
+}

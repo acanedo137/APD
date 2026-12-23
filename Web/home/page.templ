@@ -1,0 +1,209 @@
+package home
+
+import "code.cdso.army.mil/ai2c/armypubs/app/web/common"
+
+// Page renders the complete ArmyPubs homepage.
+templ Page(view PageView) {
+	@common.Page(common.PageOptions{
+		Title:      view.PageTitle,
+		ActivePath: "/",
+		MainClass:  "container pt-12 pb-16",
+		Scripts: []string{
+			"/static/js/dismiss-notices.js",
+			"/static/js/search-bar.js",
+		},
+	}, pageBody(view))
+}
+
+templ pageBody(view PageView) {
+	for _, notice := range view.Notices {
+		<div class={ "relative mb-8 border-l-8 bg-theme-surface-raised px-6 py-5 pr-16 text-theme-text", notice.BorderClass } role={ notice.Role } data-dismissible-notice={ notice.DismissalID }>
+			<p class="m-0 font-bold">{ notice.Heading }</p>
+			<p class="mt-2 mb-0">{ notice.Body }</p>
+			<button class="absolute top-3 right-3 hidden size-10 cursor-pointer items-center justify-center border-0 bg-transparent text-2xl leading-none text-theme-muted hover:text-theme-text" type="button" aria-label={ "Dismiss " + notice.Heading } data-dismiss-notice>×</button>
+		</div>
+	}
+	@SearchHero()
+	// Don't show these until they go somewhere
+	// <div class="mb-14 grid grid-cols-2 items-start gap-6 max-[64rem]:grid-cols-1">
+	// 	@PublishingActions(view)
+	// 	@TopForms(view)
+	// </div>
+	// Removing these for now until we agree on them later
+	// <div class="grid grid-cols-2 gap-6 max-[44rem]:grid-cols-1">
+	// 	for _, group := range view.ResourceGroups {
+	// 		<section class="border border-theme-border bg-theme-surface-raised p-6" aria-labelledby={ group.HeadingID }>
+	// 			<h2 id={ group.HeadingID } class="mt-0 border-b border-theme-border pb-3 font-sans text-xl text-theme-text uppercase">{ group.Title }</h2>
+	// 			<ul class="m-0 grid list-none gap-3 p-0">
+	// 				for _, link := range group.Links {
+	// 					<li class="flex items-start gap-2">
+	// 						<span class="text-theme-accent" aria-hidden="true">✦</span>
+	// 						<a class="font-bold text-theme-link underline-offset-4 hover:underline" href={ templ.URL(link.URL) }>{ link.Label }</a>
+	// 						if link.CACRestricted {
+	// 							<span class="text-sm font-bold text-theme-muted">(CAC required)</span>
+	// 						}
+	// 					</li>
+	// 				}
+	// 			</ul>
+	// 		</section>
+	// 	}
+	// </div>
+}
+
+// SearchHero renders the OfficialPrototype homepage hero lockup paired with the
+// APD standard template search module (A.S.K. odometer toggle, category dropdown,
+// and navbar scroll-docking slot).
+templ SearchHero() {
+	<section class="home-view" id="home-view" aria-labelledby="home-search-heading">
+		<h1 id="home-search-heading" class="visually-hidden">Find Army publications and forms</h1>
+		<div class="apd-hero-logo" id="apd-hero-logo" aria-label="APD Army Publishing Directorate">
+			<span class="apd-hero-acronym">
+				<span class="apd-hero-a">A</span><span id="apd-hero-acronym-rest">PD</span>
+			</span>
+			<div class="apd-hero-words">
+				<div class="apd-hero-words-top" id="apd-hero-line-1">Army</div>
+				<div id="apd-hero-line-2">Publishing</div>
+				<div id="apd-hero-line-3">Directorate</div>
+			</div>
+		</div>
+		<div id="main-search-slot" class="main-search-slot">
+			<div class="apd-search-module" id="apd-search-module">
+				<div class="apd-bar-roller" id="apd-bar-roller">
+					<div class="apd-bar-strip" id="apd-bar-strip">
+						<div class="apd-bar-slot" id="slot-standard">
+							<form class="apd-search-box" id="apd-search-form-standard" method="get" action="/search" role="search">
+								<span class="apd-lead-icon" aria-hidden="true">
+									<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+										<circle cx="11" cy="11" r="7"></circle>
+										<line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+									</svg>
+								</span>
+								<label class="visually-hidden" for="apd-search-input-standard">Search by Title, Number, or Keyword...</label>
+								<input
+									type="search"
+									id="apd-search-input-standard"
+									name="q"
+									maxlength="200"
+									class="apd-search-input"
+									placeholder="Search by Title, Number, or Keyword ..."
+									autocomplete="off"
+								/>
+								<input type="hidden" name="category" id="apd-search-category-input" value="All Categories"/>
+								<span class="apd-search-divider" aria-hidden="true"></span>
+								<button type="button" class="apd-category-trigger" id="apd-category-trigger-standard" aria-haspopup="listbox" aria-expanded="false">
+									<span class="apd-category-label">All Categories</span>
+									<svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+										<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+									</svg>
+								</button>
+							</form>
+						</div>
+						<div class="apd-bar-slot" id="slot-ask">
+							<form class="apd-search-box ask-mode" id="apd-search-form-ask" method="post" action="/agent" role="search">
+								<span class="apd-lead-icon" aria-hidden="true">
+									<svg viewBox="0 0 20 20" fill="currentColor">
+										<path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"></path>
+									</svg>
+								</span>
+								<label class="visually-hidden" for="apd-search-input-ask">Ask a question about documentation...</label>
+								<input
+									type="text"
+									id="apd-search-input-ask"
+									name="question"
+									maxlength="200"
+									class="apd-search-input"
+									placeholder="Ask a question about documentation ..."
+									autocomplete="off"
+								/>
+								<span class="apd-search-divider" aria-hidden="true"></span>
+								<button type="button" class="apd-category-trigger" id="apd-category-trigger-ask" aria-haspopup="listbox" aria-expanded="false">
+									<span class="apd-category-label">All Categories</span>
+									<svg class="apd-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+										<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+									</svg>
+								</button>
+							</form>
+						</div>
+					</div>
+				</div>
+				<div class="apd-category-menu" id="apd-category-menu" role="listbox">
+					<button type="button" class="apd-category-option" role="option" data-category="All Categories" aria-selected="true">
+						<span>All Categories</span>
+						<span class="apd-check" aria-hidden="true">&#10003;</span>
+					</button>
+					<button type="button" class="apd-category-option" role="option" data-category="Forms" aria-selected="false">
+						<span>Forms</span>
+						<span class="apd-check" aria-hidden="true"></span>
+					</button>
+					<button type="button" class="apd-category-option" role="option" data-category="Publications" aria-selected="false">
+						<span>Publications</span>
+						<span class="apd-check" aria-hidden="true"></span>
+					</button>
+					<button type="button" class="apd-category-option" role="option" data-category="Strategic Documents" aria-selected="false">
+						<span>Strategic Documents</span>
+						<span class="apd-check" aria-hidden="true"></span>
+					</button>
+					<button type="button" class="apd-category-option" role="option" data-category="Resources" aria-selected="false">
+						<span>Resources</span>
+						<span class="apd-check" aria-hidden="true"></span>
+					</button>
+				</div>
+				<div class="apd-search-actions">
+					<button type="button" class="apd-btn-search" id="apd-btn-search">Search</button>
+					<button type="button" class="apd-btn-ask" id="apd-btn-ask" aria-pressed="false">
+						<span>A.S.K</span>
+					</button>
+				</div>
+			</div>
+		</div>
+		<div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs">
+			<span class="text-sm text-theme-muted">Quick links:</span>
+			<a class="rounded-full border border-theme-border bg-theme-surface-raised px-4 py-2 font-bold text-theme-text no-underline hover:border-theme-accent hover:text-theme-link" href="/browse?kind=publication">Browse publications</a>
+			<a class="rounded-full border border-theme-border bg-theme-surface-raised px-4 py-2 font-bold text-theme-text no-underline hover:border-theme-accent hover:text-theme-link" href="/browse?kind=form">Browse forms</a>
+		</div>
+	</section>
+}
+
+templ PublishingActions(view PageView) {
+	<section class="min-w-0 border-3 border-theme-accent bg-theme-surface-raised px-7 py-6 max-[35rem]:px-4" aria-labelledby="publishing-actions-heading">
+		<h2 id="publishing-actions-heading" class="mt-0 border-b-2 border-theme-border pb-4 font-sans text-base font-bold tracking-[0.06em] text-theme-accent uppercase">Latest Administrative Publishing Actions</h2>
+		if len(view.PublishingActions) == 0 {
+			<p class="mb-0 text-theme-muted">No recent administrative publishing actions are available.</p>
+		} else {
+			<ul class="m-0 list-none p-0">
+				for _, item := range view.PublishingActions {
+					<li class="pt-4 first:pt-5 [&+li]:mt-3">
+						<div class="flex items-start justify-between gap-4">
+							<a class="font-mono font-bold text-theme-text no-underline hover:text-theme-link hover:underline" href={ templ.URL(item.DetailPath) }>{ item.Number }</a>
+							<span class="shrink-0 text-sm font-bold text-theme-accent">{ item.Posted }</span>
+						</div>
+						<p class="mt-1 mb-0 text-sm text-theme-muted">{ item.Title }</p>
+						<p class="mt-1 mb-0 text-xs text-theme-muted">{ item.Action } · { item.Proponent }</p>
+					</li>
+				}
+			</ul>
+		}
+	</section>
+}
+
+templ TopForms(view PageView) {
+	<section class="min-w-0 border-3 border-theme-accent bg-theme-surface-raised px-7 py-6 max-[35rem]:px-4" aria-labelledby="top-forms-heading">
+		<h2 id="top-forms-heading" class="mt-0 border-b-2 border-theme-border pb-4 font-sans text-base font-bold tracking-[0.06em] text-theme-accent uppercase">Top Downloaded Forms</h2>
+		if len(view.TopForms) == 0 {
+			<p class="mb-0 text-theme-muted">No top downloaded forms are available.</p>
+		} else {
+			<ul class="m-0 list-none p-0">
+				for _, item := range view.TopForms {
+					<li class="pt-4 first:pt-5 [&+li]:mt-3">
+						<div class="flex items-start justify-between gap-4">
+							<a class="font-mono font-bold text-theme-text no-underline hover:text-theme-link hover:underline" href={ templ.URL(item.DetailPath) }>{ item.Form.Number }</a>
+							<span class="shrink-0 border border-theme-border bg-theme-surface px-2 py-0.5 font-mono text-xs text-theme-muted">PDF</span>
+						</div>
+						<p class="mt-1 mb-0 text-sm text-theme-muted">{ item.Form.Title }</p>
+						<p class="mt-1 mb-0 text-xs text-theme-muted">{ item.Form.FormDate } · { item.Form.Proponent }</p>
+					</li>
+				}
+			</ul>
+		}
+	</section>
+}

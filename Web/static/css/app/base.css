@@ -1,0 +1,88 @@
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  [data-theme="mid"],
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-theme-page text-theme-text;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "G.I.", Arial, sans-serif;
+    font-weight: 530;
+    font-size: 16px;
+    line-height: 1.45;
+    letter-spacing: 0;
+    font-kerning: normal;
+    hyphens: none;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+  }
+
+  a {
+    @apply text-theme-link;
+  }
+
+  :is(a, button, input, select, summary, textarea, [tabindex="-1"]):focus-visible {
+    outline: 3px solid var(--theme-focus);
+    outline-offset: 3px;
+  }
+
+  header :is(a, button, input, select, summary):focus-visible,
+  footer :is(a, button, input, select, summary):focus-visible {
+    outline-color: var(--army-gold);
+  }
+
+  [data-primary-navigation-menu] .nav-submenu :is(a, button):focus-visible {
+    outline-color: var(--army-gold);
+  }
+
+  [data-theme="mid"] [data-primary-navigation-menu] .nav-submenu :is(a, button):focus-visible,
+  [data-theme="light"] [data-primary-navigation-menu] .nav-submenu :is(a, button):focus-visible {
+    outline-color: var(--army-black);
+  }
+
+  h1 {
+    font-weight: 400;
+    line-height: 0.98;
+  }
+
+  h2 {
+    font-weight: 530;
+    line-height: 1.1;
+  }
+
+  h3 {
+    font-weight: 530;
+    line-height: 1.05;
+  }
+
+  th,
+  td {
+    @apply border border-app-border p-3 text-left align-top;
+  }
+
+  th {
+    @apply bg-army-green font-bold text-army-white;
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  width: min(var(--max, 85rem), calc(100% - 3rem));
+}

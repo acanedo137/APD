@@ -1,0 +1,340 @@
+package common
+
+import (
+	"strings"
+
+	"code.cdso.army.mil/ai2c/armypubs/app/web/requestcontext"
+)
+
+func navItemActive(path string, currentPath string) bool {
+	if path == "/" {
+		return currentPath == "/"
+	}
+	basePath := path
+	if idx := strings.IndexByte(path, '?'); idx >= 0 {
+		basePath = path[:idx]
+	}
+	return currentPath == basePath || (basePath != "/" && strings.HasPrefix(currentPath, basePath+"/"))
+}
+
+func orderedHeaderItems(items []NavigationItem) (mainItems []NavigationItem, browseItem *NavigationItem, homeItem *NavigationItem) {
+	for i := range items {
+		item := items[i]
+		switch item.Label {
+		case "Home":
+			copied := item
+			homeItem = &copied
+		case "Browse":
+			copied := item
+			browseItem = &copied
+		default:
+			mainItems = append(mainItems, item)
+		}
+	}
+	return mainItems, browseItem, homeItem
+}
+
+// Header renders the official government banner and sticky auto-hiding ArmyPubs top bar
+// matching the APD standard template (cascading dropdown menus, home icon button, docked
+// search slot, and 3-mode theme stepper).
+templ Header(currentPath string) {
+	<script src="/static/js/mobile-navigation.js" defer></script>
+	<section class="gov" aria-label="Official government website">
+		<div class="container">
+			<details>
+				<summary class="gov-inner cursor-pointer list-none marker:hidden">
+					<img class="gov-flag" src="/static/images/brand/us_flag_small.png" alt="U.S. flag"/>
+					<span class="gov-text">An official website of the United States government</span>
+					<span class="gov-link font-bold">Here’s how you know</span>
+				</summary>
+				<div class="mx-auto grid max-w-[52rem] grid-cols-2 gap-8 py-4 text-sm text-army-gray-02 max-[40rem]:grid-cols-1">
+					<p class="m-0"><strong>Official websites use .mil</strong><br/>A .mil website belongs to an official U.S. Department of Defense organization.</p>
+					<p class="m-0"><strong>Secure .mil websites use HTTPS</strong><br/>A lock or https:// means you have safely connected to the .mil website.</p>
+				</div>
+			</details>
+		</div>
+	</section>
+	<header class="topbar" data-site-header>
+		<div class="topbar-inner">
+			<a class="brand" href="/" aria-label="Army Publishing Directorate home">
+				<img
+					src="/static/images/brand/us-army-mark.png"
+					width="150"
+					height="150"
+					alt=""
+				/>
+				<span class="brand-title">
+					<small>Department of the Army</small>
+					Army Publishing Directorate
+				</span>
+			</a>
+			<button
+				class="menu-toggle"
+				type="button"
+				aria-controls="mobile-navigation"
+				aria-expanded="false"
+				data-mobile-navigation-open
+			>
+				Menu
+			</button>
+			<div class="topbar-right" id="topbar-right">
+				{{ mainItems, browseItem, homeItem := orderedHeaderItems(PrimaryNavigation(requestcontext.CatalogNavigation(ctx))) }}
+				<nav aria-label="Primary navigation">
+					<ul class="nav-list" id="primary-nav-list">
+						for _, item := range mainItems {
+							if len(item.Children) > 0 || len(item.Groups) > 0 {
+								@NavigationMenu(item, currentPath)
+							} else {
+								@NavigationLink(item.Label, item.Path, currentPath)
+							}
+						}
+						if browseItem != nil {
+							<li class="nav-item">
+								<a
+									class={ "browse-btn", templ.KV("active", navItemActive(browseItem.Path, currentPath)) }
+									href={ templ.URL(browseItem.Path) }
+									if navItemActive(browseItem.Path, currentPath) {
+										aria-current="page"
+									}
+									data-primary-navigation-link
+								>
+									{ browseItem.Label }
+								</a>
+							</li>
+						}
+					</ul>
+				</nav>
+				if homeItem != nil {
+					<a
+						class={ "nav-home-btn", templ.KV("active", navItemActive(homeItem.Path, currentPath)) }
+						href={ templ.URL(homeItem.Path) }
+						aria-label="Home"
+						title="Army Publishing Directorate Home"
+						if navItemActive(homeItem.Path, currentPath) {
+							aria-current="page"
+						}
+						data-primary-navigation-link
+					>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M3 10.5L12 3l9 7.5"></path>
+							<path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+						</svg>
+						<span class="nav-home-label">Home</span>
+					</a>
+				}
+				<div class="compact-search-wrap" id="compact-search-slot" aria-hidden="true"></div>
+				<div class="theme-stepper" role="group" aria-label="Theme brightness">
+					<button
+						type="button"
+						class="theme-step-btn"
+						id="theme-darker"
+						data-theme-step="darker"
+						aria-label="Darker theme"
+						title="Darker theme"
+					>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+							<line x1="5" y1="12" x2="19" y2="12"></line>
+						</svg>
+					</button>
+					<button
+						type="button"
+						class="theme-icon-btn"
+						id="theme-cycle"
+						data-theme-toggle
+						aria-pressed="false"
+						aria-label="Theme: Dark. Click to cycle theme."
+						title="Theme: Dark (click to cycle)"
+					>
+						<img id="theme-icon-img" data-theme-icon src="/static/images/brand/Dark.png" alt=""/>
+					</button>
+					<button
+						type="button"
+						class="theme-step-btn"
+						id="theme-lighter"
+						data-theme-step="lighter"
+						aria-label="Lighter theme"
+						title="Lighter theme"
+					>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+							<line x1="12" y1="5" x2="12" y2="19"></line>
+							<line x1="5" y1="12" x2="19" y2="12"></line>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</div>
+		<noscript>
+			<details class="border-t border-army-field-01 bg-army-black px-4 py-2 text-army-white min-[53.75rem]:hidden">
+				<summary class="cursor-pointer list-none text-right text-sm font-bold uppercase marker:hidden">Menu</summary>
+				<ul class="m-0 grid list-none border-t border-theme-border bg-theme-surface-raised p-0 text-theme-text">
+					for _, item := range PrimaryNavigation(requestcontext.CatalogNavigation(ctx)) {
+						@MobileNavigationItem(item, currentPath)
+					}
+				</ul>
+			</details>
+		</noscript>
+		<dialog
+			id="mobile-navigation"
+			class="mobile-navigation-sidebar m-0 ml-auto h-dvh max-h-none w-[min(18rem,85vw)] max-w-none border-0 bg-theme-surface-raised p-0 text-theme-text shadow-2xl"
+			aria-labelledby="mobile-navigation-title"
+		>
+			<div class="relative min-h-full pt-14 pb-6">
+				<h2 id="mobile-navigation-title" class="visually-hidden">Menu</h2>
+				<button
+					class="absolute top-0 right-0 flex size-12 cursor-pointer items-center justify-center border-0 bg-transparent text-theme-text hover:bg-theme-surface"
+					type="button"
+					aria-label="Close menu"
+					data-mobile-navigation-close
+				>
+					<svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<path d="M5 5l10 10M15 5L5 15" stroke-linecap="square"></path>
+					</svg>
+				</button>
+				<nav aria-label="Mobile navigation">
+					<ul class="m-0 grid list-none p-0">
+						for _, item := range PrimaryNavigation(requestcontext.CatalogNavigation(ctx)) {
+							@MobileNavigationItem(item, currentPath)
+						}
+					</ul>
+				</nav>
+			</div>
+		</dialog>
+	</header>
+}
+
+// NavigationLink renders one top-level primary navigation link.
+templ NavigationLink(label string, path string, currentPath string) {
+	<li class="nav-item">
+		<a
+			class={ "nav-btn", templ.KV("active", navItemActive(path, currentPath)) }
+			href={ templ.URL(path) }
+			if navItemActive(path, currentPath) {
+				aria-current="page"
+			}
+			data-primary-navigation-link
+		>
+			<span>{ label }</span>
+		</a>
+	</li>
+}
+
+// NavigationMenu renders one top-level cascading dropdown menu derived from Groups or Children.
+templ NavigationMenu(item NavigationItem, currentPath string) {
+	<li class="nav-item" data-primary-navigation-menu>
+		<button
+			class={ "nav-btn", templ.KV("active", navItemActive(item.Path, currentPath)) }
+			type="button"
+			aria-haspopup="true"
+			aria-expanded="false"
+			data-nav-dropdown-trigger
+		>
+			<span>{ item.Label }</span>
+			<svg class="nav-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+			</svg>
+		</button>
+		<ul class="nav-submenu" role="menu" data-depth="1">
+			for _, group := range item.Groups {
+				<li class="nav-menu-item" role="none">
+					<button
+						type="button"
+						class="nav-menu-link"
+						role="menuitem"
+						aria-haspopup="true"
+						aria-expanded="false"
+						data-nav-submenu-trigger
+					>
+						<span>{ group.Label }</span>
+						<svg class="nav-sub-arrow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+						</svg>
+					</button>
+					<ul class="nav-submenu" role="menu" data-depth="2">
+						for _, child := range group.Items {
+							if child.Heading {
+								<li class="px-3.5 pt-2 pb-1 text-xs font-bold tracking-[0.04em] text-theme-muted uppercase" role="presentation">{ child.Label }</li>
+							} else {
+								<li class="nav-menu-item" role="none">
+									<a
+										class="nav-menu-link"
+										role="menuitem"
+										href={ templ.URL(child.Path) }
+										data-primary-navigation-link
+									>
+										{ child.Label }
+									</a>
+								</li>
+							}
+						}
+					</ul>
+				</li>
+			}
+			for _, child := range item.Children {
+				if child.Heading {
+					<li class="px-3.5 pt-2 pb-1 text-xs font-bold tracking-[0.04em] text-theme-muted uppercase" role="presentation">{ child.Label }</li>
+				} else {
+					<li class="nav-menu-item" role="none">
+						<a
+							class="nav-menu-link"
+							role="menuitem"
+							href={ templ.URL(child.Path) }
+							data-primary-navigation-link
+						>
+							{ child.Label }
+						</a>
+					</li>
+				}
+			}
+		</ul>
+	</li>
+}
+
+// MobileNavigationItem renders one item (and optional nested groups/children) inside the mobile drawer.
+templ MobileNavigationItem(item NavigationItem, currentPath string) {
+	if len(item.Groups) > 0 || len(item.Children) > 0 {
+		<li class="border-b border-theme-border">
+			<details class="group">
+				<summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-bold text-theme-text marker:hidden hover:bg-theme-surface">
+					<span>{ item.Label }</span>
+					<svg class="size-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+					</svg>
+				</summary>
+				<div class="bg-theme-page/40 pb-2">
+					<a class="block px-6 py-2 text-sm font-bold text-theme-link hover:underline" href={ templ.URL(item.Path) }>All { item.Label }</a>
+					for _, group := range item.Groups {
+						<p class="m-0 px-6 pt-3 pb-1 text-xs font-bold tracking-[0.04em] text-theme-muted uppercase">{ group.Label }</p>
+						<ul class="m-0 grid list-none p-0">
+							for _, child := range group.Items {
+								if child.Heading {
+									<li class="px-6 pt-2 pb-1 text-xs font-bold text-theme-muted uppercase">{ child.Label }</li>
+								} else {
+									<li>
+										<a class="block px-6 py-1.5 text-sm text-theme-text no-underline hover:bg-theme-surface hover:text-theme-link" href={ templ.URL(child.Path) }>{ child.Label }</a>
+									</li>
+								}
+							}
+						</ul>
+					}
+					for _, child := range item.Children {
+						if !child.Heading {
+							<a class="block px-6 py-2 text-sm text-theme-text no-underline hover:bg-theme-surface hover:text-theme-link" href={ templ.URL(child.Path) }>{ child.Label }</a>
+						}
+					}
+				</div>
+			</details>
+		</li>
+	} else {
+		<li class="border-b border-theme-border">
+			<a
+				class={ "block px-4 py-3 text-sm font-bold no-underline hover:bg-theme-surface", templ.KV("text-theme-accent", navItemActive(item.Path, currentPath)), templ.KV("text-theme-text", !navItemActive(item.Path, currentPath)) }
+				href={ templ.URL(item.Path) }
+				if navItemActive(item.Path, currentPath) {
+					aria-current="page"
+				}
+			>
+				{ item.Label }
+			</a>
+		</li>
+	}
+}
