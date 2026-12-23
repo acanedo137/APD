@@ -1,0 +1,27 @@
+package common
+
+// Crumb describes one breadcrumb link or the current page.
+type Crumb struct {
+	Label string
+	Path  string
+}
+
+// Breadcrumb renders one consistent accessible breadcrumb trail.
+templ Breadcrumb(crumbs []Crumb, extraClass string) {
+	<nav class={ "mb-6 text-sm", extraClass } aria-label="Breadcrumb">
+		<ol class="m-0 flex list-none flex-wrap gap-2 p-0">
+			for index, crumb := range crumbs {
+				if index > 0 {
+					<li aria-hidden="true">/</li>
+				}
+				<li>
+					if crumb.Path != "" {
+						<a href={ templ.URL(crumb.Path) }>{ crumb.Label }</a>
+					} else {
+						<span aria-current="page">{ crumb.Label }</span>
+					}
+				</li>
+			}
+		</ol>
+	</nav>
+}

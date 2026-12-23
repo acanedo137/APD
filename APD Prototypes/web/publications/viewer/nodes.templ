@@ -1,0 +1,493 @@
+package viewer
+
+import "code.cdso.army.mil/ai2c/armypubs/app/internal/models"
+
+// ContentNode dispatches a publication node to its semantic renderer.
+templ ContentNode(node ContentNodeView) {
+	switch node.Kind {
+		case models.NodeKindCover:
+			@CoverNode(node)
+		case models.NodeKindFrontMatter:
+			@FrontMatterNode(node)
+		case models.NodeKindSummaryOfChange:
+			@SummaryOfChangeNode(node)
+		case models.NodeKindTableOfContents:
+			@TableOfContentsNode(node)
+		case models.NodeKindBody:
+			@BodyNode(node)
+		case models.NodeKindChapter:
+			@ChapterNode(node)
+		case models.NodeKindSection:
+			@SectionNode(node)
+		case models.NodeKindParagraph:
+			@ParagraphNode(node)
+		case models.NodeKindSubparagraph:
+			@SubparagraphNode(node)
+		case models.NodeKindList:
+			@ListNode(node)
+		case models.NodeKindListItem:
+			@ListItemNode(node)
+		case models.NodeKindNote:
+			@NoteNode(node)
+		case models.NodeKindFigure:
+			@FigureNode(node)
+		case models.NodeKindRearMatter:
+			@RearMatterNode(node)
+		case models.NodeKindAppendix:
+			@AppendixNode(node)
+		case models.NodeKindReferenceSection:
+			@ReferenceSectionNode(node)
+		case models.NodeKindReferenceEntry:
+			@ReferenceEntryNode(node)
+		case models.NodeKindGlossary:
+			@GlossaryNode(node)
+		case models.NodeKindGlossaryEntry:
+			@GlossaryEntryNode(node)
+		case models.NodeKindIndex:
+			@IndexNode(node)
+		case models.NodeKindIndexEntry:
+			@IndexEntryNode(node)
+		case models.NodeKindAuthentication:
+			@AuthenticationNode(node)
+		case models.NodeKindTable:
+			@TableNode(node)
+		case models.NodeKindTableRow:
+			@TableRowNode(node)
+		case models.NodeKindTableCell:
+			@TableCellNode(node)
+		default:
+			@FallbackNode(node)
+	}
+}
+
+templ CoverNode(node ContentNodeView) {
+	<section
+		id={ node.ID }
+		class={ nodeClass(node, "publication-cover") }
+		data-publication-section
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeBody(node)
+		@NodeChildren(node.Children)
+	</section>
+}
+
+templ FrontMatterNode(node ContentNodeView) {
+	<span id={ node.ID } class="visually-hidden" aria-hidden="true"></span>
+	@NodeChildren(node.Children)
+}
+
+templ SummaryOfChangeNode(node ContentNodeView) {
+	<section
+		id={ node.ID }
+		class={ nodeClass(node, "publication-summary-of-change") }
+		data-publication-section
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeBody(node)
+		@NodeChildren(node.Children)
+	</section>
+}
+
+templ TableOfContentsNode(node ContentNodeView) {
+	<nav
+		id={ node.ID }
+		class={ nodeClass(node, "publication-table-of-contents") }
+		data-publication-section
+		aria-label="Publication table of contents"
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeBody(node)
+		@NodeChildren(node.Children)
+	</nav>
+}
+
+templ BodyNode(node ContentNodeView) {
+	<span id={ node.ID } class="visually-hidden" aria-hidden="true"></span>
+	@NodeChildren(node.Children)
+}
+
+templ ChapterNode(node ContentNodeView) {
+	<section
+		id={ node.ID }
+		class={ nodeClass(node, "publication-chapter") }
+		data-publication-section
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeBody(node)
+		@NodeChildren(node.Children)
+	</section>
+}
+
+templ SectionNode(node ContentNodeView) {
+	<section
+		id={ node.ID }
+		class={ nodeClass(node, "publication-section") }
+		data-publication-section
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeBody(node)
+		@NodeChildren(node.Children)
+	</section>
+}
+
+templ ParagraphNode(node ContentNodeView) {
+	<article
+		id={ node.ID }
+		class={ nodeClass(node, "publication-paragraph") }
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeHeading(node, paragraphHeading(node))
+		if node.Content != "" {
+			<p>{ paragraphContent(node) }</p>
+		}
+		@NodeChildren(node.Children)
+	</article>
+}
+
+templ SubparagraphNode(node ContentNodeView) {
+	<article
+		id={ node.ID }
+		class={ nodeClass(node, "publication-subparagraph") }
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeHeading(node, nodeHeading(node))
+		if node.Content != "" {
+			<p>{ node.Content }</p>
+		}
+		@NodeChildren(node.Children)
+	</article>
+}
+
+templ ListNode(node ContentNodeView) {
+	if listHasLabels(node.Children) {
+		<ol id={ node.ID } class={ nodeClass(node, "publication-content-list publication-content-list-labeled") }>
+			@NodeChildren(node.Children)
+		</ol>
+	} else {
+		<ul id={ node.ID } class={ nodeClass(node, "publication-content-list") }>
+			@NodeChildren(node.Children)
+		</ul>
+	}
+}
+
+templ ListItemNode(node ContentNodeView) {
+	<li id={ node.ID } class={ nodeClass(node, "publication-list-item") }>
+		if node.Label != "" {
+			<span class="publication-list-marker">{ node.Label }</span>
+		}
+		{ node.Content }
+		@NodeChildren(node.Children)
+	</li>
+}
+
+templ NoteNode(node ContentNodeView) {
+	<aside
+		id={ node.ID }
+		class={ nodeClass(node, "publication-note") }
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		if node.Title != "" {
+			<strong>{ node.Title }</strong>
+		}
+		if node.Content != "" {
+			<p>{ node.Content }</p>
+		}
+		@NodeChildren(node.Children)
+	</aside>
+}
+
+templ FigureNode(node ContentNodeView) {
+	<figure
+		id={ node.ID }
+		class={ nodeClass(node, "publication-figure") }
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		if node.AssetURL != "" {
+			<img
+				src={ templ.URL(node.AssetURL) }
+				alt={ figureAlt(node) }
+				loading="lazy"
+				if node.ImageWidth > 0 {
+					width={ spanValue(node.ImageWidth) }
+				}
+				if node.ImageHeight > 0 {
+					height={ spanValue(node.ImageHeight) }
+				}
+			/>
+		}
+		<figcaption>{ figureHeading(node) } @PageLink(node)</figcaption>
+		@NodeChildren(node.Children)
+	</figure>
+}
+
+templ RearMatterNode(node ContentNodeView) {
+	<section
+		id={ node.ID }
+		class={ nodeClass(node, "publication-rear-matter") }
+		data-publication-section
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeBody(node)
+		@NodeChildren(node.Children)
+	</section>
+}
+
+templ AppendixNode(node ContentNodeView) {
+	<section
+		id={ node.ID }
+		class={ nodeClass(node, "publication-appendix") }
+		data-publication-section
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeBody(node)
+		@NodeChildren(node.Children)
+	</section>
+}
+
+templ ReferenceSectionNode(node ContentNodeView) {
+	<section
+		id={ node.ID }
+		class={ nodeClass(node, "publication-reference-section") }
+		data-publication-section
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeBody(node)
+		@NodeChildren(node.Children)
+	</section>
+}
+
+templ ReferenceEntryNode(node ContentNodeView) {
+	<article
+		id={ node.ID }
+		class={ nodeClass(node, "publication-reference-entry") }
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeHeading(node, citationHeading(node))
+		if hasDistinctContent(node) && node.Content != node.CitationText {
+			<p>{ node.Content }</p>
+		}
+		@NodeChildren(node.Children)
+	</article>
+}
+
+templ GlossaryNode(node ContentNodeView) {
+	<section
+		id={ node.ID }
+		class={ nodeClass(node, "publication-glossary") }
+		data-publication-section
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeBody(node)
+		<dl>
+			for _, child := range node.Children {
+				@ContentNode(child)
+			}
+		</dl>
+	</section>
+}
+
+templ GlossaryEntryNode(node ContentNodeView) {
+	<div
+		id={ node.ID }
+		class={ nodeClass(node, "publication-glossary-entry") }
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		<dt>{ glossaryHeading(node) } @PageLink(node)</dt>
+		<dd>
+			if hasDistinctContent(node) && node.Content != node.GlossaryTerm {
+				<p>{ node.Content }</p>
+			}
+			@NodeChildren(node.Children)
+		</dd>
+	</div>
+}
+
+templ IndexNode(node ContentNodeView) {
+	<section
+		id={ node.ID }
+		class={ nodeClass(node, "publication-index") }
+		data-publication-section
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeBody(node)
+		<ul class="publication-index-list">
+			for _, child := range node.Children {
+				@ContentNode(child)
+			}
+		</ul>
+	</section>
+}
+
+templ IndexEntryNode(node ContentNodeView) {
+	<li
+		id={ node.ID }
+		class={ nodeClass(node, "publication-index-entry") }
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		<span>{ nodeHeading(node) } @PageLink(node)</span>
+		@NodeChildren(node.Children)
+	</li>
+}
+
+templ AuthenticationNode(node ContentNodeView) {
+	<section
+		id={ node.ID }
+		class={ nodeClass(node, "publication-authentication") }
+		data-publication-section
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeBody(node)
+		@NodeChildren(node.Children)
+	</section>
+}
+
+templ TableNode(node ContentNodeView) {
+	<figure
+		id={ node.ID }
+		class={ nodeClass(node, "publication-table") }
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		<figcaption>{ nodeHeading(node) } @PageLink(node)</figcaption>
+		<div class="publication-table-scroll">
+			<table>
+				<tbody>
+					for _, child := range node.Children {
+						@ContentNode(child)
+					}
+				</tbody>
+			</table>
+		</div>
+	</figure>
+}
+
+templ TableRowNode(node ContentNodeView) {
+	<tr
+		id={ node.ID }
+		class={ nodeClass(node, "publication-table-row") }
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		for _, child := range node.Children {
+			@ContentNode(child)
+		}
+	</tr>
+}
+
+templ TableCellNode(node ContentNodeView) {
+	if node.TableCellHeader {
+		<th
+			id={ node.ID }
+			class={ nodeClass(node, "publication-table-cell") }
+			scope="col"
+			rowspan={ spanValue(node.RowSpan) }
+			colspan={ spanValue(node.ColumnSpan) }
+			if node.IsCurrent {
+				aria-current="location"
+			}
+		>{ node.Content }</th>
+	} else {
+		<td
+			id={ node.ID }
+			class={ nodeClass(node, "publication-table-cell") }
+			rowspan={ spanValue(node.RowSpan) }
+			colspan={ spanValue(node.ColumnSpan) }
+			if node.IsCurrent {
+				aria-current="location"
+			}
+		>{ node.Content }</td>
+	}
+}
+
+templ FallbackNode(node ContentNodeView) {
+	<article
+		id={ node.ID }
+		class={ nodeClass(node, "publication-node-unsupported") }
+		if node.IsCurrent {
+			aria-current="location"
+		}
+	>
+		@NodeBody(node)
+		@NodeChildren(node.Children)
+	</article>
+}
+
+templ NodeBody(node ContentNodeView) {
+	@NodeHeading(node, nodeHeading(node))
+	if hasDistinctContent(node) {
+		<p>{ node.Content }</p>
+	}
+}
+
+templ NodeHeading(node ContentNodeView, heading string) {
+	if heading != "" {
+		switch node.HeadingLevel {
+			case 2:
+				<h2>{ heading } @PageLink(node)</h2>
+			case 3:
+				<h3>{ heading } @PageLink(node)</h3>
+			case 4:
+				<h4>{ heading } @PageLink(node)</h4>
+			case 5:
+				<h5>{ heading } @PageLink(node)</h5>
+			default:
+				<h6>{ heading } @PageLink(node)</h6>
+		}
+	}
+}
+
+templ NodeChildren(children []ContentNodeView) {
+	for _, child := range children {
+		@ContentNode(child)
+	}
+}
+
+// PageLink renders the stable link associated with a publication content node.
+templ PageLink(node ContentNodeView) {
+	<button class="publication-page-link" type="button" data-copy-page-link data-copy-url={ node.Path } data-tooltip="Copy link to this node" aria-label="Copy link to this node">
+		<svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M10 13a5 5 0 0 0 7.07.07l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+			<path d="M14 11a5 5 0 0 0-7.07-.07l-3 3A5 5 0 0 0 11 21l1.71-1.71"></path>
+		</svg>
+		<span class="visually-hidden" data-copy-status aria-live="polite"></span>
+	</button>
+}

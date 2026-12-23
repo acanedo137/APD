@@ -1,0 +1,88 @@
+/* Fixed U.S. Army Brand Guidelines (AEMO V1.0) colors and dark theme defaults. */
+:root {
+  --army-black: #221f20;
+  --army-gold: #ffcc01;
+  --army-white: #ffffff;
+  --army-green: #2f372f;
+  --army-tan: #f1e4c7;
+  --army-field-01: #727365;
+  --army-field-02: #bfbba6;
+  --army-gray-01: #565557;
+  --army-gray-02: #d5d5d7;
+  --army-highlight-orange: #f16521;
+  --army-highlight-green: #2daa27;
+  --army-highlight-red: #cf0000;
+
+  --theme-page: var(--army-black);
+  --theme-text: var(--army-white);
+  --theme-surface: var(--army-green);
+  --theme-surface-raised: var(--army-black);
+  --theme-border: var(--army-field-01);
+  --theme-border-strong: var(--army-field-02);
+  --theme-muted: var(--army-gray-02);
+  --theme-accent: var(--army-gold);
+  --theme-link: var(--army-gold);
+  --theme-focus: var(--army-gold);
+  --theme-row-hover: var(--army-green);
+  --theme-pill-bg: var(--army-black);
+  --theme-pill-selected-bg: var(--army-gold);
+  --theme-pill-selected-text: var(--army-black);
+  --theme-cta-bg: var(--army-gold);
+  --theme-cta-text: var(--army-black);
+}
+
+/* Light mode changes semantic roles using WCAG AA Army palette pairs. */
+[data-theme="light"] {
+  --theme-page: var(--army-white);
+  --theme-text: var(--army-black);
+  --theme-surface: var(--army-gray-02);
+  --theme-surface-raised: var(--army-white);
+  --theme-border: var(--army-field-01);
+  --theme-border-strong: var(--army-gray-01);
+  --theme-muted: var(--army-gray-01);
+  --theme-accent: var(--army-green);
+  --theme-link: var(--army-green);
+  --theme-focus: var(--army-black);
+  --theme-row-hover: var(--army-tan);
+  --theme-pill-bg: var(--army-white);
+  --theme-pill-selected-bg: var(--army-green);
+  --theme-pill-selected-text: var(--army-white);
+  --theme-cta-bg: var(--army-green);
+  --theme-cta-text: var(--army-white);
+}
+
+@theme {
+  --font-sans: "G.I.", Arial, sans-serif;
+  /* Fixed Army colors exposed as Tailwind utilities. */
+  --color-army-black: #221f20;
+  --color-army-white: #ffffff;
+  --color-army-green: #2f372f;
+  --color-army-gold: #ffcc01;
+  --color-army-tan: #f1e4c7;
+  --color-army-field-01: #727365;
+  --color-army-field-02: #bfbba6;
+  --color-army-gray-01: #565557;
+  --color-army-gray-02: #d5d5d7;
+  --color-army-highlight-orange: #f16521;
+  --color-army-highlight-green: #2daa27;
+  --color-army-highlight-red: #cf0000;
+  --color-army-green-dark: #2f372f;
+
+  --color-app-border: #727365;
+  --color-app-surface: #ffffff;
+  --color-app-error: #cf0000;
+}
+
+@theme inline {
+  /* These ensure tailwind theme values reference the themed variables */
+  /* Use these whenever possible instead of direct colors */
+  --color-theme-page: var(--theme-page);
+  --color-theme-text: var(--theme-text);
+  --color-theme-surface: var(--theme-surface);
+  --color-theme-surface-raised: var(--theme-surface-raised);
+  --color-theme-border: var(--theme-border);
+  --color-theme-border-strong: var(--theme-border-strong);
+  --color-theme-muted: var(--theme-muted);
+  --color-theme-accent: var(--theme-accent);
+  --color-theme-link: var(--theme-link);
+}

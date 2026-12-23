@@ -1,0 +1,63 @@
+@font-face {
+  font-family: "Source Sans Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/fonts/source-sans-pro/regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans Pro";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/static/fonts/source-sans-pro/bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "G.I.";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/fonts/G.I.-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "G.I.";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/fonts/G.I.-400Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "G.I.";
+  font-style: normal;
+  font-weight: 530;
+  font-display: swap;
+  src: url("/static/fonts/G.I.-530.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "G.I.";
+  font-style: italic;
+  font-weight: 530;
+  font-display: swap;
+  src: url("/static/fonts/G.I.-530Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "G.I.";
+  font-style: normal;
+  font-weight: 750;
+  font-display: swap;
+  src: url("/static/fonts/G.I.-750.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "G.I.";
+  font-style: italic;
+  font-weight: 750;
+  font-display: swap;
+  src: url("/static/fonts/G.I.-750Italic.woff2") format("woff2");
+}
