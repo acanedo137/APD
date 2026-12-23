@@ -1,0 +1,40 @@
+package common
+
+// Feedback renders the shared right-edge feedback drawer and status toast.
+templ Feedback() {
+	<aside class="fb-dock" id="fb-dock" aria-label="Feedback">
+		<button type="button" class="fb-tab-btn" id="fb-toggle-btn" aria-expanded="false" aria-controls="fb-drawer">
+			<svg class="fb-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+			</svg>
+			<span class="fb-tab-label">Feedback</span>
+		</button>
+		<div class="fb-drawer" id="fb-drawer" role="region" aria-labelledby="fb-drawer-title">
+			<div class="fb-header">
+				<h2 class="fb-title" id="fb-drawer-title">Feedback</h2>
+				<button type="button" class="fb-close-btn" id="fb-close-btn" aria-label="Close Feedback">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+						<line x1="18" y1="6" x2="6" y2="18"></line>
+						<line x1="6" y1="6" x2="18" y2="18"></line>
+					</svg>
+				</button>
+			</div>
+			<form id="fb-form" novalidate>
+				<span class="fb-section-label">Category</span>
+				<div class="fb-category-group" role="group" aria-label="Feedback category">
+					<button type="button" class="fb-cat-btn" data-fb-category="Bug" aria-pressed="false">Bug</button>
+					<button type="button" class="fb-cat-btn" data-fb-category="Suggestion" aria-pressed="false">Suggestion</button>
+					<button type="button" class="fb-cat-btn" data-fb-category="Other" aria-pressed="false">Other</button>
+				</div>
+				<label class="visually-hidden" for="fb-message">Feedback message</label>
+				<textarea id="fb-message" class="fb-textarea" placeholder="Tell us about your experience..."></textarea>
+				<button type="submit" class="fb-submit-btn" id="fb-submit-btn" disabled>Submit Feedback</button>
+				<label class="fb-meta-row" for="fb-include-meta">
+					<input type="checkbox" id="fb-include-meta" class="fb-checkbox"/>
+					<span>Include screenshot / URL</span>
+				</label>
+			</form>
+		</div>
+	</aside>
+	<div class="toast" id="toast" role="status" aria-live="polite"></div>
+}

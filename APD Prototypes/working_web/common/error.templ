@@ -1,0 +1,15 @@
+package common
+
+// ErrorPage renders a complete, shared error document.
+templ ErrorPage(pageTitle string, heading string, message string) {
+	@Page(PageOptions{Title: pageTitle, MainClass: "container py-16"}, errorBody(heading, message))
+}
+
+templ errorBody(heading string, message string) {
+	<div class="max-w-[44rem] border-l-8 border-army-gold bg-white p-8 shadow-sm">
+		<p class="m-0 font-bold text-army-green">Army Publishing Directorate</p>
+		<h1>{ heading }</h1>
+		<p>{ message }</p>
+		<p class="mb-0"><a class="font-bold" href="/">Return to the ArmyPubs home page</a></p>
+	</div>
+}

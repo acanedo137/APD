@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "./vendor/uswds-tailwind/theme.css";
+@source "../../**/*.templ";
+
+@import "./app/theme.css";
+@import "./app/fonts.css";
+@import "./app/base.css";
+@import "./app/standard-template.css";
+@import "../../home/home.css";
+@import "../../browse/browse.css";
+@import "../../search/search.css";
+@import "./app/common.css";
+@import "../../publications/viewer/viewer.css";
+@import "./vendor/pdfjs/pdf_viewer.css";
+@import "../../publications/viewer/pdf.css";
+@import "./app/media.css";

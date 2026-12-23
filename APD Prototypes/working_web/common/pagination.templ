@@ -1,0 +1,22 @@
+package common
+
+import "strconv"
+
+// Pagination renders the shared previous/current/next page navigation.
+templ Pagination(label string, page int, totalPages int, previousURL string, nextURL string) {
+	if totalPages > 1 {
+		<nav class="mt-6 flex items-center justify-between gap-4 border border-theme-border bg-theme-surface-raised px-4 py-3 text-theme-text" aria-label={ label }>
+			if previousURL != "" {
+				<a class="inline-flex min-h-11 items-center border border-theme-border-strong px-4 font-bold text-theme-link no-underline hover:border-theme-accent hover:underline" href={ templ.URL(previousURL) }>Previous</a>
+			} else {
+				<span class="min-w-20"></span>
+			}
+			<span class="text-sm font-bold">Page { strconv.Itoa(page) } of { strconv.Itoa(totalPages) }</span>
+			if nextURL != "" {
+				<a class="inline-flex min-h-11 items-center border border-theme-border-strong px-4 font-bold text-theme-link no-underline hover:border-theme-accent hover:underline" href={ templ.URL(nextURL) }>Next</a>
+			} else {
+				<span class="min-w-20"></span>
+			}
+		</nav>
+	}
+}

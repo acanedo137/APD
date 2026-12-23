@@ -1,0 +1,85 @@
+package officialdocs
+
+import (
+	domain "code.cdso.army.mil/ai2c/armypubs/app/internal/officialdocs"
+	"code.cdso.army.mil/ai2c/armypubs/app/web/common"
+)
+
+// GuidancePage renders the Principal Officials' Guidance collection page.
+templ GuidancePage(view GuidancePageView) {
+	@common.Page(common.PageOptions{Title: "Principal Officials' Guidance | Army Publishing Directorate", ActivePath: "/resources", MainClass: "container pt-8 pb-16"}, guidanceBody(view))
+}
+
+templ guidanceBody(view GuidancePageView) {
+	<h1 class="text-center uppercase">Principal Officials' Guidance</h1>
+	<nav class="my-6 border-b-2 border-army-green" aria-label="Guidance categories">
+		<ul class="m-0 flex list-none flex-wrap gap-1 p-0">
+			for _, option := range []struct{ Value domain.GuidanceCategory; Label string }{{domain.GuidanceAll, "All guidance"}, {domain.GuidancePPM, "Proponent policy memoranda"}, {domain.GuidanceDoAEA, "DoA/EA memoranda"}} {
+				<li>
+					<a
+						class="block px-4 py-3 font-bold no-underline"
+						href={ templ.URL(guidanceURL(option.Value, view.Query.Proponent)) }
+						if view.Query.Category == option.Value {
+							aria-current="page"
+						}
+					>{ option.Label }</a>
+				</li>
+			}
+		</ul>
+	</nav>
+	<form class="mb-8 flex items-end gap-4 bg-gray-10 p-5 max-[35rem]:block" action="/resources/guidance" method="get">
+		<input type="hidden" name="category" value={ string(view.Query.Category) }/>
+		<div class="grow">
+			<label class="mb-2 block font-bold" for="guidance-proponent">Proponent</label>
+			<select class="h-12 w-full border border-gray-60 bg-white px-3" id="guidance-proponent" name="proponent">
+				<option value="">All proponents</option>
+				for _, option := range view.Proponents {
+					<option value={ option.ID } selected?={ view.Query.Proponent == option.ID }>{ option.Label }</option>
+				}
+			</select>
+		</div>
+		<button class="h-12 bg-black px-6 font-bold text-white" type="submit">Apply</button>
+		<a class="font-bold max-[35rem]:mt-4 max-[35rem]:block" href={ templ.URL(guidanceURL(view.Query.Category, "")) }>Clear proponent</a>
+	</form>
+	if view.ErrorMessage != "" {
+		@common.ErrorAlert(view.ErrorMessage)
+	} else if len(view.Items) == 0 {
+		<p class="border border-app-border p-5">No guidance matched the selected filters.</p>
+	} else {
+		<p>{ len(view.Items) } guidance records found</p>
+		<div class="overflow-x-auto">
+			<table class="data-table w-full border-collapse bg-white">
+				<caption class="visually-hidden">Principal officials' guidance</caption><thead><tr><th>Title</th><th>Date</th><th>Signatory</th><th>Document</th></tr></thead>
+				<tbody>
+					for _, item := range view.Items {
+						<tr>
+							<td>{ item.Title }</td>
+							<td>{ item.Date }</td>
+							<td>{ item.Signatory }</td>
+							<td>
+								if item.Product.CACRestricted && !view.RestrictedAccess {
+									<strong>CAC required</strong>
+									<br/>
+									<span>Access is unavailable in this development configuration.</span>
+								} else if item.Product.Available {
+									<a href={ templ.URL(item.Product.URL) }>{ item.Product.Label }</a>
+									if item.Product.External {
+										<span>(authoritative external repository)</span>
+									}
+									if item.Product.CACRestricted {
+										<br/>
+										<strong>CAC required</strong>
+										<br/>
+										<span>Development access preview; authentication is not performed.</span>
+									}
+								} else {
+									<span>Unavailable</span>
+								}
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+}

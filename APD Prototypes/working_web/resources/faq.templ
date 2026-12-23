@@ -1,0 +1,80 @@
+package resources
+
+// faqPage reproduces the complete public FAQ content with canonical links.
+templ faqPage() {
+	<h1 class="text-center uppercase">Frequently Asked Questions</h1>
+	<nav class="mb-10" aria-label="Frequently asked questions">
+		<ol class="grid gap-2">
+			<li><a href="#exords">The APD does not host the HQDA EXORDS. Do you know where I can find them?</a></li>
+			<li><a href="#particular-publication">I can't find a particular publication or form listed on this website. How can I check to see if it is still available or current?</a></li>
+			<li><a href="#letterhead-information">Where can I find Letterhead information?</a></li>
+			<li><a href="#pam">Where is DA PAM 25-30 (Consolidated Index of Army Publications and Blank Form)?</a></li>
+			<li><a href="#contact">Who should I contact to request a change to the APD website?</a></li>
+			<li><a href="#search-publications-forms">How do I search the content of a Publication and Form by keyword?</a></li>
+			<li><a href="#notification">How can I receive a notification when a new regulation or update has been added to the APD website?</a></li>
+			<li><a href="#acronym">Where on the website can I locate the meaning of acronyms and terms when reading a publication?</a></li>
+			<li><a href="#pdf-files">Why can't I open PDF files on the APD website?</a></li>
+			<li><a href="#army-electronic">Where can I find Army electronic forms?</a></li>
+			<li><a href="#fields">Why are some fields not functioning correctly in DA fillable PDF forms?</a></li>
+			<li><a href="#fmd-mailbox">What is the email address of the Forms Management Division (FMD) mailbox?</a></li>
+			<li><a href="#da-form-1">How do I search for DA Form 1 using the Army Publishing Index?</a></li>
+			<li><a href="#return-0">Why does it return 0 records when I type “DA 1” in the Pub/Form Number field?</a></li>
+			<li><a href="#title">How do I search for a publication or form by title?</a></li>
+			<li><a href="#pub-form-status">How do I search by Pub/Form Status?</a></li>
+			<li><a href="#publication-date">How do I search using the Date filter?</a></li>
+			<li><a href="#departmental-forms">How do I obtain printed or stocked departmental forms?</a></li>
+			<li><a href="#adobe-acrobat">Why am I getting an Adobe Acrobat DC security message when I click a hyperlink in a downloaded PDF?</a></li>
+			<li><a href="#submission-requirements">What are the submission requirements for Army administrative publications?</a></li>
+			<li><a href="#oaa-coordination">Is there a single point of contact to get the required OAA coordination chop?</a></li>
+			<li><a href="#change-request">How do I submit a change request to an Army publication or form?</a></li>
+			<li><a href="#army-offer">What digital file formats does Army Publishing Directorate offer?</a></li>
+			<li>
+				<a href="#army-publishing-index">How do I use the Army Publishing Index?</a>
+				<ol class="mt-2 grid gap-2" type="a">
+					<li><a href="#ar-25-30">How do I search for AR 25-30?</a></li>
+					<li><a href="#da-form-1-index">How do I search for DA Form 1?</a></li>
+					<li><a href="#zero-record">Why did my search for “DA 1” return zero records?</a></li>
+					<li><a href="#partial-number">How do I search when I do not know the entire Pub/Form Number?</a></li>
+					<li><a href="#index-title">Can I search by title?</a></li>
+					<li><a href="#index-fields">Which publication and form fields can I search?</a></li>
+					<li><a href="#multiple-filters">Does the Army Publishing Index support multiple filters?</a></li>
+				</ol>
+			</li>
+			<li><a href="#da-publications">Why are some DA publications hosted on another website?</a></li>
+			<li><a href="#what-is-my-favorites">What is MY FAVORITES?</a></li>
+			<li><a href="#what-is-favorites-folder">What are Favorites Folders?</a></li>
+			<li><a href="#add-to-my-favorites">How do I add publications or forms to MY FAVORITES?</a></li>
+		</ol>
+	</nav>
+	<hr/>
+	<ol class="mt-10 grid gap-8">
+		<li id="exords" class="scroll-mt-8"><strong>The APD does not host the HQDA EXORDS. Do you know where I can find them?</strong><p>To find HQDA EXORDs, visit the <a href="https://armyeitaas.sharepoint-mil.us/sites/HQDA-G357-DAMO-OD/HQDA%20EXORDS/Forms/AllItems.aspx">ODO HQDA EXORDS collection</a>, select the appropriate options, and use your CAC to complete access.</p></li>
+		<li id="particular-publication" class="scroll-mt-8"><strong>I can't find a particular publication or form listed on this website. How can I check to see if it is still available or current?</strong><p>Use the <a href="/publications">Army Publishing Index</a> to check the current status of a publication or form.</p></li>
+		<li id="letterhead-information" class="scroll-mt-8"><strong>Where can I find Letterhead information?</strong><p>Letterhead information is located under <a href="/resources/publishing">Publishing Resources</a>.</p></li>
+		<li id="pam" class="scroll-mt-8"><strong>Where is DA PAM 25-30 (Consolidated Index of Army Publications and Blank Form)?</strong><p>DA PAM 25-30 has been renamed the Army Publishing Index and migrated into the APD website. Use the Publications page, then select a Number link in the results to view detailed information.</p></li>
+		<li id="contact" class="scroll-mt-8"><strong>Who should I contact to request a change to the APD website?</strong><p>Contact <a href="mailto:usarmy.pentagon.hqda-apd.mbx.customer-service@army.mil">APD Customer Service</a>.</p></li>
+		<li id="search-publications-forms" class="scroll-mt-8"><strong>How do I search the content of a Publication and Form by keyword?</strong><p>Full-text document search is not available in this release. Use the <a href="/publications">publication catalog</a> and <a href="/forms">forms catalog</a> to browse structured metadata.</p></li>
+		<li id="notification" class="scroll-mt-8"><strong>How can I receive a notification when a new regulation or update has been added to the APD website?</strong><p>Subscribe to the publishing-actions RSS feed. See the <a href="/resources/releases/rss_help">RSS setup instructions</a>.</p></li>
+		<li id="acronym" class="scroll-mt-8"><strong>Where on the website can I locate the meaning of acronyms and terms when reading a publication?</strong><p>Use the <a href="/resources/abca">Abbreviations, Brevity Codes, and Acronyms directory</a>.</p></li>
+		<li id="pdf-files" class="scroll-mt-8"><strong>Why can't I open PDF files on the APD website?</strong><p>Certain browsers may not display or open dynamic PDF forms. Download the PDF first, then open it in Adobe Acrobat or Adobe Reader.</p></li>
+		<li id="army-electronic" class="scroll-mt-8"><strong>Where can I find Army electronic forms?</strong><p>Use the <a href="/forms">APD Forms collection</a> { "for Department of the Army forms, the " }<a href="https://www.esd.whs.mil/directives/forms/">Department of Defense Forms site</a> { "for DD forms, and the " }<a href="https://www.gsa.gov/forms/all">GSA Forms Library</a> { "for Standard and Optional forms." }</p><p>Beware of illegal forms on unofficial websites. Verify that a form comes from an official government source and includes an official title, prescribing-publication line, proponent organization, form number, date, and version number.</p></li>
+		<li id="fields" class="scroll-mt-8"><strong>Why are some fields not functioning correctly in DA fillable PDF forms?</strong><p>Adobe Acrobat 10 or Adobe Reader 10 and later are required { "for" } full functionality of DA fillable PDF forms.</p></li>
+		<li id="fmd-mailbox" class="scroll-mt-8"><strong>What is the email address of the Forms Management Division (FMD) mailbox?</strong><p>Email the <a href="mailto:usarmy.pentagon.hqda-apd.mbx.forms-management-branch@army.mil">APD Forms Management Division</a>.</p></li>
+		<li id="da-form-1" class="scroll-mt-8"><strong>How do I search for DA Form 1 using the Army Publishing Index?</strong><p>Type “DA Form 1” in the search field and select Search.</p></li>
+		<li id="return-0" class="scroll-mt-8"><strong>Why does it return 0 records when I type “DA 1” in the Pub/Form Number field?</strong><p>“DA 1” is not the correct form designation. Search for “DA Form 1.” Use the <a href="/resources/abca">ABCA directory</a> to validate publication and form acronyms.</p></li>
+		<li id="title" class="scroll-mt-8"><strong>How do I find a publication or form by title?</strong><p>Browse the <a href="/publications">publication catalog</a> or <a href="/forms">forms catalog</a>. Full-text title search is deferred.</p></li>
+		<li id="pub-form-status" class="scroll-mt-8"><strong>How do I filter by Pub/Form Status?</strong><p>Use a status-specific publication collection link when available.</p></li>
+		<li id="publication-date" class="scroll-mt-8"><strong>How do I filter using publication dates?</strong><p>Publication catalog links accept inclusive From and To dates in YYYY-MM-DD format.</p></li>
+		<li id="departmental-forms" class="scroll-mt-8"><strong>How do I obtain printed or stocked departmental forms?</strong><p>Army users with a US Army Print and Media Distribution Center account may <a href="https://www.amc.army.mil/Resources/Army-Print-and-Media-Distribution-Center/Publishing-Products-Catalog-and-Ordering-System/">order online</a>. For assistance, call 314-592-0910 (DSN 693-9606) or email <a href="mailto:usarmy.stlouis-mo.106-sig-bde.mbx.apdcustsrv@army.mil">MDD Customer Service</a>.</p></li>
+		<li id="adobe-acrobat" class="scroll-mt-8"><strong>Why am I getting an Adobe Acrobat DC security message when I click a hyperlink in a downloaded PDF?</strong><p>A security policy may make hyperlinks in a downloaded PDF non-functional. Hyperlinks remain functional when the PDF opens in the browser.</p></li>
+		<li id="submission-requirements" class="scroll-mt-8"><strong>What are the submission requirements for Army administrative publications?</strong><p>Only an organization's Publishing Champion or Publications Control Officer may submit a publishing request to APD. The packet must include:</p><ul><li>A completed DA Form 260 signed in blocks 27 and 28, with reviewer points of contact in block 24.</li><li>DA Form 7874 with all staffing comments, whether accepted or not.</li><li>A clean draft without tracked changes.</li><li>Figure files.</li><li>Completed DD Form 67 forms.</li></ul></li>
+		<li id="oaa-coordination" class="scroll-mt-8"><strong>Is there a single point of contact to get the required OAA coordination chop?</strong><p>Armywide staffing is required in ETMS2. Contact your organization's staff action control office for staffing to OAA.</p></li>
+		<li id="change-request" class="scroll-mt-8"><strong>How do I submit a change request to an Army publication or form?</strong><p>Each publication identifies the policy proponent and provides a postal or email address for comments and suggestions. Customers may submit comments on DA Form 2028 or directly in email or written correspondence.</p></li>
+		<li id="army-offer" class="scroll-mt-8"><strong>What digital file formats does Army Publishing Directorate offer?</strong><p>APD publishes PDF files for Adobe Reader and EPUB files for compatible eBook readers. At the time of the legacy guidance, the Army Gold Master did not include supported eReader software { "for government-furnished equipment. See the " }<a href="https://bookstore.gpo.gov/eBook-Readers-Digital-Formats">GPO digital-formats guidance</a> { "for additional information." }</p></li>
+		<li id="army-publishing-index" class="scroll-mt-8"><strong>How do I use the Army Publishing Index?</strong><p>The Army Publishing Index is available through the <a href="/publications">publication catalog</a>.</p></li>
+		<li id="da-publications" class="scroll-mt-8"><strong>Why are some DA publications hosted on another website?</strong><p>APD hosts Department of the Army administrative and policy publications, most training and doctrine, medical and engineering publications, and strategic documents. Many technical and equipment publications and some multi-service publications are hosted by other officially approved repositories. Publication records provide those authoritative destinations.</p></li>
+		<li id="what-is-my-favorites" class="scroll-mt-8"><strong>What is MY FAVORITES?</strong><p>The legacy MY FAVORITES feature allowed authenticated users to create shortcuts to APD-hosted administrative publications and DA forms. This feature is deferred in the replacement application.</p></li>
+		<li id="what-is-favorites-folder" class="scroll-mt-8"><strong>What are Favorites Folders?</strong><p>The legacy feature used folders to organize saved administrative publications and DA forms. A folder had to be created before an item could be added. This feature is deferred in the replacement application.</p></li>
+		<li id="add-to-my-favorites" class="scroll-mt-8"><strong>How do I add publications or forms to MY FAVORITES?</strong><p>The legacy site offered “Add to My Favorites” on record-detail pages for active administrative publications and DA forms. This feature is deferred in the replacement application.</p></li>
+	</ol>
+}
