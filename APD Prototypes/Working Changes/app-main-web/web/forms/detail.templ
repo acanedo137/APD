@@ -1,0 +1,165 @@
+package forms
+
+import (
+	"code.cdso.army.mil/ai2c/armypubs/app/internal/models"
+	"code.cdso.army.mil/ai2c/armypubs/app/web/common"
+)
+
+// Detail renders one canonical form record and all available products and relationships.
+templ Detail(view DetailView) {
+	@common.Page(common.PageOptions{Title: view.PageTitle, ActivePath: "/forms", BodyClass: "form-detail", MainClass: "container pt-8 pb-16", SkipLinkClass: "print-hidden", Scripts: []string{"/static/js/print-record.js"}}, detailBody(view))
+}
+
+templ detailBody(view DetailView) {
+	if view.BrowseReturnURL != "" {
+		<p class="mb-5 print-hidden"><a class="font-bold" href={ templ.URL(view.BrowseReturnURL) }>← Back to Browse</a></p>
+	}
+	<nav class="mb-6 text-sm print-hidden" aria-label="Breadcrumb">
+		<ol class="m-0 flex list-none flex-wrap gap-2 p-0"><li><a href="/">Home</a></li><li aria-hidden="true">/</li><li><a href="/forms">Forms</a></li><li aria-hidden="true">/</li><li aria-current="page">{ view.Form.Number }</li></ol>
+	</nav>
+	<header class="mb-8 border-b-4 border-army-green pb-6">
+		<p class="m-0 font-bold text-gray-60 uppercase">{ view.CategoryLabel }</p>
+		<h1 class="mt-2 mb-2">{ view.Form.Number }</h1>
+		<p class="m-0 text-2xl font-bold">{ view.Form.Title }</p>
+		<p class={ "mt-4 inline-block border-l-4 px-4 py-2 font-bold", view.StatusClass }>{ view.Form.Status }</p>
+	</header>
+	for _, notice := range view.Form.Notices {
+		<div class="mb-6 border-l-8 border-army-gold bg-gold-10 px-5 py-4" role="alert"><p class="m-0 font-bold">{ notice.Text }</p></div>
+	}
+	<div class="grid grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.8fr)] gap-10 max-[48rem]:grid-cols-1">
+		<div>
+			<section class="mb-10" aria-labelledby="products-heading">
+				<h2 id="products-heading" class="border-b-2 border-army-green pb-2">Products</h2>
+				if len(view.Form.Products) == 0 {
+					<p>No electronic products are listed for this form.</p>
+				} else {
+					<ul class="m-0 grid list-none gap-4 p-0">
+						for _, product := range view.Form.Products {
+							<li class="border border-gray-30 bg-gray-5 p-5">
+								if product.Available {
+									<a class="inline-block bg-blue-60v px-5 py-3 font-bold text-white no-underline hover:bg-blue-warm-70v" href={ templ.URL(product.URL) }>{ product.Label }</a>
+								} else {
+									<p class="m-0 font-bold text-app-error">{ product.Label } is unavailable.</p>
+								}
+								<p class="mt-3 mb-0"><strong>Format:</strong> { product.Format }</p>
+								if product.FileName != "" {
+									<p class="mt-1 mb-0"><strong>File:</strong> { product.FileName }</p>
+								}
+								if product.FileSize != "" {
+									<p class="mt-1 mb-0"><strong>Size:</strong> { product.FileSize }</p>
+								}
+								if product.External {
+									<p class="mt-1 mb-0 font-bold">Authoritative external repository</p>
+								}
+								if product.CACRestricted {
+									<p class="mt-1 mb-0 font-bold">CAC required</p>
+								}
+								if product.Instructions != "" {
+									<p class="mt-3 mb-0">{ product.Instructions }</p>
+								}
+							</li>
+						}
+					</ul>
+				}
+			</section>
+			if len(view.Form.Changes) > 0 {
+				<section class="mb-10" aria-labelledby="changes-heading">
+					<h2 id="changes-heading" class="border-b-2 border-army-green pb-2">Change history</h2>
+					<div class="overflow-x-auto">
+						<table class="data-table w-full border-collapse bg-white">
+							<thead><tr><th>Change</th><th>Date</th></tr></thead>
+							<tbody>
+								for _, change := range view.Form.Changes {
+									<tr><td>{ change.Number }</td><td>{ change.Date }</td></tr>
+								}
+							</tbody>
+						</table>
+					</div>
+				</section>
+			}
+			if view.Form.PrescribingDirective.Number != "" || len(view.Form.Supersedes) > 0 || len(view.Form.SupersededBy) > 0 || len(view.Form.AssociatedRecords) > 0 {
+				<section class="mb-10" aria-labelledby="relationships-heading">
+					<h2 id="relationships-heading" class="border-b-2 border-army-green pb-2">Related records</h2>
+					if view.Form.PrescribingDirective.Number != "" {
+						@RelationshipList("Prescribing directive", []models.FormRelationship{view.Form.PrescribingDirective})
+					}
+					if len(view.Form.Supersedes) > 0 {
+						@RelationshipList("Supersedes or replaces", view.Form.Supersedes)
+					}
+					if len(view.Form.SupersededBy) > 0 {
+						@RelationshipList("Superseded or replaced by", view.Form.SupersededBy)
+					}
+					if len(view.Form.AssociatedRecords) > 0 {
+						@RelationshipList("Associated records", view.Form.AssociatedRecords)
+					}
+				</section>
+			}
+			if len(view.Form.Footnotes) > 0 {
+				<section class="mb-10" aria-labelledby="footnotes-heading">
+					<h2 id="footnotes-heading" class="border-b-2 border-army-green pb-2">Footnotes</h2>
+					<ul>
+						for _, footnote := range view.Form.Footnotes {
+							<li>{ footnote }</li>
+						}
+					</ul>
+				</section>
+			}
+		</div>
+		<aside aria-labelledby="details-heading">
+			<h2 id="details-heading" class="border-b-2 border-army-green pb-2">Record details</h2>
+			<dl class="grid grid-cols-[minmax(8rem,auto)_1fr] gap-x-4 gap-y-3 max-[28rem]:grid-cols-1">
+				<dt class="font-bold">Form number</dt>
+				<dd class="m-0">{ view.Form.Number }</dd>
+				<dt class="font-bold">Form date</dt>
+				<dd class="m-0">{ view.Form.FormDate }</dd>
+				if view.Form.RevisionDate != "" {
+					<dt class="font-bold">Latest revision</dt>
+					<dd class="m-0">{ view.Form.RevisionDate }</dd>
+				}
+				<dt class="font-bold">Status</dt>
+				<dd class="m-0">{ view.Form.Status }</dd>
+				<dt class="font-bold">Proponent</dt>
+				<dd class="m-0">{ view.Form.Proponent }</dd>
+				if view.Form.UnitOfIssue != "" {
+					<dt class="font-bold">Unit of issue</dt>
+					<dd class="m-0">{ view.Form.UnitOfIssue }</dd>
+				}
+				if view.Form.IDN != "" {
+					<dt class="font-bold">IDN</dt>
+					<dd class="m-0">{ view.Form.IDN }</dd>
+				}
+				if view.Form.PIN != "" {
+					<dt class="font-bold">PIN</dt>
+					<dd class="m-0">{ view.Form.PIN }</dd>
+				}
+				if view.Form.SecurityClassification != "" {
+					<dt class="font-bold">Security classification</dt>
+					<dd class="m-0">{ view.Form.SecurityClassification }</dd>
+				}
+				if view.Form.DistributionStatement != "" {
+					<dt class="font-bold">Distribution</dt>
+					<dd class="m-0">{ view.Form.DistributionStatement }</dd>
+				}
+			</dl>
+			<button class="print-hidden mt-6 cursor-pointer bg-black px-5 py-3 font-bold text-white" type="button" data-print-record>Print record</button>
+		</aside>
+	</div>
+}
+
+templ RelationshipList(heading string, relationships []models.FormRelationship) {
+	<h3 class="mb-2 text-lg">{ heading }</h3>
+	<ul class="mt-0">
+		for _, relationship := range relationships {
+			<li>
+				if relationship.URL != "" {
+					<a href={ templ.URL(relationship.URL) }>{ relationship.Number }</a>
+				} else {
+					<span>{ relationship.Number }</span>
+				}
+				if relationship.Title != "" {
+					<span>- { relationship.Title }</span>
+				}
+			</li>
+		}
+	</ul>
+}

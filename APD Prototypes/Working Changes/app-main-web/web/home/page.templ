@@ -1,0 +1,130 @@
+package home
+
+import "code.cdso.army.mil/ai2c/armypubs/app/web/common"
+
+// Page renders the complete ArmyPubs homepage.
+templ Page(view PageView) {
+	@common.Page(common.PageOptions{
+		Title:      view.PageTitle,
+		ActivePath: "/",
+		MainClass:  "container pt-12 pb-16",
+		Scripts:    []string{"/static/js/dismiss-notices.js"},
+	}, pageBody(view))
+}
+
+templ pageBody(view PageView) {
+	for _, notice := range view.Notices {
+		<div class={ "relative mb-8 border-l-8 bg-theme-surface-raised px-6 py-5 pr-16 text-theme-text", notice.BorderClass } role={ notice.Role } data-dismissible-notice={ notice.DismissalID }>
+			<p class="m-0 font-bold">{ notice.Heading }</p>
+			<p class="mt-2 mb-0">{ notice.Body }</p>
+			<button class="absolute top-3 right-3 hidden size-10 cursor-pointer items-center justify-center border-0 bg-transparent text-2xl leading-none text-theme-muted hover:text-theme-text" type="button" aria-label={ "Dismiss " + notice.Heading } data-dismiss-notice>×</button>
+		</div>
+	}
+	@SearchHero()
+	// Don't show these until they go somewhere
+	// <div class="mb-14 grid grid-cols-2 items-start gap-6 max-[64rem]:grid-cols-1">
+	// 	@PublishingActions(view)
+	// 	@TopForms(view)
+	// </div>
+	// Removing these for now until we agree on them later
+	// <div class="grid grid-cols-2 gap-6 max-[44rem]:grid-cols-1">
+	// 	for _, group := range view.ResourceGroups {
+	// 		<section class="border border-theme-border bg-theme-surface-raised p-6" aria-labelledby={ group.HeadingID }>
+	// 			<h2 id={ group.HeadingID } class="mt-0 border-b border-theme-border pb-3 font-sans text-xl text-theme-text uppercase">{ group.Title }</h2>
+	// 			<ul class="m-0 grid list-none gap-3 p-0">
+	// 				for _, link := range group.Links {
+	// 					<li class="flex items-start gap-2">
+	// 						<span class="text-theme-accent" aria-hidden="true">✦</span>
+	// 						<a class="font-bold text-theme-link underline-offset-4 hover:underline" href={ templ.URL(link.URL) }>{ link.Label }</a>
+	// 						if link.CACRestricted {
+	// 							<span class="text-sm font-bold text-theme-muted">(CAC required)</span>
+	// 						}
+	// 					</li>
+	// 				}
+	// 			</ul>
+	// 		</section>
+	// 	}
+	// </div>
+}
+
+templ SearchHero() {
+	<section class="mx-auto mb-8 flex min-h-[calc(100svh-21rem)] max-w-[42rem] flex-col items-center justify-center pb-8 max-[50rem]:min-h-[55svh] max-[50rem]:pt-8" aria-labelledby="home-search-heading">
+		<h1 id="home-search-heading" class="visually-hidden">Find Army publications and forms</h1>
+		<form class="relative flex h-16 w-full items-center overflow-hidden rounded-full border border-army-black bg-army-white shadow-[0_10px_15px_-3px_rgb(0_0_0/35%),0_4px_6px_-4px_rgb(0_0_0/25%)]" method="get" action="/search" role="search">
+			<label class="visually-hidden" for="home-search">Search Army publications and forms</label>
+			<input
+				id="home-search"
+				name="q"
+				class="h-full min-w-0 flex-1 border-0 bg-transparent pr-48 pl-7 text-base text-army-black outline-none placeholder:text-army-field-01 max-[35rem]:pr-36 max-[35rem]:pl-4"
+				type="search"
+				maxlength="200"
+				placeholder="Search by Title, Number, or Keyword..."
+			/>
+			<div class="pointer-events-none absolute inset-y-0 right-0 flex w-[185px] items-center rounded-l-full border-l border-army-black bg-army-gold max-[35rem]:w-36">
+				<span class="ml-2 flex w-[115px] flex-col items-center justify-center text-sm leading-tight font-bold text-army-black max-[35rem]:w-20" aria-hidden="true">
+					<span>Search</span>
+				</span>
+			</div>
+			<button
+				type="submit"
+				class="absolute inset-y-0 right-0 z-1 flex w-16 cursor-pointer items-center justify-center rounded-full border-0 border-l border-army-black bg-army-gray-02 text-army-black hover:bg-army-gold"
+				aria-label="Submit search"
+			>
+				<svg class="size-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="11" cy="11" r="7"></circle>
+					<line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+				</svg>
+			</button>
+		</form>
+		<div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-xs">
+			<span class="text-sm text-theme-muted">Try asking:</span>
+			<a class="rounded-full border border-army-black bg-army-gold px-4 py-2 font-bold text-army-black no-underline hover:opacity-90" href="/agent">✦ Ask Agent</a>
+			<a class="rounded-full border border-theme-border bg-theme-surface-raised px-4 py-2 font-bold text-theme-text no-underline hover:border-theme-accent hover:text-theme-link" href="/browse?kind=publication">✦ Browse publications</a>
+			<a class="rounded-full border border-theme-border bg-theme-surface-raised px-4 py-2 font-bold text-theme-text no-underline hover:border-theme-accent hover:text-theme-link" href="/browse?kind=form">✦ Browse forms</a>
+		</div>
+	</section>
+}
+
+templ PublishingActions(view PageView) {
+	<section class="min-w-0 border-3 border-theme-accent bg-theme-surface-raised px-7 py-6 max-[35rem]:px-4" aria-labelledby="publishing-actions-heading">
+		<h2 id="publishing-actions-heading" class="mt-0 border-b-2 border-theme-border pb-4 font-sans text-base font-bold tracking-[0.06em] text-theme-accent uppercase">Latest Administrative Publishing Actions</h2>
+		if len(view.PublishingActions) == 0 {
+			<p class="mb-0 text-theme-muted">No recent administrative publishing actions are available.</p>
+		} else {
+			<ul class="m-0 list-none p-0">
+				for _, item := range view.PublishingActions {
+					<li class="pt-4 first:pt-5 [&+li]:mt-3">
+						<div class="flex items-start justify-between gap-4">
+							<a class="font-mono font-bold text-theme-text no-underline hover:text-theme-link hover:underline" href={ templ.URL(item.DetailPath) }>{ item.Number }</a>
+							<span class="shrink-0 text-sm font-bold text-theme-accent">{ item.Posted }</span>
+						</div>
+						<p class="mt-1 mb-0 text-sm text-theme-muted">{ item.Title }</p>
+						<p class="mt-1 mb-0 text-xs text-theme-muted">{ item.Action } · { item.Proponent }</p>
+					</li>
+				}
+			</ul>
+		}
+	</section>
+}
+
+templ TopForms(view PageView) {
+	<section class="min-w-0 border-3 border-theme-accent bg-theme-surface-raised px-7 py-6 max-[35rem]:px-4" aria-labelledby="top-forms-heading">
+		<h2 id="top-forms-heading" class="mt-0 border-b-2 border-theme-border pb-4 font-sans text-base font-bold tracking-[0.06em] text-theme-accent uppercase">Top Downloaded Forms</h2>
+		if len(view.TopForms) == 0 {
+			<p class="mb-0 text-theme-muted">No top downloaded forms are available.</p>
+		} else {
+			<ul class="m-0 list-none p-0">
+				for _, item := range view.TopForms {
+					<li class="pt-4 first:pt-5 [&+li]:mt-3">
+						<div class="flex items-start justify-between gap-4">
+							<a class="font-mono font-bold text-theme-text no-underline hover:text-theme-link hover:underline" href={ templ.URL(item.DetailPath) }>{ item.Form.Number }</a>
+							<span class="shrink-0 border border-theme-border bg-theme-surface px-2 py-0.5 font-mono text-xs text-theme-muted">PDF</span>
+						</div>
+						<p class="mt-1 mb-0 text-sm text-theme-muted">{ item.Form.Title }</p>
+						<p class="mt-1 mb-0 text-xs text-theme-muted">{ item.Form.FormDate } · { item.Form.Proponent }</p>
+					</li>
+				}
+			</ul>
+		}
+	</section>
+}

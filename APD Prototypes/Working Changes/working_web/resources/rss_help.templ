@@ -1,0 +1,30 @@
+package resources
+
+templ rssHelpPage() {
+	<h1 class="text-center uppercase">RSS Setup Instructions</h1>
+	<div class="mx-auto max-w-[64rem]">
+		<p>If you subscribe through Microsoft Outlook, follow the instructions below. For another RSS reader, use the <a href="/resources/releases/feed.xml">ArmyPubs release feed</a>.</p>
+		<section>
+			<h2>Add an RSS feed to Outlook</h2>
+			<ol>
+				<li>In Outlook's Mail Navigation Pane, right-click <strong>RSS Feeds</strong> or <strong>RSS Subscriptions</strong>, then select <strong>Add a New RSS Feed</strong>.</li>
+				<li>
+					<img class="my-5 h-auto max-w-full" src="/static/images/resources/outlook-rss-add.jpg" alt="Outlook menu showing Add a New RSS Feed"/>
+					Paste the ArmyPubs release feed URL into the dialog, select <strong>Add</strong>, and then select <strong>Yes</strong>.
+				</li>
+				<li>New release notifications appear in the <strong>Weekly New Publication Releases</strong> RSS subfolder rather than the Inbox. Move the RSS Feeds folder closer to the Inbox if desired.</li>
+			</ol>
+		</section>
+		<section>
+			<h2>Remove an RSS feed from Outlook</h2>
+			<ol>
+				<li>In Outlook's Mail Navigation Pane, expand <strong>RSS Feeds</strong> or <strong>RSS Subscriptions</strong>.</li>
+				<li>
+					Right-click the feed folder and select <strong>Delete Folder</strong>.
+					<img class="my-5 h-auto max-w-full" src="/static/images/resources/outlook-rss-remove.jpg" alt="Outlook menu showing Delete Folder for an RSS feed"/>
+				</li>
+				<li>When prompted, select <strong>Yes</strong>.</li>
+			</ol>
+		</section>
+	</div>
+}
